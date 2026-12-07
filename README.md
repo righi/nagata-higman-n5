@@ -30,7 +30,7 @@ under the trusted computing base in `TCB.md`, and the mathematical argument is i
 | `code/lchk-verifier/` | The original producer and verifiers. `lchk/` contains the producer `tower.py`, `lift.c` (the original C engine), `eng.py`, `kcore.py`, `pyeval.py` and `ffpack.py`. Also `verify_certs.py` (original verifier), `verify_certs_v2.py` (hardened verifier) and `verify_certs_v2.diff`. |
 | `code/kaudit/` | The audit evaluator: `indep_eval.py`, `recon.py` (degree-15 reconstruction), `selftest.py`, `bounds.py` (accumulator bounds of lift.c). |
 | `scripts/` | Reproduction scripts. All paths are relative to the archive root. |
-| `paper/` | Manuscript v3: `paper.tex` (generated source with the status tables filled in), `data/` (generated macros and tables), `paper.pdf`, `build.sh`. |
+| `paper/` | Manuscript v4: `paper.tex` (generated source with the status tables filled in), `paper_src.tex` (template), `data/` (generated macros and tables), `paper.pdf`, `CHANGES-v4.md`; rebuilt by `scripts/30_build_paper.sh`. |
 | `reports/` | Verification and review reports: `K-LCHK` (original check report, derivation, certificate format), `K-HARD` (hardened verifier, 63 corruption tests), `K-AUDIT` (arithmetic/overflow audit, evaluator audit), `K-LOW` (independent evaluator: report, sufficiency lemma, independence statement), `K-NOV2` (novelty, PieriMaps comparison), `K-NOV` (method novelty), `K-LREV` (AI referee review), `K-CHK` (derivation of the pairing convention). |
 | `results/original/` | Logs of the original runs: K-LOW, K-HARD, K-AUDIT, K-REC41, and key K-LCHK logs. Absolute development paths are redacted to `<dev>/…`. |
 | `results/cleanroom/` | Logs of the clean-room reproduction (see `REPRODUCTION.md`). |

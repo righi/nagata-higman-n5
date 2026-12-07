@@ -267,6 +267,32 @@ Corruption suite (`tests/run_corrupt.py`, results `tests/results.jsonl`, per-cas
 Also noted: `sage_det.py` was edited after the failed degree-14 pipeline step (`sage14 rc=1`); `SRC.sha256` records
 the final version; it is a cross-check only.
 
+### 6.1 Per-defect justification and disposition (addendum, post-publication audit, 2026-12-07)
+
+**No defect was corrected in code.** `klow_v1.c` and the drivers are left exactly as executed, so the audited source still reproduces the executed library byte for byte (§1). Each defect falls into one of three classes:
+- **(F) fail-stop:** it can only abort a run;
+- **(N) not reachable or lossless:** it does not occur on the soundness path, or loses no information for the primes used;
+- **(V) closed by an external check:** the independent validator `code/klow/validate_klow_inputs.py` (items V1–V13), run as `scripts/05_validate_klow.sh`, rules it out for the validated inputs.
+
+In every case the question is the same: could the defect make the chain report PASS when hypothesis (H) is false?
+
+| Defect | Class | Why it cannot give a false PASS |
+|---|---|---|
+| D1: unchecked malloc/calloc/realloc | F, for the runs performed | A failed allocation returns NULL. The next write through it faults, and the process dies without writing an `ok` record, so the run fails. Caveat: for a very large array, an offset beyond the unmapped low pages could in principle reach mapped memory. A universal fail-stop guarantee therefore rests on platform behaviour. For the runs actually performed, the following rule out a silent allocation failure: (i) Linux overcommit, under which the process is killed rather than handed NULL; (ii) the instrumented rebuild reproduced the K-LOW results sha256-identically on every shape it evaluated; the ASan/UBSan runs, which trap NULL dereferences, were clean; and two independent clean-room runs passed; (iii) all 169 non-empty degree-15 B matrices agree entry by entry with two evaluators that share no code with klow (indep_eval and lift.c). |
+| D2: `klow_init` accepts any p | N + V | The driver passes the constant p = 65521. recon15 checks the certificate's p. V12 checks that p is prime with 15 < p < 2^16. Every modular inverse used is verified in C (inv·D ≡ 1). The arithmetic bounds are proved for p < 2^16. |
+| D3: silent reduction of K mod p in `klowpy.py` | N + V | The checks C0–C5 and the degree-15 step all use the same reduced K, and Lemma 8.2 holds for whatever K passes them. So the reduction cannot make a false statement pass: it only changes which K is checked. V10 also confirms that the stored K are integer arrays already in [0,p), so on the archived data the reduction is the identity. |
+| D4: recon15 logs no archive/engine sha256; coverage counted by hand | V | This affects traceability only, not computed values. Closed by: V1/V12 (every file's sha256 = the manifest = the sha256 recorded by the K-LOW level runs); `scripts/00_check_manifest.sh`; the count lines printed by `scripts/10_klow_chain.sh` (463/463 shapes, 176/176 certificates); and the bit-identical reproduction of B by the instrumented rebuild from the current files. |
+| D5: a missing `kind` at d > 8 defaults to `lift` | N + V | The checks verify C0–C5 in the interpretation actually used, and Theorem L / Lemma 8.2 apply to either interpretation. A wrong kind can therefore only make a check fail. V3 also checks that every stored kind is `base` or `lift` and applies the default rule explicitly (archive convention: degree 8 base; degrees 9–13 lift; degree 14 explicit, 34 base and 101 lift). |
+| D6: Sage minors stored as uint16 | N | Entries lie in [0,p) with p ≤ 65521 < 2^16, so storage is lossless. Sage is also only a cross-check; numpy and Bareiss decide the result. |
+| D7: partial Φ values memoised after an error | F | `err_flag` is reset only in `klow_init` (once per process). After any error, every later call returns the nonzero flag (`klow_rows` checks it per row), and `klowpy.py` raises `RuntimeError` on any nonzero return. A run with an error therefore cannot complete and cannot write an `ok` record. |
+| D8: `klow_raw_word`/`klow_phi_word` do not validate letters | N | Not called by `check_level.py` or `recon15.py`; used only by the self-tests. Every result on the soundness path comes from `klow_add_shape`/`klow_rows`. |
+
+**Summary:**
+- Corrected in code: none.
+- Fail-stop: D1 (for the runs performed, with the caveat above) and D7.
+- Not reachable or lossless: D6 and D8; D2, D3 and D5 also belong here.
+- Closed for the validated inputs by the independent validator: D2, D3, D4 and D5.
+
 ## 7. Resulting minimal TCB (klow chain at p = 65521)
 1. Mathematics (paper (T1)), including Lemma 8.2 and Kuzmin's lower bound.
 2. `klow_v1.c` as compiled into `klow.so` (byte-reproducible), evaluating the entries ⟨r, η_j⟩ and B correctly

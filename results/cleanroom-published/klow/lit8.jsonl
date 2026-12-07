@@ -1,0 +1,23 @@
+{"lam": "8", "f": 1, "dim": 0, "rows_all": 41, "engine_mismatch": 0, "viol_all_rows": 0, "det_witness": 120, "ok": true, "t": 0.01}
+{"lam": "7-1", "f": 7, "dim": 1, "rows_all": 47, "engine_mismatch": 0, "viol_all_rows": 0, "det_witness": 29560, "ok": true, "t": 0.03}
+{"lam": "6-2", "f": 20, "dim": 8, "rows_all": 60, "engine_mismatch": 0, "viol_all_rows": 0, "det_witness": 61071, "ok": true, "t": 0.1}
+{"lam": "6-1-1", "f": 21, "dim": 9, "rows_all": 63, "engine_mismatch": 0, "viol_all_rows": 0, "det_witness": 58846, "ok": true, "t": 0.11}
+{"lam": "5-3", "f": 28, "dim": 16, "rows_all": 84, "engine_mismatch": 0, "viol_all_rows": 0, "det_witness": 48983, "ok": true, "t": 0.19}
+{"lam": "5-2-1", "f": 64, "dim": 38, "rows_all": 192, "engine_mismatch": 0, "viol_all_rows": 0, "det_witness": 58087, "ok": true, "t": 1.0}
+{"lam": "5-1-1-1", "f": 35, "dim": 22, "rows_all": 105, "engine_mismatch": 0, "viol_all_rows": 0, "det_witness": 36450, "ok": true, "t": 0.31}
+{"lam": "4-4", "f": 14, "dim": 9, "rows_all": 54, "engine_mismatch": 0, "viol_all_rows": 0, "det_witness": 64561, "ok": true, "t": 0.06}
+{"lam": "4-3-1", "f": 70, "dim": 49, "rows_all": 210, "engine_mismatch": 0, "viol_all_rows": 0, "det_witness": 51032, "ok": true, "t": 1.19}
+{"lam": "4-2-2", "f": 56, "dim": 40, "rows_all": 168, "engine_mismatch": 0, "viol_all_rows": 0, "det_witness": 51672, "ok": true, "t": 0.8}
+{"lam": "4-2-1-1", "f": 90, "dim": 68, "rows_all": 270, "engine_mismatch": 0, "viol_all_rows": 0, "det_witness": 490, "ok": true, "t": 2.04}
+{"lam": "4-1-1-1-1", "f": 35, "dim": 27, "rows_all": 105, "engine_mismatch": 0, "viol_all_rows": 0, "det_witness": 42481, "ok": true, "t": 0.33}
+{"lam": "3-3-2", "f": 42, "dim": 33, "rows_all": 126, "engine_mismatch": 0, "viol_all_rows": 0, "det_witness": 16414, "ok": true, "t": 0.46}
+{"lam": "3-3-1-1", "f": 56, "dim": 47, "rows_all": 168, "engine_mismatch": 0, "viol_all_rows": 0, "det_witness": 576, "ok": true, "t": 0.82}
+{"lam": "3-2-2-1", "f": 70, "dim": 59, "rows_all": 210, "engine_mismatch": 0, "viol_all_rows": 0, "det_witness": 64166, "ok": true, "t": 1.29}
+{"lam": "3-2-1-1-1", "f": 64, "dim": 56, "rows_all": 192, "engine_mismatch": 0, "viol_all_rows": 0, "det_witness": 220, "ok": true, "t": 1.09}
+{"lam": "3-1-1-1-1-1", "f": 21, "dim": 18, "rows_all": 63, "engine_mismatch": 0, "viol_all_rows": 0, "det_witness": 16, "ok": true, "t": 0.15}
+{"lam": "2-2-2-2", "f": 14, "dim": 12, "rows_all": 54, "engine_mismatch": 0, "viol_all_rows": 0, "det_witness": 24, "ok": true, "t": 0.08}
+{"lam": "2-2-2-1-1", "f": 28, "dim": 26, "rows_all": 84, "engine_mismatch": 0, "viol_all_rows": 0, "det_witness": 16, "ok": true, "t": 0.23}
+{"lam": "2-2-1-1-1-1", "f": 20, "dim": 19, "rows_all": 60, "engine_mismatch": 0, "viol_all_rows": 0, "det_witness": 4, "ok": true, "t": 0.15}
+{"lam": "2-1-1-1-1-1-1", "f": 7, "dim": 6, "rows_all": 47, "engine_mismatch": 0, "viol_all_rows": 0, "det_witness": 65515, "ok": true, "t": 0.13}
+{"lam": "1-1-1-1-1-1-1-1", "f": 1, "dim": 1, "rows_all": 41, "engine_mismatch": 0, "viol_all_rows": 0, "det_witness": 1, "ok": true, "t": 0.13}
+{"stage": "done", "shapes": 22, "rows": 2444, "engine_mismatch": 0, "all_ok": true}

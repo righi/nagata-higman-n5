@@ -227,3 +227,34 @@ For the repository copy, the `tower_dir` provenance string in the 352 certificat
 **Logs.** `results/cleanroom-v4/`, with paths redacted.
 
 **Resources.** 2,692 s of wall time on 10 cores. Peak memory was about 11 GB per phase-B process.
+
+## Verification of the published archive (2026-12-07)
+This run answers a post-publication audit question: has the exact distributed archive passed the complete
+verification procedure?
+
+**Input:**
+- `KUZMIN5-archive.tar.gz`, downloaded from the published Zenodo record 10.5281/zenodo.24911129 (public URL, no
+  authentication);
+- sha256 `9278cda4e141d0fe7468079bd4460a921689a9dc7817a7a478d5a2004d6de50b`;
+- md5 `b1885967fbbe635bbe2f37b13cb589a6` (equal to the checksum Zenodo reports);
+- 37,005,136 bytes;
+- extracted into an empty directory.
+
+The archive contains the final manifest, the revised validator and the redacted provenance strings. It is identical to
+git tag `v4.0`, apart from build products and empty directories, which git does not track.
+
+**Environment:** `env -i` (PATH = conda/Sage environment + /usr/bin:/bin), an empty HOME, CPUs 14–23, MEMMAX = 20G.
+
+**Results** (`results/cleanroom-published/driver.out`):
+- `00_check_manifest.sh`: MANIFEST OK, 1615 files.
+- `01_build.sh`: BUILD OK, compiled from source.
+- `05_validate_klow.sh`: VALIDATION OK.
+- `10_klow_chain.sh`: `KLOW CHAIN DONE … wall_s=2708 result=PASS`.
+  - Degrees 8–14: 22/30/42/56/77/101/135 shapes OK (463/463), 0 failures.
+  - Sage: 446/446 minors equal and nonzero.
+  - Degree 15: 176/176 certificates OK (7 with D=0). 169 determinants are nonzero and equal the stored ones; Bareiss
+    agrees on all 169; all 169 B matrices are identical to the indep_eval B.
+- `20_hard_validate.sh`: PASS at both primes (validation).
+
+**Resources:** 2,708 s wall on 10 cores (about 7.5 core-hours), peak about 11 GB per process. The extracted archive is
+about 48 MB.

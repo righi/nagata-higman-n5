@@ -1,0 +1,7 @@
+VALIDATION OK: {"shapes": 463, "spec_rows": 134208, "K_entries": 8665247, "certs": 176, "cert_rows": 5351, "max_registrations": 1102} t=0.4s
+RESULT: PASS (validation only)
+exit 0
+VALIDATION OK: {"shapes": 463, "spec_rows": 134293, "K_entries": 8665455, "certs": 176, "cert_rows": 5351, "max_registrations": 1102} t=0.4s
+RESULT: PASS (validation only)
+exit 0
+HARD VALIDATE DONE 2026-12-07T04:27:49Z result=PASS
