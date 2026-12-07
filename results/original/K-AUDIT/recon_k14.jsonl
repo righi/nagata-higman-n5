@@ -1,0 +1,11 @@
+{"stage": "loaded", "maxrss_mb": 100, "utc": "18:00:28"}
+{"k14": "1-1-1-1-1-1-1-1-1-1-1-1-1-1", "kind": "base", "rows": [0, 1, 2, 3, 4], "ncols": 1, "dim": 1, "viol": 0, "c_mismatch": 0, "nonzero_rows": 0, "t": 0.0, "maxrss_mb": 100, "utc": "18:00:28"}
+{"k14": "2-2-2-2-2-2-1-1", "kind": "base", "rows": [0, 1, 2, 3, 4], "ncols": 1001, "dim": 0, "viol": 0, "c_mismatch": 0, "nonzero_rows": 5, "t": 0.1, "maxrss_mb": 101, "utc": "18:00:28"}
+{"k14": "10-2-1-1", "kind": "base", "rows": [0, 1, 2, 3, 4], "ncols": 2079, "dim": 3, "viol": 0, "c_mismatch": null, "nonzero_rows": 5, "t": 0.1, "maxrss_mb": 102, "utc": "18:00:28"}
+{"k14": "4-2-1-1-1-1-1-1-1-1", "kind": "base", "rows": [0, 1, 2, 3, 4], "ncols": 2079, "dim": 4, "viol": 0, "c_mismatch": null, "nonzero_rows": 4, "t": 0.1, "maxrss_mb": 102, "utc": "18:00:28"}
+{"k14": "2-2-2-2-2-1-1-1-1", "kind": "base", "rows": [0, 1, 2, 3, 4], "ncols": 1001, "dim": 1, "viol": 0, "c_mismatch": null, "nonzero_rows": 5, "t": 0.1, "maxrss_mb": 102, "utc": "18:00:28"}
+{"k14": "5-4-3-2", "kind": "lift", "rows": [0, 1, 2, 3, 4], "ncols": 275, "dim": 19, "viol": 0, "c_mismatch": 0, "nonzero_rows": 5, "t": 15.9, "maxrss_mb": 512, "utc": "18:00:44"}
+{"k14": "4-3-2-2-1-1-1", "kind": "lift", "rows": [0, 1, 2, 3, 4], "ncols": 301, "dim": 21, "viol": 0, "c_mismatch": 0, "nonzero_rows": 5, "t": 131.4, "maxrss_mb": 4236, "utc": "18:02:55"}
+{"k14": "6-3-2-1-1-1", "kind": "lift", "rows": [0, 1, 2, 3, 4], "ncols": 441, "dim": 32, "viol": 0, "c_mismatch": null, "nonzero_rows": 5, "t": 19.0, "maxrss_mb": 4695, "utc": "18:03:14"}
+{"k14": "3-3-2-2-2-1-1", "kind": "lift", "rows": [0, 1, 2, 3, 4], "ncols": 95, "dim": 6, "viol": 0, "c_mismatch": null, "nonzero_rows": 5, "t": 109.3, "maxrss_mb": 8240, "utc": "18:05:04"}
+{"k14": "4-3-2-1-1-1-1-1", "kind": "lift", "rows": [0, 1, 2, 3, 4], "ncols": 210, "dim": 16, "viol": 0, "c_mismatch": null, "nonzero_rows": 3, "t": 62.5, "maxrss_mb": 9899, "utc": "18:06:06"}

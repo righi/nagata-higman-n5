@@ -1,0 +1,180 @@
+{
+ "per_prime": {
+  "65521": {
+   "inrun813": 328,
+   "inrun14": 135,
+   "certs": 176,
+   "ver813": 328,
+   "ver13": 101,
+   "ver14": 135,
+   "ver14_done": true,
+   "certs_ok": 176,
+   "certs_done": true,
+   "spot": 97,
+   "spot_bad": 0,
+   "bad": [],
+   "final_log_present": true,
+   "final_done": true,
+   "e2e": true
+  },
+  "65519": {
+   "inrun813": 328,
+   "inrun14": 135,
+   "certs": 176,
+   "ver813": 328,
+   "ver13": 172,
+   "ver14": 135,
+   "ver14_done": true,
+   "certs_ok": 176,
+   "certs_done": true,
+   "spot": 66,
+   "spot_bad": 0,
+   "bad": [],
+   "final_log_present": true,
+   "final_done": true,
+   "e2e": true
+  }
+ },
+ "cells": {
+  "A|i": "done (328/328)",
+  "A|ii": "done (328/328)",
+  "A|iii": "done: K-LOW independent evaluator, checks C0--C5 on 328/328 shapes (46793 witness rows), 0 failures",
+  "B|i": "done (135/135)",
+  "B|ii": "done (135/135)",
+  "B|iii": "done: K-LOW, C0--C5 on 135/135 shapes (42444 witness rows), 0 failures",
+  "C|i": "done (176/176)",
+  "C|ii": "done (176/176)",
+  "C|iii": "done twice: K-LOW 176/176; independent evaluator of the audit 176/176; 169/169 matrices identical entry by entry",
+  "D|i": "done (328/328)",
+  "D|ii": "done (328/328)",
+  "D|iii": "not performed (hardened verifier: input validation only)",
+  "E|i": "done (135/135)",
+  "E|ii": "done (135/135)",
+  "E|iii": "not performed (hardened verifier: input validation only)",
+  "F|i": "done (176/176)",
+  "F|ii": "done (176/176)",
+  "F|iii": "not performed (hardened verifier: input validation only)",
+  "G|i": "done (176/176 and 176/176 full; self-checks)",
+  "G|ii": "none (rank witness from the same eliminator)",
+  "G|iii": "n/a",
+  "H|i": "done (109/109 full)",
+  "H|ii": "partial (pivot certificates re-checked on 4 small cases)",
+  "H|iii": "independent checker code (own relations and pairing): 81/109",
+  "A|iv": "done",
+  "B|iv": "done",
+  "C|iv": "done",
+  "D|iv": "done",
+  "E|iv": "done",
+  "F|iv": "done",
+  "G|iv": "n/a",
+  "H|iv": "n/a",
+  "A|v": "regressions; 150 shapes vs direct (deg 8--11)",
+  "B|v": "$d_\\mu$ = production on 134/135",
+  "C|v": "production 176/176; $D_\\lambda$ equal on 174/176",
+  "D|v": "dims equal to 65521",
+  "E|v": "dims equal to 65521",
+  "F|v": "same $D_\\lambda$ as 65521",
+  "G|v": "2nd route (direct children): 152 $\\lambda$",
+  "H|v": "98/109 at $\\ge2$ primes"
+ },
+ "kaudit_files": [
+  "<dev>/K-AUDIT/logs/adv_instr_max_65521.log",
+  "<dev>/K-AUDIT/logs/bounds.log",
+  "<dev>/K-AUDIT/logs/c_verify_deg14_p65521.jsonl",
+  "<dev>/K-AUDIT/logs/c_verify_deg14_p65521.out",
+  "<dev>/K-AUDIT/logs/check_inputs.log",
+  "<dev>/K-AUDIT/logs/coverage_summary.txt",
+  "<dev>/K-AUDIT/logs/recon_k14.jsonl",
+  "<dev>/K-AUDIT/logs/recon_k14.out",
+  "<dev>/K-AUDIT/logs/recon_k14direct.jsonl",
+  "<dev>/K-AUDIT/logs/recon_k14direct.out",
+  "<dev>/K-AUDIT/logs/recon_test.jsonl",
+  "<dev>/K-AUDIT/logs/recon_w0.jsonl",
+  "<dev>/K-AUDIT/logs/recon_w0.out",
+  "<dev>/K-AUDIT/logs/recon_w0b.out",
+  "<dev>/K-AUDIT/logs/recon_w1.jsonl",
+  "<dev>/K-AUDIT/logs/recon_w1.out",
+  "<dev>/K-AUDIT/logs/san_battery.log",
+  "<dev>/K-AUDIT/logs/selftest.log",
+  "<dev>/K-AUDIT/AUDIT-ARITH.md",
+  "<dev>/K-AUDIT/AUDIT-EVAL.md"
+ ],
+ "overrides": {
+  "KAUDIT": "complete: no defect found (AUDIT-ARITH.md, AUDIT-EVAL.md)"
+ },
+ "klow": {
+  "levels": {
+   "8": [
+    22,
+    0,
+    200
+   ],
+   "9": [
+    30,
+    0,
+    474
+   ],
+   "10": [
+    42,
+    0,
+    1989
+   ],
+   "11": [
+    56,
+    0,
+    6904
+   ],
+   "12": [
+    77,
+    0,
+    15999
+   ],
+   "13": [
+    101,
+    0,
+    21227
+   ],
+   "14": [
+    135,
+    0,
+    42444
+   ]
+  },
+  "certs_ok": 176,
+  "certs_bad": 0,
+  "D0": 7,
+  "bareiss": 169,
+  "b15": {
+   "files": 169,
+   "equal": 169,
+   "bad": []
+  },
+  "minors": 446,
+  "minors_ok": 446,
+  "selftest_ok": true,
+  "ok": true
+ },
+ "indep_eval": {
+  "ok": 176,
+  "bad": 0
+ },
+ "compare_entries": {
+  "done": true,
+  "certs": 169,
+  "entries": 309211,
+  "mism": 0,
+  "D0": 7,
+  "cdet_match": 169
+ },
+ "hard": {
+  "full": true,
+  "line": "HARD FULL DONE p=65521 result=PASS kernel_parts_pass=2/2 shapes_checked=463/463 shape_bad=0 spot=47 spot_bad=0 certs_pass=176/176 certs_fail=0 certs_error=0 failed=[]",
+  "shapes": 463,
+  "shape_bad": 0,
+  "certs": 176
+ },
+ "hard_validate": {
+  "65521": true,
+  "65519": true
+ }
+}

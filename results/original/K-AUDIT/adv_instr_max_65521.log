@@ -1,0 +1,8 @@
+{"target": "1-1-1-1-1-1-1-1-1-1-1-1-1-1-1", "p": 65521, "fill": "max", "rows": 3, "dim": 1, "mismatch": 0, "nonzero": 0, "t_c": 0.11, "t_py": 7.36, "bigint": true, "instr": {"ovf": 0, "max_acc": 217758205093284, "max_prod": 4292870400, "nadd": 659729}}
+{"target": "2-1-1-1-1-1-1-1-1-1-1-1-1-1", "p": 65521, "fill": "max", "rows": 3, "dim": 3, "mismatch": 0, "nonzero": 0, "t_c": 0.19, "t_py": 12.75, "bigint": true, "instr": {"ovf": 0, "max_acc": 217758205093284, "max_prod": 4292870400, "nadd": 2874990}}
+{"target": "3-2-1-1-1-1-1-1-1-1-1-1", "p": 65521, "fill": "max", "rows": 3, "dim": 6, "mismatch": 0, "nonzero": 4, "t_c": 0.17, "t_py": 11.1, "bigint": true, "instr": {"ovf": 0, "max_acc": 217758205093284, "max_prod": 4292870400, "nadd": 5227300}}
+{"target": "2-2-2-2-2-1-1-1-1-1", "p": 65521, "fill": "max", "rows": 3, "dim": 4, "mismatch": 0, "nonzero": 12, "t_c": 0.24, "t_py": 16.75, "bigint": true, "instr": {"ovf": 0, "max_acc": 217758205093284, "max_prod": 4292870400, "nadd": 9290326}}
+{"target": "4-2-1-1-1-1-1-1-1-1-1", "p": 65521, "fill": "max", "rows": 3, "dim": 6, "mismatch": 0, "nonzero": 10, "t_c": 0.09, "t_py": 6.24, "bigint": true, "instr": {"ovf": 0, "max_acc": 217758205093284, "max_prod": 4292870400, "nadd": 10593988}}
+{"target": "7-1-1-1-1-1-1-1-1", "p": 65521, "fill": "max", "rows": 3, "dim": 4, "mismatch": 0, "nonzero": 4, "t_c": 0.01, "t_py": 1.2, "bigint": true, "instr": {"ovf": 0, "max_acc": 217758205093284, "max_prod": 4292870400, "nadd": 10802398}}
+{"target": "9-3-3", "p": 65521, "fill": "max", "rows": 3, "dim": 4, "mismatch": 0, "nonzero": 12, "t_c": 0.01, "t_py": 0.44, "bigint": true, "instr": {"ovf": 0, "max_acc": 217758205093284, "max_prod": 4292870400, "nadd": 11164228}}
+{"summary": true, "all_match": true}

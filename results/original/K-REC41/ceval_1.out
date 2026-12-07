@@ -1,0 +1,46 @@
+loaded 0.3
+{"lam": "10-1-1-1-1-1", "D": 4, "det": 65501, "stored": 65501, "match": true, "t": 0.0, "instr": null}
+{"lam": "10-3-2", "D": 12, "det": 54152, "stored": 54152, "match": true, "t": 0.0, "instr": null}
+{"lam": "11-2-1-1", "D": 3, "det": 4, "stored": 4, "match": true, "t": 0.0, "instr": null}
+{"lam": "12-1-1-1", "D": 0}
+{"lam": "13-2", "D": 0}
+{"lam": "2-2-1-1-1-1-1-1-1-1-1-1-1", "D": 1, "det": 10, "stored": 10, "match": true, "t": 0.1, "instr": null}
+{"lam": "2-2-2-2-2-2-1-1-1", "D": 1, "det": 60481, "stored": 60481, "match": true, "t": 0.1, "instr": null}
+{"lam": "3-2-2-1-1-1-1-1-1-1-1", "D": 5, "det": 47777, "stored": 47777, "match": true, "t": 0.3, "instr": null}
+{"lam": "3-2-2-2-2-2-2", "D": 3, "det": 29714, "stored": 29714, "match": true, "t": 18.8, "instr": null}
+{"lam": "3-3-2-2-2-1-1-1", "D": 17, "det": 22965, "stored": 22965, "match": true, "t": 63.6, "instr": null}
+{"lam": "3-3-3-2-2-1-1", "D": 22, "det": 46027, "stored": 46027, "match": true, "t": 50.9, "instr": null}
+{"lam": "3-3-3-3-3", "D": 3, "det": 33404, "stored": 33404, "match": true, "t": 4.8, "instr": null}
+{"lam": "4-2-2-2-1-1-1-1-1", "D": 19, "det": 47046, "stored": 47046, "match": true, "t": 136.0, "instr": null}
+{"lam": "4-3-2-1-1-1-1-1-1", "D": 35, "det": 44597, "stored": 44597, "match": true, "t": 263.1, "instr": null}
+{"lam": "4-3-3-1-1-1-1-1", "D": 35, "det": 65485, "stored": 65485, "match": true, "t": 157.3, "instr": null}
+{"lam": "4-3-3-3-2", "D": 22, "det": 38963, "stored": 38963, "match": true, "t": 56.3, "instr": null}
+{"lam": "4-4-2-2-2-1", "D": 44, "det": 31166, "stored": 31166, "match": true, "t": 95.5, "instr": null}
+{"lam": "4-4-3-3-1", "D": 32, "det": 46759, "stored": 46759, "match": true, "t": 41.2, "instr": null}
+{"lam": "5-1-1-1-1-1-1-1-1-1-1", "D": 3, "det": 32779, "stored": 32779, "match": true, "t": 0.1, "instr": null}
+{"lam": "5-2-2-2-2-1-1", "D": 31, "det": 34095, "stored": 34095, "match": true, "t": 57.4, "instr": null}
+{"lam": "5-3-2-2-1-1-1", "D": 95, "det": 7777, "stored": 7777, "match": true, "t": 248.2, "instr": null}
+{"lam": "5-3-3-2-2", "D": 53, "det": 33328, "stored": 33328, "match": true, "t": 106.3, "instr": null}
+{"lam": "5-4-2-2-1-1", "D": 110, "det": 34199, "stored": 34199, "match": true, "t": 110.8, "instr": null}
+{"lam": "5-4-3-3", "D": 29, "det": 52216, "stored": 52216, "match": true, "t": 22.0, "instr": null}
+{"lam": "5-5-2-1-1-1", "D": 52, "det": 62156, "stored": 62156, "match": true, "t": 32.2, "instr": null}
+{"lam": "5-5-4-1", "D": 22, "det": 52323, "stored": 52323, "match": true, "t": 0.7, "instr": null}
+{"lam": "6-2-2-1-1-1-1-1", "D": 31, "det": 7601, "stored": 7601, "match": true, "t": 37.4, "instr": null}
+{"lam": "6-3-2-1-1-1-1", "D": 86, "det": 45246, "stored": 45246, "match": true, "t": 86.5, "instr": null}
+{"lam": "6-3-3-2-1", "D": 95, "det": 56349, "stored": 56349, "match": true, "t": 62.7, "instr": null}
+{"lam": "6-4-2-2-1", "D": 110, "det": 32901, "stored": 32901, "match": true, "t": 35.0, "instr": null}
+{"lam": "6-5-1-1-1-1", "D": 31, "det": 57119, "stored": 57119, "match": true, "t": 2.1, "instr": null}
+{"lam": "6-5-4", "D": 13, "det": 22229, "stored": 22229, "match": true, "t": 0.3, "instr": null}
+{"lam": "7-1-1-1-1-1-1-1-1", "D": 5, "det": 55425, "stored": 55425, "match": true, "t": 0.0, "instr": null}
+{"lam": "7-2-2-2-2", "D": 18, "det": 26650, "stored": 26650, "match": true, "t": 3.0, "instr": null}
+{"lam": "7-3-3-1-1", "D": 65, "det": 1317, "stored": 1317, "match": true, "t": 4.0, "instr": null}
+{"lam": "7-4-2-2", "D": 55, "det": 37697, "stored": 37697, "match": true, "t": 1.2, "instr": null}
+{"lam": "7-5-2-1", "D": 51, "det": 54914, "stored": 54914, "match": true, "t": 0.3, "instr": null}
+{"lam": "7-7-1", "D": 4, "det": 10089, "stored": 10089, "match": true, "t": 0.0, "instr": null}
+{"lam": "8-2-2-2-1", "D": 29, "det": 45658, "stored": 45658, "match": true, "t": 0.5, "instr": null}
+{"lam": "8-3-3-1", "D": 35, "det": 7176, "stored": 7176, "match": true, "t": 0.2, "instr": null}
+{"lam": "8-5-1-1", "D": 22, "det": 17880, "stored": 17880, "match": true, "t": 0.0, "instr": null}
+{"lam": "9-1-1-1-1-1-1", "D": 5, "det": 64396, "stored": 64396, "match": true, "t": 0.0, "instr": null}
+{"lam": "9-3-1-1-1", "D": 23, "det": 25430, "stored": 25430, "match": true, "t": 0.0, "instr": null}
+{"lam": "9-4-2", "D": 21, "det": 20992, "stored": 20992, "match": true, "t": 0.0, "instr": null}
+{"done": true, "t": 1702.9, "instr": null}

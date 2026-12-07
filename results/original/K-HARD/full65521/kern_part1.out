@@ -1,0 +1,10 @@
+VALIDATION OK: {"shapes": 463, "spec_rows": 134208, "K_entries": 8665247, "certs": 176, "cert_rows": 5351, "max_registrations": 1102} t=0.5s
+deg 8: shapes 11 bad 0 spot 0/0 t=0s
+deg 9: shapes 26 bad 0 spot 3/0 t=0s
+deg 10: shapes 47 bad 0 spot 6/0 t=2s
+deg 11: shapes 75 bad 0 spot 10/0 t=18s
+deg 12: shapes 113 bad 0 spot 16/0 t=147s
+deg 13: shapes 163 bad 0 spot 24/0 t=904s
+deg 14: shapes 230 bad 0 spot 24/0 t=2816s
+{"check": "summary", "dir": "<dev>/K-HARD/../K-LCHK/data/p65521", "p": 65521, "shapes": 230, "shape_bad": 0, "certs": 0, "certs_ok": 0, "certs_checked": 0, "full_mode": false, "result": "PASS", "missing": [], "spot": 24, "spot_bad": 0, "t": 2816.0, "utc": "2026-12-06T20:59:00Z"}
+RESULT: PASS

@@ -1,0 +1,10 @@
+HARD FULL START 2026-12-07T00:19:07Z p=65521 cpus=20 21 22 23 stageA=0 arena_mw=500 mem=7G
+stage B start 2026-12-07T00:19:07Z
+stage B end 2026-12-07T01:01:45Z
+certs_pass=175/176 failed=['4-3-2-2-1-1-1-1']
+HARD FULL DONE p=65521 result=FAIL wall_s=2558 2026-12-07T01:01:46Z
+HARD FULL START 2026-12-07T01:02:24Z p=65521 cpus=20 stageA=0 arena_mw=500 mem=14G
+stage B start 2026-12-07T01:02:24Z
+stage B end 2026-12-07T01:10:21Z
+certs_pass=176/176 failed=[]
+HARD FULL DONE p=65521 result=PASS wall_s=477 2026-12-07T01:10:21Z

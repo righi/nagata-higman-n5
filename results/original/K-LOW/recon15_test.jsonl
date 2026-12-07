@@ -1,0 +1,5 @@
+{"lam": "15", "D": 0, "corners": [0], "child_dims": [0], "det": null, "ok": true, "bad": [], "t": 0, "maxrss_mb": 145, "utc": "2026-12-06T20:17:55"}
+{"lam": "11-4", "D": 1, "corners": [0, 1], "child_dims": [1, 0], "det": 65520, "det_stored": 65520, "det_bareiss": 65520, "indep_eval_B_mismatch": 0, "Bsha": "777685ce454c7e91", "ok": true, "bad": [], "t": 0.0, "memo_gb": 0.06, "maxrss_mb": 145, "utc": "2026-12-06T20:17:55"}
+{"lam": "9-3-3", "D": 11, "corners": [0, 2], "child_dims": [4, 7], "det": 6415, "det_stored": 6415, "det_bareiss": 6415, "indep_eval_B_mismatch": 0, "Bsha": "cad66bc82d17d59a", "ok": true, "bad": [], "t": 0.2, "memo_gb": 0.06, "maxrss_mb": 152, "utc": "2026-12-06T20:17:55"}
+{"lam": "13-1-1", "D": 0, "corners": [0, 2], "child_dims": [0, 0], "det": null, "ok": true, "bad": [], "t": 0, "maxrss_mb": 152, "utc": "2026-12-06T20:17:55"}
+{"stage": "done", "maxrss_mb": 152, "utc": "2026-12-06T20:17:55"}

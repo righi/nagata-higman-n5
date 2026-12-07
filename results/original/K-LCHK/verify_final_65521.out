@@ -1,0 +1,4 @@
+tests/verify_final.sh: line 14: 3693613 Killed                     systemd-run --user --scope -q -p MemoryMax=20G env OPENBLAS_NUM_THREADS=1 taskset -c 0-7 nice -n 15 python3 verify_certs.py --dir data/p$p --p $p --n 5 --base 8 --top 15 --check_from $cf --part $i/2 --spot 1 --spot_every 6 --spot_maxdeg 13 --spot_top 0 --arena_limit_mw 1600 --log logs/verify_p${p}_final_part$i.jsonl > logs/verify_p${p}_final_part$i.out 2>&1
+tests/verify_final.sh: line 14: 3693614 Killed                     systemd-run --user --scope -q -p MemoryMax=20G env OPENBLAS_NUM_THREADS=1 taskset -c 0-7 nice -n 15 python3 verify_certs.py --dir data/p$p --p $p --n 5 --base 8 --top 15 --check_from $cf --part $i/2 --spot 1 --spot_every 6 --spot_maxdeg 13 --spot_top 0 --arena_limit_mw 1600 --log logs/verify_p${p}_final_part$i.jsonl > logs/verify_p${p}_final_part$i.out 2>&1
+VERIFY DONE 65521
+D14 VERIFY DONE Sun Dec  6 06:34:07 PM UTC 2026

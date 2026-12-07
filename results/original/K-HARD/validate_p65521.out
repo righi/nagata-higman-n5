@@ -1,0 +1,4 @@
+689d60e0d53b9903f44b46574068f89e8a1e5b4797955369240658f8b8c286d4  verify_certs_v2.py
+VALIDATION OK: {"shapes": 463, "spec_rows": 134208, "K_entries": 8665247, "certs": 176, "cert_rows": 5351, "max_registrations": 1102} t=0.9s
+RESULT: PASS (validation only)
+exit 0

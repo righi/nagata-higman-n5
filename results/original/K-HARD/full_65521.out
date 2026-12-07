@@ -1,0 +1,14 @@
+HARD FULL START 2026-12-06T20:12:03Z data=<dev>/K-HARD/../K-LCHK/data/p65521
+689d60e0d53b9903f44b46574068f89e8a1e5b4797955369240658f8b8c286d4  <dev>/K-HARD/verify_certs_v2.py
+88527aff9a21842c7ec9a10e919bd00e1ea3facde9f0d574ed3a28dd792b7603  <dev>/K-HARD/lchk/eng.py
+74c9be460a66b7677ab8d2761faefca9c864cab37d0cdb725908bd10a248b879  <dev>/K-HARD/lchk/ffpack.py
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  <dev>/K-HARD/lchk/__init__.py
+b3fd6e8db24f2a25ae7e5637a607bac6eabf8e7c6721bc0814ff8c98c65f239a  <dev>/K-HARD/lchk/kcore.py
+8713e988862e0726eff19b91ce41fe6f28a3ac678f66f7898c36b9ef60cdc8e3  <dev>/K-HARD/lchk/pyeval.py
+800bef3a7cfd98f69866829357518d65d3529c8eb491d1a4fbc912ba0fd5c825  <dev>/K-HARD/lchk/tower.py
+def3e9c99e4ef0f2f62700c3fb5aa4090766de2628a21d88fde25f4a36c61df3  <dev>/K-HARD/lchk/liblift.so
+stage A part 0 done rc=0 2026-12-06T20:58:06Z
+stage A part 1 done rc=0 2026-12-06T20:59:01Z
+stage B start 2026-12-06T20:59:01Z
+HARD FULL DONE p=65521 result=PASS kernel_parts_pass=2/2 shapes_checked=463/463 shape_bad=0 spot=47 spot_bad=0 certs_pass=176/176 certs_fail=0 certs_error=0 failed=[]
+finished 2026-12-06T22:00:45Z

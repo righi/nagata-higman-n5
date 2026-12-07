@@ -1,0 +1,4 @@
+{"test": "T1_base_pairing_vs_literal_polytabloid", "words": 55613, "mismatches": 0, "t": 8.6}
+{"test": "T2_lift_tower_vs_literal_forward_lift", "words": 87102, "mismatches": 0, "hw_failures": 0, "t": 12.4}
+{"test": "T3_negative_control_D_plus_1", "cases": 23, "not_hw": 23}
+{"test": "T2b_full_bases_vs_literal_and_branching_rank", "words": 8764, "mismatches": 0, "rank_ne_f": 0, "hw_failures": 0, "t": 3.2}

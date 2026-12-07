@@ -1,0 +1,30 @@
+{"deg": 9, "lam": "2-2-2-1-1-1", "kind": "lift", "rows": [1, 46, 19], "ncols": 45, "nonzero_entries": 130, "mismatches": 0, "t": 0.3}
+{"deg": 9, "lam": "4-2-1-1-1", "kind": "lift", "rows": [2, 35, 20], "ncols": 151, "nonzero_entries": 444, "mismatches": 0, "t": 0.1}
+{"deg": 9, "lam": "5-1-1-1-1", "kind": "lift", "rows": [9, 1, 11], "ncols": 49, "nonzero_entries": 138, "mismatches": 0, "t": 0.0}
+{"deg": 9, "lam": "5-2-1-1", "kind": "lift", "rows": [19, 36, 39], "ncols": 128, "nonzero_entries": 377, "mismatches": 0, "t": 0.0}
+{"deg": 9, "lam": "3-2-1-1-1-1", "kind": "lift", "rows": [30, 9, 17], "ncols": 93, "nonzero_entries": 260, "mismatches": 0, "t": 0.2}
+{"deg": 9, "lam": "8-1", "kind": "lift", "rows": [0], "ncols": 1, "nonzero_entries": 1, "mismatches": 0, "t": 0.0}
+{"deg": 9, "lam": "6-2-1", "kind": "lift", "rows": [8, 17, 4], "ncols": 55, "nonzero_entries": 154, "mismatches": 0, "t": 0.0}
+{"deg": 9, "lam": "1-1-1-1-1-1-1-1-1", "kind": "lift", "rows": [25], "ncols": 1, "nonzero_entries": 1, "mismatches": 0, "t": 0.2}
+{"deg": 9, "lam": "5-4", "kind": "lift", "rows": [3, 4, 0], "ncols": 25, "nonzero_entries": 72, "mismatches": 0, "t": 0.0}
+{"deg": 9, "lam": "3-3-1-1-1", "kind": "lift", "rows": [7, 27, 32], "ncols": 103, "nonzero_entries": 309, "mismatches": 0, "t": 0.1}
+{"deg": 9, "lam": "5-2-2", "kind": "lift", "rows": [10, 3, 11], "ncols": 78, "nonzero_entries": 230, "mismatches": 0, "t": 0.0}
+{"deg": 9, "lam": "2-1-1-1-1-1-1-1", "kind": "lift", "rows": [5, 2], "ncols": 7, "nonzero_entries": 13, "mismatches": 0, "t": 0.3}
+{"deg": 9, "lam": "4-1-1-1-1-1", "kind": "lift", "rows": [8, 15, 14], "ncols": 45, "nonzero_entries": 123, "mismatches": 0, "t": 0.1}
+{"deg": 9, "lam": "4-3-2", "kind": "lift", "rows": [62, 26, 2], "ncols": 122, "nonzero_entries": 366, "mismatches": 0, "t": 0.1}
+{"deg": 9, "lam": "3-3-2-1", "kind": "lift", "rows": [33, 16, 27], "ncols": 139, "nonzero_entries": 415, "mismatches": 0, "t": 0.1}
+{"deg": 9, "lam": "3-2-2-1-1", "kind": "lift", "rows": [15, 26, 6], "ncols": 141, "nonzero_entries": 414, "mismatches": 0, "t": 0.2}
+{"deg": 9, "lam": "6-1-1-1", "kind": "lift", "rows": [8, 12, 0], "ncols": 31, "nonzero_entries": 70, "mismatches": 0, "t": 0.0}
+{"deg": 9, "lam": "4-4-1", "kind": "lift", "rows": [16, 12, 9], "ncols": 58, "nonzero_entries": 173, "mismatches": 0, "t": 0.0}
+{"deg": 9, "lam": "3-2-2-2", "kind": "lift", "rows": [5, 9, 12], "ncols": 71, "nonzero_entries": 207, "mismatches": 0, "t": 0.1}
+{"deg": 9, "lam": "4-3-1-1", "kind": "lift", "rows": [27, 25, 34], "ncols": 164, "nonzero_entries": 488, "mismatches": 0, "t": 0.0}
+{"deg": 9, "lam": "4-2-2-1", "kind": "lift", "rows": [1, 34, 2], "ncols": 167, "nonzero_entries": 500, "mismatches": 0, "t": 0.1}
+{"deg": 9, "lam": "7-1-1", "kind": "lift", "rows": [10, 13, 5], "ncols": 10, "nonzero_entries": 21, "mismatches": 0, "t": 0.0}
+{"deg": 9, "lam": "5-3-1", "kind": "lift", "rows": [20, 5, 16], "ncols": 103, "nonzero_entries": 309, "mismatches": 0, "t": 0.0}
+{"deg": 9, "lam": "7-2", "kind": "lift", "rows": [0, 4, 3], "ncols": 9, "nonzero_entries": 9, "mismatches": 0, "t": 0.0}
+{"deg": 9, "lam": "3-1-1-1-1-1-1", "kind": "lift", "rows": [2, 11, 8], "ncols": 24, "nonzero_entries": 60, "mismatches": 0, "t": 0.2}
+{"deg": 9, "lam": "2-2-2-2-1", "kind": "lift", "rows": [11, 8, 4], "ncols": 38, "nonzero_entries": 94, "mismatches": 0, "t": 0.2}
+{"deg": 9, "lam": "2-2-1-1-1-1-1", "kind": "lift", "rows": [25, 0, 4], "ncols": 25, "nonzero_entries": 73, "mismatches": 0, "t": 0.2}
+{"deg": 9, "lam": "3-3-3", "kind": "lift", "rows": [2, 5, 13], "ncols": 33, "nonzero_entries": 99, "mismatches": 0, "t": 0.0}
+{"deg": 9, "lam": "6-3", "kind": "lift", "rows": [1, 3, 0], "ncols": 24, "nonzero_entries": 55, "mismatches": 0, "t": 0.0}
+{"stage": "done", "deg": 9, "rows": 82, "mismatches": 0}

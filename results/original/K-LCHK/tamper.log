@@ -1,0 +1,5 @@
+{"test": "tamper", "case": "cert_det", "shape_bad": 0, "certs_ok": 41, "certs": 42, "rejected": true}
+{"test": "tamper", "case": "cert_dup_row", "shape_bad": 0, "certs_ok": 41, "certs": 42, "rejected": true}
+{"test": "tamper", "case": "cert_corner", "shape_bad": 0, "certs_ok": 41, "certs": 42, "rejected": true}
+{"test": "tamper", "case": "kernel_entry", "shape_bad": 5, "certs_ok": 33, "certs": 42, "rejected": true}
+{"test": "tamper", "case": "kernel_col_dropped", "shape_bad": 1, "certs_ok": 38, "certs": 42, "rejected": true}

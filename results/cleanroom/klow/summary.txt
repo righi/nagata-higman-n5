@@ -1,0 +1,15 @@
+selftest {"test": "T1_base_pairing_vs_literal_polytabloid", "words": 55613, "mismatches": 0, "t": 1.6}
+selftest {"test": "T2_lift_tower_vs_literal_forward_lift", "words": 87102, "mismatches": 0, "hw_failures": 0, "t": 2.3}
+selftest {"test": "T3_negative_control_D_plus_1", "cases": 23, "not_hw": 23}
+selftest {"test": "T2b_full_bases_vs_literal_and_branching_rank", "words": 8764, "mismatches": 0, "rank_ne_f": 0, "hw_failures": 0, "t": 1.0}
+lit8 records 23 last {"stage": "done", "shapes": 22, "rows": 2444, "engine_mismatch": 0, "all_ok": true}
+deg 8: shapes ok 22/22  witness rows 200  bad []
+deg 9: shapes ok 30/30  witness rows 474  bad []
+deg 10: shapes ok 42/42  witness rows 1989  bad []
+deg 11: shapes ok 56/56  witness rows 6904  bad []
+deg 12: shapes ok 77/77  witness rows 15999  bad []
+deg 13: shapes ok 101/101  witness rows 21227  bad []
+deg 14: shapes ok 135/135  witness rows 42444  bad []
+sage det: minors 446, equal to own det and nonzero 446, bad []
+deg 15: certificates ok 176/176 (D=0: 7); det = stored det, nonzero: 169; Bareiss cross-check 169; B identical to indep_eval B: 169; bad []
+RESULT PASS

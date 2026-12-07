@@ -1,0 +1,8 @@
+{"check": "validate", "ok": true, "t": 0.4, "shapes": 463, "spec_rows": 134208, "K_entries": 8665247, "certs": 176, "cert_rows": 5351, "max_registrations": 1102, "utc": "2026-12-07T00:51:54Z"}
+{"check": "level", "deg": 8, "shapes_so_far": 0, "bad": 0, "spot": 0, "spot_bad": 0, "t": 0.0, "utc": "2026-12-07T00:51:54Z"}
+{"check": "level", "deg": 9, "shapes_so_far": 0, "bad": 0, "spot": 0, "spot_bad": 0, "t": 0.0, "utc": "2026-12-07T00:51:54Z"}
+{"check": "level", "deg": 10, "shapes_so_far": 0, "bad": 0, "spot": 0, "spot_bad": 0, "t": 0.1, "utc": "2026-12-07T00:51:54Z"}
+{"check": "level", "deg": 11, "shapes_so_far": 0, "bad": 0, "spot": 0, "spot_bad": 0, "t": 0.1, "utc": "2026-12-07T00:51:54Z"}
+{"check": "level", "deg": 12, "shapes_so_far": 0, "bad": 0, "spot": 0, "spot_bad": 0, "t": 0.3, "utc": "2026-12-07T00:51:54Z"}
+{"check": "level", "deg": 13, "shapes_so_far": 0, "bad": 0, "spot": 0, "spot_bad": 0, "t": 0.3, "utc": "2026-12-07T00:51:54Z"}
+{"check": "level", "deg": 14, "shapes_so_far": 0, "bad": 0, "spot": 0, "spot_bad": 0, "t": 0.5, "utc": "2026-12-07T00:51:55Z"}

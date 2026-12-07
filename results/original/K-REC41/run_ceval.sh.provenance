@@ -1,0 +1,8 @@
+#!/bin/bash
+# C-engine (shipped K-LCHK liblift.so, opaque oracle) B matrices for all 176 certs, for entry-by-entry comparison with the independent Python B (Bpy)
+cd "$(dirname "$0")"
+export PATH=<sage-env>/bin:$PATH OPENBLAS_NUM_THREADS=1 LCHK_LIB=<dev>/K-LCHK/lchk/liblift.so
+i=$1; core=$2
+systemd-run --user --scope -q -p MemoryMax=14G taskset -c $core nice -n 12 \
+  python3 -u ../K-AUDIT/src/c_eval.py --dir ../K-AUDIT/inputs/data/p65521 --certs $(paste -sd, work/c176_0$i) --out work/Bc_all > logs/ceval_$i.out 2>&1
+echo "CEVAL $i EXIT $? $(date -u)" >> logs/ceval_done.out

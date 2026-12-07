@@ -1,0 +1,876 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,amsmath,amsthm,mathtools}
+\usepackage{longtable,booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\usepackage{array}
+\newcolumntype{Q}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{mainthm}{Main Theorem}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Fp}{\mathbb{F}_p}
+\newcommand{\Fpb}{\overline{\mathbb{F}}_p}
+\newcommand{\HW}{\mathrm{HW}}
+\newcommand{\SYT}{\mathrm{SYT}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\CN}{\textbf{[CITATION NEEDED]}}
+\newcommand{\NV}[1]{\textbf{[#1]}}
+% verification-status macros, generated from the logs by scripts/status.py (see Section~\ref{sec:levels})
+\input{data/status_macros.tex}
+
+% WORKING TITLE (not yet confirmed by the author): change this one line
+\newcommand{\WorkingTitle}{The Nagata--Higman nilpotency index for $n=5$ is $15$}
+\title[The Nagata--Higman index for $n=5$]{\WorkingTitle}
+\author{Michael Amor Righi}
+\thanks{ORCID 0009-0006-3170-9540.}
+\date{PRIVATE DRAFT v3, 7 December 2026 (status tables generated 2026-12-07 01:12 UTC). Not for distribution.}
+
+\begin{document}
+
+\begin{abstract}
+Let $N(n)$ be the least $N$ such that every associative algebra over a field of characteristic $0$ satisfying $x^n=0$ satisfies $x_1x_2\cdots x_N=0$. Kuzmin proved $N(n)\ge n(n+1)/2$ and conjectured equality. The conjecture was known for $n\le 4$; for $n=5$ the best published bounds were $15\le N(5)\le 21$. We give a computer-assisted proof that $N(5)=15$, subject to the verification status stated below.
+
+We reduce the statement to the vanishing of $176$ multiplicities $m_\lambda$, $\lambda\vdash 15$, in the multilinear component of the relatively free algebra. Each $m_\lambda$ is a corank of an integer matrix whose columns are indexed by standard polytabloids; there are up to $292{,}864$ columns. We prove a ``Pieri lift'' theorem (Theorem~\ref{thm:L}): a full-rank test on a space of dimension $D_\lambda\le 120$, built from degree-$14$ data, certifies $m_\lambda=0$. Iterating it from degree $8$ upward, every linear-algebra step has at most a few thousand columns.
+
+We distinguish five levels of verification (Section~\ref{sec:levels}): (i)~in-run checks; (ii)~separate rank verification; (iii)~independent reconstruction of relations and matrix entries; (iv)~end-to-end verification of the whole chain at one prime; (v)~reproduction by alternative pipelines. At the prime $65521$ the whole chain (all kernels of degrees $8$--$14$ and all $176$ degree-$15$ certificates) has passed level~(ii), hence level~(iv) is \StatAetoe; a hardened version of the verifier with strict input validation also passed (\StatHard). Level~(iii) at $65521$ is \StatKlow: a second row evaluator, written from the definitions without reading or calling the original engine, re-checked all \NklowShapes{} stored kernels and rebuilt all $176$ certificates, and a third evaluator rebuilt all $176$ certificate matrices as well. With a sufficiency lemma (Lemma~\ref{lem:suff}) this removes the original C engine from the trusted computing base. Level~(v) holds: an independent production pipeline reproduced the result at two further primes, and direct full-rank computations confirm the $109$ partitions in the hook class $k\le3$. The result is conditional on the correctness of the trusted computing base (Section~\ref{sec:trust}) and has not been reviewed by a human expert.
+\end{abstract}
+
+\maketitle
+
+\noindent\textbf{Status of this draft.} Private working draft prepared with substantial AI assistance (drafting, code and computations; see the statement at the end); it has not been reviewed by a human expert. Citations whose theorem or section numbers could not be checked against the source are marked as such, in the text and in the bibliography. Every verification-status statement in this draft is generated from the computation logs (Section~\ref{sec:levels}); a level not shown complete by a log is reported as \emph{pending}. Section~\ref{sec:limitations} lists what remains open before any release.
+
+\tableofcontents
+
+%==========================================================
+\section{Introduction}\label{sec:intro}
+
+Let $K$ be a field of characteristic $0$, and let $\mathrm{Nil}_n$ be the variety of associative, not necessarily unital, $K$-algebras satisfying $x^n=0$. By the Dubnov--Ivanov--Nagata--Higman theorem \cite{DI43,Na52,Hi56}, every algebra in $\mathrm{Nil}_n$ is nilpotent, of index at most $2^n-1$. Let $N(n)$ denote the least such index (the \emph{Nagata--Higman index}). Razmyslov proved $N(n)\le n^2$ \cite{Ra74}. Kuzmin proved $N(n)\ge n(n+1)/2$ and conjectured that equality holds \cite{Ku75}; see the statement in \cite[\S1]{SZ04}.
+
+The values $N(2)=3$ and $N(3)=6$ are classical (Higman; see \cite[\S1]{SZ04}). Vaughan-Lee proved $N(4)=10$ in characteristic $0$ with a computer algorithm for graded algebras \cite{VL93}. For $n=5$, the recursion $N(n)\le 2N(n-1)+1$, attributed to \cite{Hi56}, gives $N(5)\le 21$. To our knowledge this was the best published upper bound; see the statement in the recent preprint \cite[\S1.2]{Go26}. Shestakov and Zhukavets \cite{SZ04} used Vaughan-Lee's superalgebra reduction \cite{VL98}. It reduces the case $n=5$ to $k$-generator $\mathrm{Nil}_5$-superalgebras with $k\le5$. They proved the case $k=2$ \cite[Theorem~3.1]{SZ04} and called the general case ``a huge computation, even on a supercomputer'' \cite[p.~116]{SZ04}. Eick computed the relatively free $2$-generator algebra $A(2,5,F)$ in characteristic $0$ by a nilpotent quotient algorithm; it has dimension $988$ and nilpotency degree $15$ \cite[Theorem~2 and \S4.6]{Ei11}. She notes that this gives Kuzmin's conjecture for $d=2$ generators and $n=5$ \cite[\S1]{Ei11}. In our terms this covers the partitions $\lambda\vdash15$ with at most two rows, which also have $k(\lambda)\le2$. Nil algebras over other fields are treated in \cite{Lo12,LS13}.
+
+\begin{mainthm}
+Assume the correctness of the trusted computing base described in Section~\ref{sec:trust}, and that the stored certificate chain at the prime $p=65521$ passes the checks of Lemma~\ref{lem:suff} at every degree $8$--$14$ and the certificate checks at degree $15$ (Section~\ref{sec:levels}). Then every associative algebra over a field of characteristic $0$ satisfying $x^5=0$ satisfies $x_1x_2\cdots x_{15}=0$. Together with Kuzmin's lower bound, $N(5)=15$.
+\end{mainthm}
+
+\noindent\emph{Status of the hypothesis.} The chain at $65521$ consists of kernels at degrees $8$--$14$ and $176$ certificates at degree $15$. All of them passed the in-run checks (level (i)) and the separate verifier (level (ii): \NverAlow/328 kernels of degrees $8$--$13$, \NverAfourteen/135 of degree $14$, \NcertokA/176 certificates). The hardened verifier passed on \NhardShapes/463 kernels and \NhardCerts/176 certificates. Independently of the original engine, the checks C0--C5 of Lemma~\ref{lem:suff} hold for all \NklowShapes{} kernels, and all \NklowCerts/176 certificate matrices were rebuilt with nonzero determinants equal to the stored ones (level (iii), \StatKlow). Table~\ref{tab:status} gives the status of every stage.
+
+\subsection*{Outline of the method}
+\begin{enumerate}[leftmargin=*]
+\item \emph{Reduction to multiplicities} (\S\ref{sec:reduction}). The statement is equivalent to $m_\lambda=0$ for all $176$ partitions $\lambda\vdash15$. Here $m_\lambda$ is the multiplicity of the Specht module $S^\lambda$ in $P_{15}/(P_{15}\cap I)$, where $I$ is the T-ideal generated by $x^5$.
+\item \emph{Highest-weight reformulation} (\S\ref{sec:hw}). We have $m_\lambda=f_\lambda-\rank_\Q M_\lambda$, where $M_\lambda[r,T]=\ip{r}{e_T}$. Here $r$ runs over a spanning set of the relations of weight $\lambda$, and $e_T$ runs over the $f_\lambda$ standard polytabloids. A full rank modulo any prime $p$ implies $m_\lambda=0$ (Lemma~\ref{lem:modp}).
+\item \emph{The Pieri lift} (\S\S\ref{sec:modular}--\ref{sec:L}). For $p>15$, the possible null vectors at degree $15$ lie in an explicit space, of dimension $D_\lambda=\sum_a d_{\lambda-\varepsilon_a}$. It is built from the degree-$14$ null spaces by an explicit highest-weight lifting operator $v_a$ (Theorem~\ref{thm:L}). The same statement, applied at every degree, gives a \emph{tower} (\S\ref{sec:tower}).
+\item \emph{Certified computation} (\S\S\ref{sec:soundness}--\ref{sec:results}). Starting from direct kernels at degree $8$, we lift degree by degree to $14$. At every level the null space comes with a rank witness. At degree $15$ we exhibit, for every $\lambda$, a nonsingular $D_\lambda\times D_\lambda$ minor of the test matrix. The maximum is $D_{(5,4,3,2,1)}=120$, against $f_{(5,4,3,2,1)}=292{,}864$. Section~\ref{sec:levels} states which of these witnesses have been rechecked, and by what.
+\end{enumerate}
+
+The method computes Specht isotypic ranks modulo $p$. This idea also appears in the publicly available code accompanying the recent work of Goel \cite{Go26}, where it is used for $(n,m)=(4,10)$. We report this from our literature search and have not audited that code. Explicit one-box Pieri inclusions of polynomial $GL$-modules, and their computer implementation, are not new. Our lifting operator $v_a$ (Definition~\ref{def:lift}) is Olver's one-box inclusion \cite{Ol82}, in the form given in \cite[\S1.2, (1.4)--(1.5)]{SW11}, evaluated on a highest-weight vector and with the new letter appended on the right instead of the left. The sign $(-1)^s$ and the denominators $D(j_t)$ agree term by term with Olver's coefficients, and the two vectors coincide: both are highest-weight vectors of weight $\lambda$ in $L(\mu)\otimes V$ with the same $x_a$-component, and this highest-weight space is one-dimensional. Explicit Pieri maps, including the general skew case, go back to Olver \cite{Ol82} and Maliakas--Olver \cite{MO92}. Non-recursive formulas are given in \cite{HMS21}, and Olver's formula is implemented in the Macaulay2 package \texttt{PieriMaps} \cite{Sa09}. We compared $v_a$ with \texttt{PieriMaps} on all one-box additions with $2\le|\lambda|\le5$ for $GL_3$ and $GL_5$ ($46$ cases) \cite[\texttt{K-NOV2/PIERIMAPS.md}]{ARCH}. After mirroring the tensor factors, the two maps agree exactly when highest-weight vectors are normalized as products of column wedges; in the tableau basis of \texttt{PieriMaps} they differ by the scalar $\lambda_a$. We claim no novelty for $v_a$.
+
+Other ingredients are known as well. Sch\"utzer's recent tables of identities of matrix algebras \cite{Sch26} use certified upper bounds for PI multiplicities systematically. These come from highest-weight evaluation and from minors that are nonzero modulo a prime. They are valid for any subset of the equations, because dropping equations only enlarges the kernel. Those tables also propagate bounds from degree $d$ to $d+1$, but only as integer multiplicity intervals, via the one-box Pieri rule. Vaughan-Lee's graded-algebra algorithm \cite[\S2]{VL93}, a variant of the nilpotent quotient algorithm (generalized in \cite[\S3]{Ei11}), computes a basis of $A/A^{c+1}$ from one of $A/A^{c}$. It introduces new generators for the products of basis elements of weight $c-1$ with generators (a covering algebra), substitutes basis elements of all weights into all partial linearizations of the identities, and factors out the subspace so obtained. This is the quotient-side counterpart of the inclusion $J_d^\perp\subseteq J_{d-1}^\perp\otimes V$ used below, including the substitution of lower-degree elements into the identity (our relations $R_d$), and it too performs the computation at each degree in coordinates inherited from the previous degree. It works with whole homogeneous components rather than highest-weight multiplicity spaces, uses no Pieri lifts, and, since all substitutions are made, produces exact kernels rather than certified containing spaces. Eick's algorithm for $A(d,n,F)$ \cite[\S4.1]{Ei11} proceeds in the same way: from the class-$c$ quotient $B_c$ it forms the covering algebra $B_c^*$ and factors out the span of the images of $b_1^n$ under $\mathrm{Aut}(B_c)$; this is again exact, on the whole $d$-generator algebra, without isotypic compression. For $N(4)=10$ Vaughan-Lee first reduced the problem, using Young-symmetrizer idempotents and tensor products with commutative and Grassmann-type algebras, to eight computations in $3$- and $4$-generator (super)algebras. He carried these out modulo $7$ and transferred the result to characteristic $0$ by an integrality argument \cite[\S3]{VL93}; our Lemma~\ref{lem:modp} plays the same role. The fill-and-reduce method \cite[\S2]{BMP16} lifts identities of degree $n$ to their consequences in degree $n+1$ and separates old from new identities in each isotypic component. All of its rank computations take place in the full multiplicity coordinates.
+
+We combine explicit highest-weight Pieri inclusions with recursively certified containing spaces for polynomial identity kernels. At each degree, the surviving multiplicity space of every isotypic component is represented by a space of highest-weight vectors. A rank witness certifies that this space contains every genuine survivor (Lemmas~\ref{lem:tower} and~\ref{lem:wit}). The rank computation at the next degree is then performed in coordinates inherited, through the lifts $v_a$, from the surviving spaces at the preceding degree, rather than in the full Specht multiplicity space. Further valid identities then cut the lifted space down. The chain closes with independently checkable modular rank certificates (Theorem~\ref{thm:L}). Applied to the identity $x^5=0$, the method reduces the largest final rank test from $292{,}864$ columns to $120$. To our knowledge, certified containing highest-weight kernels, lifted one box at a time to serve as the coordinates of the next degree's rank problem, have not previously been used for polynomial identities. Each ingredient is known: explicit Pieri inclusions \cite{Ol82,MO92,SW11,HMS21,Sa09}; modular rank witnesses and the validity of sampled equations for upper bounds \cite{Sch26}; and degree-by-degree construction in inherited coordinates on the quotient side \cite{VL93,Ei11}. Our contribution is their combination into a recursive certified tower, and its application to $(n,m)=(5,15)$. This statement is qualified: we consulted \cite{VL93,Ei11} in full, but not the full text of \cite{VL98}, nor the manuscript that accompanies \cite{Sch26}. To our knowledge, no proof of $N(5)=15$, and no upper bound below $21$, has previously appeared (literature search of 6 December 2026; several databases were unavailable at the time, see \cite[\texttt{K-NOV2/NOVELTY-FINAL.md}]{ARCH}).
+
+%==========================================================
+\section{Reduction to Specht multiplicities}\label{sec:reduction}
+
+Throughout, $F\langle X\rangle$ is the free associative algebra \emph{without unit} on a countable set $X$. A \emph{word} is a nonempty monomial. Let $I\subset \Q\langle X\rangle$ be the T-ideal generated by $x^5$, i.e.\ the smallest ideal that contains $x^5$ and is stable under all endomorphisms. For $n\ge1$ let
+\[ s_n(y_1,\dots,y_n)=\sum_{\sigma\in S_n} y_{\sigma(1)}\cdots y_{\sigma(n)}. \]
+
+\begin{lemma}[linearisation]\label{lem:lin}
+Over a field of characteristic $0$, the T-ideal generated by $x^n$ equals the T-ideal generated by $s_n$.
+\end{lemma}
+\begin{proof}
+$s_n(x,\dots,x)=n!\,x^n$. Conversely, $s_n(x_1,\dots,x_n)$ is the multilinear component of $(x_1+\dots+x_n)^n$. T-ideals over an infinite field are multihomogeneous (Vandermonde), so this component lies in the T-ideal generated by $x^n$.
+\end{proof}
+
+Hence $I$ is spanned by the elements $a\,s_5(g_1,\dots,g_5)\,b$, where $a,b$ are words or empty and the $g_i$ are arbitrary polynomials. Expanding multilinearly, $I$ is spanned by the elements $a\,s_5(u_1,\dots,u_5)\,b$ with $u_i$ words.
+
+\noindent\emph{What soundness needs.} Every certificate below is a rank statement about finitely many explicit rows, each of which is an integer linear combination of the generators $a\,s_5(u_1,\dots,u_5)\,b$. Soundness uses only two facts: (1) every row used is a valid relation, i.e.\ lies in $I$ (or, modulo $p$, in the span $J$ of Section~\ref{sec:modular}); and (2) the rank reached is large enough. It never uses that the rows \emph{span} the relations (completeness). Completeness matters only for whether full rank is attainable at all; see Remark~\ref{rem:tspace}.
+
+Let $P_d$ be the space of multilinear polynomials in $t_1,\dots,t_d$, and $M_d=P_d/(P_d\cap I)$. Then $S_d$ acts on $M_d$ by permuting variables, and over $\Q$
+\[ M_d\cong\bigoplus_{\lambda\vdash d} m_\lambda S^\lambda, \]
+where $S^\lambda$ is the Specht module.
+
+\begin{lemma}\label{lem:Md}
+The following are equivalent: (i) every algebra in $\mathrm{Nil}_5$ over every field of characteristic $0$ satisfies $x_1\cdots x_{15}=0$; (ii) $t_1\cdots t_{15}\in I$; (iii) $M_{15}=0$; (iv) $m_\lambda=0$ for all $\lambda\vdash 15$.
+\end{lemma}
+\begin{proof}
+The equivalence (iii)$\Leftrightarrow$(iv) is immediate.
+
+(ii)$\Rightarrow$(iii): $P_{15}\cap I$ is $S_{15}$-stable, so if it contains $t_1\cdots t_{15}$ it contains every multilinear monomial.
+
+(iii)$\Rightarrow$(ii) is trivial.
+
+(ii)$\Rightarrow$(i): let $K\supseteq\Q$ and $A\in\mathrm{Nil}_5(K)$. The identities of $A$ form a T-ideal containing $x^5$, hence containing $I$ by Lemma~\ref{lem:lin}, whose generators are defined over $\Q$.
+
+(i)$\Rightarrow$(ii): apply (i) to the relatively free algebra $\Q\langle X\rangle/I$.
+\end{proof}
+
+The lower bound $N(5)\ge15$ is Kuzmin's theorem \cite{Ku75}: an algebra in $\mathrm{Nil}_5$ with a nonzero product of length $14$; see \cite[\S1]{SZ04} and \cite{Lo12}. (We have not seen Kuzmin's paper. The lower bound and the bibliographic data are cited via \cite{SZ04} and \cite{Lo12}.) If $M_{15}=0$, then $M_d=0$ for all $d\ge 15$, since $P_{d}\ni t_1\cdots t_d=(t_1\cdots t_{15})\,t_{16}\cdots t_d$. Therefore:
+
+\begin{corollary}\label{cor:goal}
+$N(5)=15$ if and only if $m_\lambda=0$ for all $176$ partitions $\lambda\vdash 15$.
+\end{corollary}
+
+\begin{remark}[hook classes]
+For a partition $\lambda$, let $k(\lambda)=\min\{e+o: \lambda_{e+1}\le o\}$, where $\lambda_i=0$ beyond the length. By Vaughan-Lee's reduction \cite{VL98} (see \cite[\S2]{SZ04}) and the Berele--Regev hook theorem \cite{BR87}, $m_\lambda$ is detected by superalgebras on $k(\lambda)$ homogeneous generators. Among $\lambda\vdash15$ there are $2,25,82,66,1$ partitions with $k=1,\dots,5$. The only partition with $k=5$ is the staircase $(5,4,3,2,1)$. The Shestakov--Zhukavets theorem \cite[Theorem~3.1]{SZ04} is equivalent to $m_\lambda=0$ for the $27$ partitions with $k\le2$. We use $k$ only for bookkeeping. Our method does not use superalgebras.
+\end{remark}
+
+\begin{remark}[T-space and T-ideal; not used in any proof below]\label{rem:tspace}
+Let $V_n$ be the linear span of all $s_n(u_1,\dots,u_n)$ with $u_i$ words. In characteristic $0$, $V_n$ equals the T-ideal generated by $x^n$; this is the ``well known'' fact quoted in \cite[\S1]{SZ04}. It explains why our rows, which are elements of $V_5$ (no outer factors), can reach full rank. It is \emph{not} part of the soundness argument (see ``What soundness needs'' above). A short proof: $V_n$ is stable under endomorphisms and hence, over an infinite field of characteristic $0$, under taking multihomogeneous components and linearisations. From $s_n(x,\dots,x,x^2)=n!\,x^{n+1}$ and linearisation in a new variable $y$, $L=\sum_{j=0}^{n}x^jyx^{n-j}\in V_n$. Since $s_n(x,\dots,x,xy)=(n-1)!\,(L-yx^n)$ and $s_n(x,\dots,x,yx)=(n-1)!\,(L-x^ny)$, both $yx^n$ and $x^ny$ lie in $V_n$. Substituting $x\mapsto\sum_i t_iv_i$ and taking the component multilinear in $t_1,\dots,t_n$ gives $y\,s_n(v_1,\dots,v_n)\in V_n$ and $s_n(v_1,\dots,v_n)\,y\in V_n$ for all words $y,v_i$. So left and right multiplication by a word maps every generator of $V_n$ into $V_n$; by linearity it maps $V_n$ into $V_n$. Thus $V_n$ is a two-sided ideal, stable under endomorphisms and containing $x^n$, so it contains the T-ideal. The reverse inclusion is clear.
+\end{remark}
+
+%==========================================================
+\section{Highest-weight reformulation and polytabloids}\label{sec:hw}
+
+Fix $\lambda\vdash d$ and $\ell\ge\ell(\lambda)$. Let $V=\spn(x_1,\dots,x_\ell)$ and $W_d=V^{\otimes d}$, the degree-$d$ part of $F\langle x_1,\dots,x_\ell\rangle$, with the basis of words. Let $\ip{\cdot}{\cdot}$ be the symmetric bilinear form for which words are orthonormal. $GL_\ell$ acts on letters and $S_d$ on positions.
+
+For $i\neq j$, let $E_{ij}$ be the derivation of $F\langle X\rangle$ with $x_j\mapsto x_i$ and $x_k\mapsto0$ for $k\ne j$. On words, $E_{ij}$ replaces one letter $j$ by $i$, summed over positions. Let $E_{ii}$ count the letters $i$. Put $e_i=E_{i,i+1}$ (raising) and $f_i=E_{i+1,i}$ (lowering). Then $\ip{E_{ij}u}{w}=\ip{u}{E_{ji}w}$ for words $u,w$. The weight of a word is $(\#1,\dots,\#\ell)$. For a subspace $X\subseteq W_d$ (over any field), set
+\[ \HW_\nu(X)=\{x\in X \text{ of weight }\nu : e_ix=0 \text{ for all } i\}. \]
+
+\begin{lemma}[polarisation]\label{lem:polar}
+Over $\Q$, $W_d/(I\cap W_d)\cong\bigoplus_{\nu\vdash d,\ \ell(\nu)\le\ell} m_\nu\, L_\Q(\nu)$ as $GL_\ell$-modules, where $L_\Q(\nu)$ is the irreducible polynomial representation with highest weight $\nu$.
+\end{lemma}
+\begin{proof}
+Let $J=P_d\cap I$. Since $\Q S_d$ is semisimple, $P_d=J\oplus J'$. Identify $P_d\otimes_{\Q S_d}V^{\otimes d}\cong V^{\otimes d}$ via $t_1\cdots t_d\otimes v_1\otimes\cdots\otimes v_d\mapsto v_1\cdots v_d$, which is $GL_\ell$-equivariant. The image of $J\otimes_{\Q S_d}V^{\otimes d}$ is contained in $I\cap W_d$, because T-ideals are closed under linear substitutions. Conversely, a multihomogeneous $g\in I\cap W_d$ of multidegree $\alpha$ satisfies $g=\frac{1}{\alpha!}(\mathcal{L}g)(x_{i_1},\dots,x_{i_d})$, where $\mathcal{L}g\in J$ is its full linearisation. Hence $W_d/(I\cap W_d)\cong M_d\otimes_{\Q S_d}V^{\otimes d}\cong\bigoplus m_\nu (S^\nu\otimes_{\Q S_d}V^{\otimes d})$. By Schur--Weyl duality, $S^\nu\otimes_{\Q S_d} V^{\otimes d}\cong L_\Q(\nu)$ if $\ell(\nu)\le\ell$ and $0$ otherwise.
+\end{proof}
+
+Let $I_\lambda=I\cap(W_d)_\lambda$ be the weight-$\lambda$ relations, and $H_\lambda=\HW_\lambda(W_d\otimes\Q)$.
+
+\begin{lemma}\label{lem:mhw}
+$m_\lambda=\dim_\Q(I_\lambda^\perp\cap H_\lambda)$, where $\perp$ is taken inside $(W_d)_\lambda$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:polar}, $m_\lambda$ is the number of highest-weight vectors of weight $\lambda$ in $W_d/I_{W}$, where $I_W=I\cap W_d$. In a polynomial $GL_\ell$-module over $\Q$, the weight-$\lambda$ space is the direct sum of the highest-weight vectors and $\sum_i f_i(\text{weight }\lambda+\alpha_i)$. Since $I_W$ is $f_i$-stable,
+\[ m_\lambda=\dim (W_d)_\lambda-\dim\big(I_\lambda+\textstyle\sum_i f_i(W_d)_{\lambda+\alpha_i}\big). \]
+Here $\alpha_i=\varepsilon_i-\varepsilon_{i+1}$. The form is nondegenerate on $(W_d)_\lambda$ (orthonormal basis), and $e_i$ is adjoint to $f_i$. Hence $(\sum_i f_i(W_d)_{\lambda+\alpha_i})^\perp=H_\lambda$, and $\dim(A+B)^\perp=\dim(A^\perp\cap B^\perp)$.
+\end{proof}
+
+\subsection*{Polytabloids}
+Identify $(W_d)_\lambda$ with the permutation module $M^\lambda$: the word $w$ corresponds to the tabloid whose row $r$ contains the positions $q$ with $w_q=r$. For a tableau $T$ of shape $\lambda$ filled with the positions $1,\dots,d$, let $w_T$ be the word with $(w_T)_q=$ the row of $q$ in $T$. Let $C_T$ be the column stabiliser, and set
+\[ e_T=\sum_{\tau\in C_T}\mathrm{sgn}(\tau)\,\tau\cdot w_T. \]
+This is James's polytabloid.
+
+\begin{lemma}\label{lem:poly}
+\begin{enumerate}[label=(\alph*)]
+\item $e_ie_T=0$ over $\Z$ for every $i$.
+\item Let $u$ be a word. For each column $c$ of $T$, list its entries from top to bottom as $q^c_1,\dots,q^c_{h_c}$ (for standard $T$, $q^c_1<\dots<q^c_{h_c}$). If, for every column $c$, the sequence $(u_{q^c_1},\dots,u_{q^c_{h_c}})$ is a permutation $\pi_c$ of $(1,\dots,h_c)$, i.e.\ $\pi_c(i)=u_{q^c_i}$, then
+\[ \ip{u}{e_T}=\prod_{c\ \text{column of }T}\mathrm{sgn}(\pi_c). \]
+Otherwise $\ip{u}{e_T}=0$. The pairing sign is thus the \emph{product} of the permutation signs over all columns of $T$.
+\item The standard polytabloids $\{e_T: T\in\SYT(\lambda)\}$ are linearly independent modulo every prime $p$. Over $\Q$ they form a basis of $H_\lambda$. Hence $\dim H_\lambda=f_\lambda:=|\SYT(\lambda)|$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Every word in the support of $e_T$ has, in each column, the letters $1,\dots,h$ once each. A term of $e_ie_T$ arises by changing an $i+1$ in some column into $i$. That column then contains the letter $i$ twice, at positions $q,q'$. The same word arises from the term $(q\,q')\tau$ with opposite sign, and these terms cancel in pairs.
+
+(b) Write $\tau\in C_T$ as $\tau=\prod_c\tau_c$, with $\tau_c$ permuting the entries of column $c$; then $\mathrm{sgn}\,\tau=\prod_c\mathrm{sgn}\,\tau_c$. We have $(\tau w_T)_q=(w_T)_{\tau^{-1}q}$, and $(w_T)_{q^c_j}=j$. Hence $\tau w_T=u$ if and only if, for every column $c$, $\tau_c^{-1}(q^c_i)=q^c_{\pi_c(i)}$ for all $i$, where $\pi_c(i)=u_{q^c_i}$. So such a $\tau$ exists exactly when every $\pi_c$ is a permutation, and it is then unique. The permutation $q^c_i\mapsto q^c_{\pi_c(i)}$ of the entries of column $c$ is conjugate to $\pi_c$, so $\mathrm{sgn}\,\tau_c=\mathrm{sgn}\,\pi_c$, and the coefficient of $u$ in $e_T$ is $\prod_c\mathrm{sgn}\,\pi_c$. This is the convention of the two independent derivations behind the code: \cite[\texttt{K-CHK/DERIVATION.md}, Lemma~5, item~6]{ARCH} (letters $1,\dots,h$) and \cite[\texttt{K-LCHK/DERIVATION-L.md}, \S0]{ARCH} (letters $0,\dots,h-1$, a relabelling). Both state the rule column by column, with the overall sign the product over columns. The implementations were tested against the literal expansion of $e_T$: for every $\lambda\vdash d\le7$ and six shapes of size $8$ \cite[\texttt{K-CHK/tests/test\_basis.py}]{ARCH}, and on $2340$ words over $75$ shapes for the C engine (\S\ref{sec:trust}, (T2)).
+
+(c) The polytabloid $e_T$ involves the tabloid $\{T\}$ (that is, the word $w_T$) with coefficient $1$. For $T$ standard, every other tabloid it involves is strictly smaller than $\{T\}$ in James's total order on tabloids \cite[Def.~3.10, Lemma~8.3]{Ja78}. Distinct standard $T$ give distinct $\{T\}$. Linear independence over $\Z$ with unitriangular leading coefficients follows, and hence independence modulo every $p$. This is James's standard basis theorem \cite[Ch.~8, pp.~29--33, Theorem~8.4]{Ja78}. (The chapter and pages were verified from the publisher's metadata. The numbers 3.10, 8.3 and 8.4 are cited via secondary sources and were not checked against the text.) Over $\Q$, $\dim H_\lambda$ equals the multiplicity of $L_\Q(\lambda)$ in $V^{\otimes d}$, which is $f_\lambda$ by Schur--Weyl duality \cite[Appendix~2, Theorem~A2.4 and (A2.158)]{St99}. Together with (a), this gives a basis.
+\end{proof}
+
+\begin{corollary}\label{cor:rank}
+Let $\mathcal{R}$ be any spanning set of $I_\lambda$, and $M_\lambda[r,T]=\ip{r}{e_T}$ for $r\in\mathcal{R}$ and $T\in\SYT(\lambda)$. Then $m_\lambda=f_\lambda-\rank_\Q M_\lambda$.
+\end{corollary}
+\begin{proof}
+Lemma~\ref{lem:mhw} and Lemma~\ref{lem:poly}(c): $I_\lambda^\perp\cap H_\lambda$ is the kernel of $c\mapsto(\ip{r}{\sum_Tc_Te_T})_r$.
+\end{proof}
+
+We may take $\ell=\ell(\lambda)$. The endomorphism $x_j\mapsto0$ ($j>\ell$) preserves $I$ and fixes $F\langle x_1,\dots,x_\ell\rangle$. So $I\cap F\langle x_1,\dots,x_\ell\rangle$ is spanned by the generators $a\,s_5(u_1,\dots,u_5)\,b$ whose letters lie in $\{1,\dots,\ell\}$. Let $\mathcal{G}_\lambda$ be the finite set of these generators of weight $\lambda$. Each lies in the $\Z$-span of words, and so $M^{\mathrm{full}}_\lambda:=(\ip{g}{e_T})_{g\in\mathcal{G}_\lambda,T}$ is an integer matrix.
+
+\begin{lemma}[from $\Fp$ to $\Q$]\label{lem:modp}
+Let $p$ be any prime. If $\ker_{\Fp}(M^{\mathrm{full}}_\lambda\bmod p)=0$, then $m_\lambda=0$ over $\Q$, hence over every field of characteristic $0$. In particular, if some integer relations $r_1,\dots,r_{f_\lambda}\in I_\lambda$ have $\det(\ip{r_j}{e_T})\not\equiv0\pmod p$, then $m_\lambda=0$.
+\end{lemma}
+\begin{proof}
+A nonzero $r\times r$ minor modulo $p$ is the reduction of a nonzero integer minor, so $\rank_{\Fp}\le\rank_\Q$. Rows that are relations span a subspace of $I_\lambda$, which can only lower the rank. Apply Corollary~\ref{cor:rank}. For an extension field $K\supseteq\Q$, the relations are defined over $\Q$, so $M_{15}^K=M_{15}^\Q\otimes K$.
+\end{proof}
+
+A rank deficiency modulo $p$ proves nothing. The rest of the paper constructs, for every $\lambda\vdash15$, a certificate that $\ker_{\Fp}M_\lambda^{\mathrm{full}}=0$ without forming $M^{\mathrm{full}}_\lambda$.
+
+%==========================================================
+\section{Modular inputs}\label{sec:modular}
+
+Fix a prime $p$. Let $J_d\subseteq W_d\otimes\Fp$ be the $\Fp$-span of the reductions of all generators $a\,s_5(u_1,\dots,u_5)\,b$ of degree $d$ ($a,b$ words or empty, $u_i$ words, letters in $\{1,\dots,\ell\}$). \emph{$J=\bigoplus_d J_d$ is the only modular object used.} We never use the T-ideal of $x^5$ over $\Fp$, which differs from $J$ in small characteristic. By construction $J_{d-1}\otimes V\subseteq J_d$ and $V\otimes J_{d-1}\subseteq J_d$. All perpendicular spaces $(\cdot)^\perp$ are taken in $W_d\otimes\Fpb$ (or $\Fp$; dimensions agree). Since the form has an orthonormal basis, $\dim A^\perp=\dim W-\dim A$ over every field.
+
+\begin{lemma}\label{lem:Jmodule}
+$J_d\otimes\Fpb$ and $J_d^\perp$ are $GL_\ell(\Fpb)$-submodules of $W_d\otimes\Fpb$, and they are stable under all $E_{ij}$.
+\end{lemma}
+\begin{proof}
+A linear substitution $x_j\mapsto\sum_i g_{ij}x_i$ maps a generator $a\,s_5(u_1,\dots,u_5)\,b$ to a linear combination of generators: expand each letter of $a$, $b$ and the $u_k$, and use that $s_5$ is multilinear in its five arguments. Hence $J\otimes\Fpb$ is $GL_\ell$-stable. The same Leibniz expansion shows that $E_{ij}$ maps generators to sums of generators. Finally, $\ip{gx}{y}=\ip{x}{g^{\mathsf T}y}$ and $\ip{E_{ij}x}{y}=\ip{x}{E_{ji}y}$.
+\end{proof}
+
+\emph{Alphabets.} If $\mu$ is a weight with $\mu_i=0$ for $i>\ell'$, then words of weight $\mu$ use only the letters $1,\dots,\ell'$. The weight-$\mu$ parts of $W_d$, $J_d$ and $J_d^\perp$ therefore do not depend on $\ell\ge\ell'$, and neither does $\HW_\mu$, because $e_i$ for $i\ge\ell'$ acts as $0$ on them. Data computed for $\mu$ with $\ell(\mu)$ letters can thus be used inside $W_d$ with $\ell(\lambda)\ge\ell(\mu)$ letters.
+
+Polynomial $GL_\ell(\Fpb)$-modules that are homogeneous of degree $d$ are the same as modules over the Schur algebra $S(\ell,d)=\mathrm{End}_{\Fpb S_d}(V^{\otimes d})$ \cite[\S2.4 and Theorem~(2.6c)]{Gr80} (section and theorem numbers cited via a secondary source).
+
+\begin{lemma}[G2: highest-weight vectors for $p>d$]\label{lem:G2}
+Let $p>d$ and let $M$ be a polynomial $GL_\ell(\Fpb)$-module, homogeneous of degree $d$.
+\begin{enumerate}[label=(\alph*)]
+\item $S(\ell,d)$ is semisimple. Its simple modules are $L(\nu)$, $\nu\vdash d$, $\ell(\nu)\le\ell$. They coincide with the Weyl modules and have formal character the Schur polynomial $s_\nu(x_1,\dots,x_\ell)$.
+\item For every weight $\nu$, $\HW_\nu(M)=\{x\in M_\nu: e_ix=0\ \forall i\}$ is the space of primitive vectors of weight $\nu$, i.e.\ vectors killed by all divided powers $E_{ij}^{(k)}$, $i<j$, $k\ge1$.
+\item $\dim\HW_\nu(M)=[M:L(\nu)]$.
+\item $\dim\HW_\nu(W_d\otimes\Fpb)=f_\nu$, and $\HW_\nu(W_d\otimes\Fpb)$ is spanned by the reductions of the standard polytabloids $e_T$, $T\in\SYT(\nu)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Since $p>d$, $\Fpb S_d$ is semisimple (Maschke). The endomorphism algebra of a module over a semisimple algebra over an algebraically closed field is a product of matrix algebras, so $S(\ell,d)$ is semisimple. For $p>d$, semisimplicity also follows from the Doty--Nakano classification \cite{DN98}: in positive characteristic $p$, $S(\ell,d)$ is semisimple if and only if $p>d$ or $p=2$, $\ell=2$, $d=3$. The simple $S(\ell,d)$-modules are indexed by partitions $\nu\vdash d$ with at most $\ell$ parts, via their highest weights \cite[(3.5a)]{Gr80} (cited via a secondary source). The Weyl module $\Delta(\nu)$ (denoted $V_{\lambda,K}$ in \cite[Ch.~5]{Gr80}) has character $s_\nu$ and simple head $L(\nu)$ \cite[Ch.~5]{Gr80} (chapter only; the theorem number was not verified). In a semisimple algebra every module is projective and injective, so $\Delta(\nu)=L(\nu)$.
+
+(b) $M$ has weights in $\{0,\dots,d\}^\ell$. So $E_{ij}^{(k)}$ acts as $0$ for $k>d$, and as $E_{ij}^k/k!$ for $k\le d<p$. The $e_i$ generate all $E_{ij}$, $i<j$, under commutators. Hence $\ker(\text{all }e_i)=\ker(\text{all }E^{(k)}_{ij})$ on $M_\nu$.
+
+(c) In $L(\kappa)$, a primitive vector $v$ of weight $\nu$ generates the submodule $\mathrm{Dist}(U^-)v$ (triangular decomposition of the hyperalgebra). By simplicity this is all of $L(\kappa)$. So $\nu=\kappa$, and $v$ spans the one-dimensional $\kappa$-weight space. Primitivity is a linear condition, compatible with direct sums. Now use semisimplicity.
+
+(d) $\mathrm{ch}(W_d)=(x_1+\dots+x_\ell)^d=\sum_{\nu\vdash d,\ell(\nu)\le\ell}f_\nu s_\nu$, a classical identity of symmetric functions \cite[Corollary~7.12.5, (7.47)]{St99}. By (a) and the linear independence of the $s_\nu$, $W_d\otimes\Fpb\cong\bigoplus f_\nu L(\nu)$. Then (c) gives the dimension. The $f_\nu$ standard polytabloids lie in $\HW_\nu$ by Lemma~\ref{lem:poly}(a) and are independent modulo $p$ by Lemma~\ref{lem:poly}(c).
+\end{proof}
+
+\begin{remark}
+Without $p>d$, claim (c) fails: for example $x_2^p\in S^pV$ is killed by $e_1$ but is not primitive. This is why the hypothesis $p>15$ appears below. Every prime used in the computations ($65521$, $65519$, $32003$, $31991$) exceeds $15$.
+\end{remark}
+
+%==========================================================
+\section{The lifting operator}\label{sec:lift}
+
+Let $\lambda\vdash d$ and let $a$ be a removable corner of $\lambda$ (row index $a$, $1$-indexed), so that $\mu=\lambda-\varepsilon_a$ is a partition. Pad $\mu$ with zeros to length $\ell=\ell(\lambda)$. For $1\le b<a$ put
+\[ D(b)=(\mu_b-b)-(\mu_a-a)-1=\lambda_b-\lambda_a+(a-b). \]
+
+\begin{lemma}[G4: the denominators]\label{lem:D}
+$D(b)$ is the content difference $c(b,\mu_b)-c(a,\lambda_a)$ between the last cell of row $b$ of $\mu$ and the new cell, where $c(i,j)=j-i$. Equivalently, $D(b)=h_\lambda(b,\lambda_a)-1$, where $h_\lambda$ is the hook length. Hence $1\le D(b)\le |\lambda|-1$. For $|\lambda|=15$, $D(b)\in\{1,\dots,14\}$, which is invertible modulo every $p>14$.
+\end{lemma}
+\begin{proof}
+For $b<a$, $\mu_b=\lambda_b$, which gives the first identity. The cell $(b,\lambda_a)$ lies in $\lambda$. Its arm is $\lambda_b-\lambda_a$. Its leg is $a-b$: rows $b+1,\dots,a$ have length $\ge\lambda_a$, and $\lambda_{a+1}<\lambda_a$ because $a$ is removable. So $D(b)=\mathrm{arm}+\mathrm{leg}=h-1\ge a-b\ge1$. Every hook length is at most $h_\lambda(1,1)=\lambda_1+\ell(\lambda)-1\le|\lambda|$.
+\end{proof}
+
+(The earlier working notes stated $D(b)\le 15$. The sharp bound is $14$; this is harmless.)
+
+\begin{definition}[the lift]\label{def:lift}
+For $h\in\HW_\mu(W_{d-1}\otimes\Fp)$ define $u_a=h$, and recursively for $b=a-1,\dots,1$
+\[ D(b)\,u_b=-\sum_{c=b+1}^{a}E_{cb}\,u_c . \]
+Put
+\[ v_a(h)=\sum_{b=1}^{a}u_b\otimes x_b\ \in W_d\otimes\Fp \qquad(\text{letter }x_b\text{ appended on the right}). \]
+Unwinding the recursion,
+\[ u_b=\sum_{b=j_0<j_1<\dots<j_s=a}(-1)^s\prod_{t<s}D(j_t)^{-1}\,E_{j_1j_0}E_{j_2j_1}\cdots E_{a\,j_{s-1}}h. \]
+\end{definition}
+
+Since $E_{cb}$ ($c>b$) lowers the weight by $\varepsilon_b-\varepsilon_c$, $u_b$ has weight $\mu+\varepsilon_a-\varepsilon_b$, and $v_a(h)$ has weight $\lambda$.
+
+\begin{proposition}\label{prop:hw}
+$v_a(h)$ is a highest-weight vector of weight $\lambda$. Moreover $u_b\in\spn\{E_{c b}\cdots h\}\subseteq U(\mathfrak n^-)h$.
+\end{proposition}
+\begin{proof}
+Since $e_i$ is a derivation and $e_ix_b=\delta_{b,i+1}x_i$,
+\[ e_i v_a(h)=\sum_b (e_iu_b)\otimes x_b+u_{i+1}\otimes x_i\qquad(u_{a+1}:=0). \]
+It therefore suffices to prove, by downward induction on $b$:
+(A) $e_iu_b=0$ for $i\ne b$; and (B) $e_bu_b=-u_{b+1}$.
+For $b=a$ these hold because $h$ is highest weight. We use $[e_i,E_{cb}]=\delta_{i+1,c}E_{ib}-\delta_{bi}E_{c,i+1}$, for $c>b$.
+
+\emph{$i<b$:} both deltas vanish ($c>b\ge i+1$ forces $c\ne i+1$), and $e_iu_c=0$ for $c>b$ by (A). So $e_iu_b=0$.
+
+\emph{$i>b$:} $e_i\sum_{c>b}E_{cb}u_c=\sum_c E_{cb}e_iu_c+E_{ib}u_{i+1}$. If $i<a$, by induction only $c=i$ survives in the first sum, contributing $-E_{ib}u_{i+1}$; the total is $0$. If $i\ge a$, all $e_iu_c$ vanish ($e_au_a=e_ah=0$) and $u_{i+1}=0$.
+
+\emph{$i=b$:} using (A) for $c>b$,
+\[ e_b\sum_{c>b}E_{cb}u_c=E_{bb}u_{b+1}-\sum_{c>b}E_{c,b+1}u_c=(E_{bb}-E_{b+1,b+1})u_{b+1}-\sum_{c>b+1}E_{c,b+1}u_c . \]
+The weight of $u_{b+1}$ gives $(E_{bb}-E_{b+1,b+1})u_{b+1}=(\mu_b-\mu_{b+1}+1-\delta_{a,b+1})u_{b+1}$. The last sum equals $-D(b+1)u_{b+1}$ if $b+1<a$ (by the recursion) and is empty if $b+1=a$. In both cases the total coefficient equals $D(b)$. Indeed, if $b+1=a$ it is $\mu_{a-1}-\mu_a=D(a-1)$. If $b+1<a$ it is $\mu_b-\mu_{b+1}+1+(\mu_{b+1}-b-1)-(\mu_a-a)-1=D(b)$. Hence $e_bu_b=-D(b)^{-1}D(b)u_{b+1}=-u_{b+1}$.
+\end{proof}
+
+\begin{remark}
+Formulas of this kind, which produce highest-weight vectors from a highest-weight vector by lowering operators with denominators that are linear in the weight, are classical in the theory of extremal projectors \cite{AST71,Zh89}. A related explicit lowering-operator formula for Gelfand--Tsetlin basis vectors is \cite[Theorem~2.7]{Mo06} (numbering of the arXiv version). Explicit Pieri inclusions are also constructed in \cite{HMS21}, by Olver (as presented in \cite[\S1.2]{SW11}), and in the software of \cite{Sa09}. By our comparison (\cite[\texttt{K-NOV/METHOD-NOVELTY.md}]{ARCH}), Definition~\ref{def:lift} agrees term by term with Olver's formula \cite[(1.4)--(1.5)]{SW11} on highest-weight vectors, up to mirroring (we append the new letter, Olver prepends it), and agrees with \cite{HMS21} up to normalization. We claim no priority for Proposition~\ref{prop:hw}. We include its proof because the certificates depend on the exact form of the recursion. The identity was checked independently with exact rationals in $107$ instances \cite[\texttt{K-LREV/hw\_sanity.py}]{ARCH}. It was also checked by both computational pipelines for all $\lambda\vdash d\le7$, for one- and two-level lifts (\S\ref{sec:repro}).
+\end{remark}
+
+\subsection*{Adjoint form (what is computed)}
+For a word $w=w'x_b$ of length $d$, $\ip{w}{v_a(h)}=\ip{w'}{u_b}$ if $b\le a$ and $0$ otherwise. Put $\varphi_a(u)=\ip{u}{h}$. Since $E_{cb}^{\mathsf T}=E_{bc}$ changes a letter $c$ into $b$,
+\[ \varphi_b(u)=\ip{u}{u_b}=-D(b)^{-1}\sum_{c=b+1}^{a}\ \sum_{q:\,u_q=c}\varphi_c(u[q:=b]), \]
+where $u[q:=b]$ is $u$ with the letter at position $q$ replaced by $b$. Iterating this recursion down a tower of degrees, with the same right-append convention at every level, evaluates $\ip{w}{x}$ for every basis vector $x$ of every level.
+
+%==========================================================
+\section{The Pieri decomposition and Theorem L}\label{sec:L}
+
+\begin{proposition}[Pieri decomposition]\label{prop:pieri}
+Let $p>d$, $\lambda\vdash d$, $\ell=\ell(\lambda)$, and let $Z\subseteq W_{d-1}\otimes\Fpb$ be a $GL_\ell$-submodule. Then
+\[ \HW_\lambda(Z\otimes V)=\bigoplus_{a}v_a\big(\HW_{\lambda-\varepsilon_a}(Z)\big), \]
+the sum over all removable corners $a$ of $\lambda$, and each $v_a$ is injective.
+\end{proposition}
+\begin{proof}
+``$\supseteq$'': by Proposition~\ref{prop:hw}, $v_a(y)$ is highest weight. Its components $u_b$ lie in $Z$, since $Z$ is stable under the $E_{cb}$ by Lemma~\ref{lem:Jmodule}-type reasoning (a $GL_\ell$-submodule over an infinite field is stable under the derivations $E_{cb}$, the coefficient of $t$ in $x_b\mapsto x_b+tx_c$). Hence $v_a(y)\in Z\otimes V$.
+
+\emph{Directness and injectivity (G3).} Suppose $\sum_a v_a(y_a)=0$ with not all $y_a$ zero, and let $a_0$ be the largest corner with $y_{a_0}\ne0$. The $x_{a_0}$-component (last letter $x_{a_0}$) of $v_a(y_a)$ is $0$ for $a<a_0$, since $v_a$ only appends letters $x_b$ with $b\le a$. For $a=a_0$ it is $u_{a_0}=y_{a_0}$. Hence $y_{a_0}=0$, a contradiction.
+
+\emph{Dimension.} By Lemma~\ref{lem:G2}(a), $Z\cong\bigoplus_\nu L(\nu)^{z_\nu}$, and $L(\nu)\otimes V\cong\bigoplus L(\nu+\varepsilon_i)$. The sum runs over the $i$ with $\nu+\varepsilon_i$ a partition with at most $\ell$ parts: compare characters using Pieri's rule $s_\nu s_{(1)}=\sum s_{\nu+\square}$ \cite[Theorem~7.15.7]{St99}, and use semisimplicity at degree $d<p$. By Lemma~\ref{lem:G2}(c), $\dim\HW_\lambda(Z\otimes V)=[Z\otimes V:L(\lambda)]=\sum_a z_{\lambda-\varepsilon_a}=\sum_a\dim\HW_{\lambda-\varepsilon_a}(Z)$. This equals the dimension of the right side.
+\end{proof}
+
+\begin{theorem}[Theorem L]\label{thm:L}
+Let $p>15$ be prime, $\lambda\vdash15$, $\ell=\ell(\lambda)$, and let $a_1,\dots,a_r$ be \emph{all} removable corners of $\lambda$, with $\mu_j=\lambda-\varepsilon_{a_j}$. For each $j$, let $N_j\subseteq W_{14}\otimes\Fp$ be a space spanned by highest-weight vectors $h_{j,1},\dots,h_{j,k_j}$ of weight $\mu_j$, such that
+\[ (\star)\qquad \HW_{\mu_j}(J_{14}^\perp)\subseteq N_j . \]
+Put $D=\sum_jk_j$. Let $S$ be any finite set of integer relations of weight $\lambda$ (elements of the $\Z$-span of the generators), and let $B[r,(j,k)]=\ip{r}{v_{a_j}(h_{j,k})}\bmod p$ for $r\in S$. If $\rank_{\Fp}B=D$, then $m_\lambda=0$ over every field of characteristic $0$.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{lem:modp} it suffices to show $\ker_{\Fp}M_\lambda^{\mathrm{full}}=0$.
+
+Let $c\in\ker_{\Fp}M^{\mathrm{full}}_\lambda$ and $h=\sum_Tc_Te_T$. Then $h\in\HW_\lambda(W_{15}\otimes\Fp)$ by Lemma~\ref{lem:poly}(a). Also $h\perp J_{15}$: its weight-$\lambda$ part by the choice of $c$, and other weight spaces are orthogonal automatically.
+
+Since $J_{14}\otimes V\subseteq J_{15}$, $h\in(J_{14}\otimes V)^\perp=J_{14}^\perp\otimes V$. Here $Z=J_{14}^\perp$ is a submodule by Lemma~\ref{lem:Jmodule}. By Proposition~\ref{prop:pieri}, $h=\sum_jv_{a_j}(y_j)$ with $y_j\in\HW_{\mu_j}(Z)\subseteq N_j$ by $(\star)$. Write $y_j=\sum_kg_{j,k}h_{j,k}$. For $r\in S\subseteq J_{15}$, $0=\ip{r}{h}=(Bg)_r$. Full column rank gives $g=0$, so $h=0$, and $c=0$ by Lemma~\ref{lem:poly}(c).
+\end{proof}
+
+\begin{remark}[what is and is not needed]\label{rem:L}
+\begin{enumerate}[leftmargin=*]
+\item \emph{One side suffices.} Only $J_{14}\otimes V\subseteq J_{15}$ is used. Left-multiplied relations $x_b\otimes r'$ may be added as rows, but are not required. The mirror theorem (prepending $x_b$, using $V\otimes J_{14}$) is equally valid. Kernels and lifts must use the same side.
+\item \emph{Rows.} Any integer relations of weight $\lambda$ may serve as rows. We use $s_5(u_1,\dots,u_5)$ with all $u_i$ nonempty consecutive blocks of a word (elements of $V_5$). Right-multiplied relations $r'\otimes x_b$ ($r'\in J_{14}$) may also be used as rows, but they are not orthogonal to the test space in general. The theorem only requires $N_j\supseteq\HW_{\mu_j}(J_{14}^\perp)$, and in practice $N_j$ may be strictly larger, being cut out by finitely many sampled rows. A vector of $N_j$ outside $J_{14}^\perp$ can then pair nontrivially with some $r'\otimes x_b$. Only under the additional hypothesis $N_j=\HW_{\mu_j}(J_{14}^\perp)$ (the true surviving space) do we get $v_{a_j}(N_j)\subseteq J_{14}^\perp\otimes V=(J_{14}\otimes V)^\perp$; this uses that $J_{14}^\perp$ is stable under the $E_{cb}$ (Lemma~\ref{lem:Jmodule}). In that case right-multiplied rows vanish identically on the test space and are redundant. Nothing in the proofs depends on this remark. Our certificates use only the rows $s_5(u_1,\dots,u_5)$ described above, and the soundness of Theorem~\ref{thm:L} holds for any choice of rows. Empirically, the internal-substitution class (relations not of the form $r'x$ or $xr'$) is what forces vanishing; see \S\ref{sec:controls}.
+\item \emph{Supersets.} $(\star)$ requires only a superset of the true modular null space. Sampling fewer rows at degree $14$ only enlarges $N_j$, and so can only make the test fail (rank $<D$), never succeed falsely. The soundness-critical requirement is that $N_j$ \emph{contains} $\HW_{\mu_j}(J_{14}^\perp)$; see Lemma~\ref{lem:wit}.
+\item \emph{All corners.} Dropping a corner removes a summand in Proposition~\ref{prop:pieri}, and the proof breaks. Computationally this produces false zeros (\S\ref{sec:controls}).
+\item \emph{Basis independence.} The $h_{j,k}$ need not be in polytabloid coordinates and need not be linearly independent (dependence forces $\rank B<D$).
+\item \emph{Use of $p>15$:} semisimplicity at degrees $14$ and $15$ (Lemma~\ref{lem:G2}, Proposition~\ref{prop:pieri}), and invertibility of $D(b)\le14$.
+\end{enumerate}
+\end{remark}
+
+%==========================================================
+\section{The tower}\label{sec:tower}
+
+\begin{lemma}[tower lemma]\label{lem:tower}
+Let $p>d\ge2$, $\mu\vdash d$, and let $S_d$ be a finite set of integer relations of weight $\mu$. Suppose that, for every removable corner $a$ of $\mu$, $N_{\mu-\varepsilon_a}$ is spanned by highest-weight vectors of weight $\mu-\varepsilon_a$ and satisfies $(\star)$ at degree $d-1$: $\HW_{\mu-\varepsilon_a}(J_{d-1}^\perp)\subseteq N_{\mu-\varepsilon_a}$. Then
+\[ N^{\mathrm{tow}}_\mu:=\Big\{x\in\textstyle\sum_a v_a(N_{\mu-\varepsilon_a}) : \ip{r}{x}=0\ \ \forall r\in S_d\Big\} \]
+is spanned by highest-weight vectors of weight $\mu$ and satisfies $\HW_\mu(J_d^\perp)\subseteq N^{\mathrm{tow}}_\mu$.
+\end{lemma}
+\begin{proof}
+$\HW_\mu(J_d^\perp)\subseteq\HW_\mu(J_{d-1}^\perp\otimes V)=\bigoplus_av_a(\HW_{\mu-\varepsilon_a}(J_{d-1}^\perp))\subseteq\sum_av_a(N_{\mu-\varepsilon_a})$, by Proposition~\ref{prop:pieri} with $Z=J_{d-1}^\perp$. Moreover every element of $J_d^{\perp}$ (the orthogonal complement of $J_d$, not $J_d$ itself) is orthogonal to every $r\in S_d$, because $S_d\subseteq J_d$. Hence every element of $\HW_\mu(J_d^{\perp})$ lies in $\sum_av_a(N_{\mu-\varepsilon_a})$ and satisfies $\ip{r}{x}=0$ for all $r\in S_d$; that is, $\HW_\mu(J_d^{\perp})\subseteq N^{\mathrm{tow}}_\mu$. Vectors of $\sum_av_a(N_{\mu-\varepsilon_a})$ are highest weight by Proposition~\ref{prop:hw}, so the kernel consists of highest-weight vectors.
+\end{proof}
+
+\begin{corollary}[direct and hybrid levels]\label{cor:hybrid}
+For any $\mu\vdash d<p$, the \emph{direct} space $N^{\mathrm{dir}}_\mu=\{x\in\spn_{\Fp}(e_T:T\in\SYT(\mu)):x\perp S_d\}$ satisfies $(\star)$ by Lemma~\ref{lem:G2}(d). Direct and tower spaces may be mixed freely within a level. Starting from direct spaces at a base degree $d_0$ and applying Lemma~\ref{lem:tower} at degrees $d_0+1,\dots,14$, every level satisfies $(\star)$. The resulting degree-$14$ spaces are valid inputs to Theorem~\ref{thm:L}, provided $p>15$.
+\end{corollary}
+
+\begin{remark}[G1]
+There is \emph{no} general inclusion between $N^{\mathrm{tow}}_\mu$ and $N^{\mathrm{dir}}_\mu$: they are cut out by different sampled rows. (An earlier working note asserted $N^{\mathrm{tow}}\subseteq N^{\mathrm{dir}}$ ``always''; this is false in general and is not used.) Equality of the two spaces was \emph{observed} computationally wherever both were computed (\S\ref{sec:repro}).
+\end{remark}
+
+%==========================================================
+\section{Certified kernels: superset soundness with rank witnesses}\label{sec:soundness}
+
+At each level, the null space is computed as the kernel of a finite matrix. Let $X$ have the basis $\xi_1,\dots,\xi_c$: polytabloids at a direct level, or lifted vectors $v_a(\text{child basis})$ at a tower level. Let $A=(\ip{r}{\xi_i})_{r\in S,i}$ over $\Fp$.
+
+\begin{lemma}[full-kernel witness]\label{lem:wit}
+Let $K\in\Fp^{c\times d}$ satisfy:
+(i) $AK=0$;
+(ii) some $d$ rows of $K$ form the identity matrix $I_d$;
+(iii) some $(c-d)\times(c-d)$ submatrix of $A$ is nonsingular.
+Then the columns of $K$ form a basis of $\ker A$, i.e.\ of $\{x\in X: x\perp S\}$ in the coordinates $\xi$.
+\end{lemma}
+\begin{proof}
+By (ii), $\rank K=d$. By (iii), $\rank A\ge c-d$, so $\dim\ker A\le d$. By (i), $\mathrm{col}(K)\subseteq\ker A$.
+\end{proof}
+
+Condition (iii) is the essential one. Without it, a buggy eliminator could output a basis of a proper subspace of the kernel. Such a basis would violate $(\star)$ and could lead to a false certificate. Checks (i)--(ii) alone cannot detect this. All three conditions are recomputed from explicit row specifications by the verifier (\S\ref{sec:certs}).
+
+At degree $15$, a nonsingular $D_\lambda\times D_\lambda$ submatrix of $B$ proves $\rank B=D_\lambda$. Here $D_\lambda=\sum_j\dim N_{\mu_j}$ is computed from the stored child bases over \emph{all} corners.
+
+\subsection*{What the stored data must satisfy}
+The following lemma states exactly which properties of the stored data (\S\ref{sec:certs}) are used, in the form in which they are checked by the independent evaluator of level~(iii). Let $p>15$ be prime. For each $\mu\vdash d$, $8\le d\le14$, the stored data consist of a matrix $K_\mu\in\Fp^{c_\mu\times d_\mu}$, a kind (\emph{direct} or \emph{lift}), for lift kind a list of corners $a_1<\dots<a_r$, and a list $W_\mu$ of $c_\mu-d_\mu$ row specifications (the witness rows) together with $c_\mu-d_\mu$ column indices. Define vectors $\eta^\mu_1,\dots,\eta^\mu_{c_\mu}\in W_d\otimes\Fp$ and $\xi^\mu_k=\sum_j(K_\mu)_{jk}\,\eta^\mu_j$ recursively:
+\begin{itemize}[leftmargin=*]
+\item direct kind: $\eta^\mu_j=e_{T_j}$, where $T_1,T_2,\dots$ are the standard tableaux of shape $\mu$ in the stored order;
+\item lift kind: with $\nu_t=\mu-\varepsilon_{a_t}$, the list $(\eta^\mu_j)_j$ is $v_{a_1}(\xi^{\nu_1}_1),\dots,v_{a_1}(\xi^{\nu_1}_{d_{\nu_1}}),v_{a_2}(\xi^{\nu_2}_1),\dots,v_{a_r}(\xi^{\nu_r}_{d_{\nu_r}})$.
+\end{itemize}
+Put $N_\mu=\spn(\xi^\mu_1,\dots,\xi^\mu_{d_\mu})$ and $A_\mu=(\ip{r}{\eta^\mu_j})_{r\in W_\mu,\ 1\le j\le c_\mu}$, where $r$ denotes the relation specified by a row.
+
+\begin{lemma}[sufficiency of the stored data]\label{lem:suff}
+Suppose that for every $\mu\vdash d$ with $8\le d\le14$:
+\begin{enumerate}[label=(C\arabic*),start=0,leftmargin=*]
+\item every $r\in W_\mu$ is a specification $s_5(u_1,\dots,u_5)$ of weight $\mu$ with five nonempty consecutive blocks of a word, so $r\in J_d$;
+\item if $\mu$ has lift kind, then $d\ge9$, the stored corners are \emph{all} removable corners of $\mu$, in increasing order, and $c_\mu=\sum_td_{\nu_t}$; if $\mu$ has direct kind, then $c_\mu=f_\mu$ (every $\mu\vdash8$ has direct kind);
+\setcounter{enumi}{2}
+\item $A_\mu K_\mu=0$;
+\item some $d_\mu$ rows of $K_\mu$ form the identity matrix $I_{d_\mu}$;
+\item the $(c_\mu-d_\mu)$-square submatrix of $A_\mu$ on the stored columns is nonsingular.
+\end{enumerate}
+Then for every such $\mu$, $N_\mu$ is spanned by highest-weight vectors of weight $\mu$ and $\HW_\mu(J_d^\perp)\subseteq N_\mu$, i.e.\ $(\star)$ holds. In particular, for every $\lambda\vdash15$ the vectors $h_{j,k}=\xi^{\mu_j}_k$ may be used in Theorem~\ref{thm:L}.
+\end{lemma}
+\begin{proof}
+Induction on $d$. Let $X_\mu=\spn(\eta^\mu_j)$, let $\eta^\mu\colon\Fp^{c_\mu}\to X_\mu$ be the map $g\mapsto\sum_jg_j\eta^\mu_j$, and $N^W_\mu=\{x\in X_\mu:\ip{r}{x}=0\ \forall r\in W_\mu\}$.
+(1) $N^W_\mu=\eta^\mu(\ker A_\mu)$, since $\ip{r}{\eta^\mu(g)}=(A_\mu g)_r$; no linear independence of the $\eta^\mu_j$ is needed.
+(2) By (C3), $\mathrm{col}(K_\mu)\subseteq\ker A_\mu$; by (C5), $\dim\ker A_\mu\le d_\mu$; by (C4), $\dim\mathrm{col}(K_\mu)=d_\mu$. Hence $\ker A_\mu=\mathrm{col}(K_\mu)$ and $N^W_\mu=\eta^\mu(\mathrm{col}K_\mu)=N_\mu$.
+(3) Direct kind: by (C1) and Lemma~\ref{lem:G2}(d) (here $p>d$), $X_\mu=\HW_\mu(W_d\otimes\Fp)$. By (C0), $W_\mu\subseteq J_d$, so $\HW_\mu(J_d^\perp)\subseteq X_\mu\cap W_\mu^\perp=N^W_\mu=N_\mu$.
+(4) Lift kind: the children $\nu_t$ have degree $d-1\ge8$ and satisfy $(\star)$ by induction. By (C1) the corner list is complete, and $X_\mu=\sum_tv_{a_t}(N_{\nu_t})$ by definition. Lemma~\ref{lem:tower} with $S_d=W_\mu$ gives $\HW_\mu(J_d^\perp)\subseteq N^{\mathrm{tow}}_\mu=N^W_\mu=N_\mu$.
+In both cases the $\eta^\mu_j$ are highest-weight vectors of weight $\mu$ (Lemma~\ref{lem:poly}(a), Proposition~\ref{prop:hw}), hence so are the $\xi^\mu_k$.
+\end{proof}
+
+\begin{remark}[relation to Lemmas~\ref{lem:tower} and~\ref{lem:wit}]
+Lemma~\ref{lem:suff} is Lemma~\ref{lem:wit} combined with Lemma~\ref{lem:tower} and Corollary~\ref{cor:hybrid}, written for the stored data. It differs from Lemma~\ref{lem:wit} in two respects: only the witness rows are used (the other stored rows can only cut $N_\mu$ further and are irrelevant for $(\star)$), and the coordinate vectors $\eta^\mu_j$ need not be linearly independent. The ordering conventions (order of standard tableaux, corners increasing, child order) are labellings; soundness needs only that the same interpretation is used at every degree and in the degree-$15$ reconstruction. The one computational input not stated as a hypothesis is that the entries of $A_\mu$ (and of the degree-$15$ matrices $B$) are evaluated correctly (check C2 in \cite[\texttt{K-LOW/SUFFICIENCY.md}]{ARCH}, whence the numbering above); this is item (T2) of Section~\ref{sec:trust}.
+\end{remark}
+
+%==========================================================
+\section{Algorithm, certificates and verification}\label{sec:certs}
+
+\subsection{Algorithm (certifying pipeline)}
+The certifying pipeline (``checker'' below) runs at $p=65521$, and at $p=65519$ (in progress).
+\begin{enumerate}[leftmargin=*]
+\item \emph{Rows.} A row specification is a word $w$ of weight $\mu$ and four cut points $c_1<c_2<c_3<c_4$. It denotes the integer relation $s_5(u_1,\dots,u_5)$ with $u_1=w[0{:}c_1]$, \dots, $u_5=w[c_4{:}d]$, i.e.\ the sum of the $120$ block orderings with multiplicity. Row specifications are drawn from a seeded generator (a random shuffle of the weight multiset plus four distinct cut points). Every certificate stores its rows explicitly, so the random number generator is not trusted.
+\item \emph{Base degree $d_0=8$.} For each $\nu\vdash8$, compute $N^{\mathrm{dir}}_\nu$ in polytabloid coordinates ($f_\nu\le90$), with a rank witness.
+\item \emph{Degrees $9$--$13$.} Tower levels: columns are $v_a(\text{child basis})$ over all corners; rows are sampled $R_d$ relations, added until the rank stalls. Every kernel has a witness as in Lemma~\ref{lem:wit}.
+\item \emph{Degree $14$.} Hybrid. For the $34$ shapes with $f_\mu\le2100$, direct kernels; for the other $101$, tower kernels.
+\item \emph{Degree $15$.} For each $\lambda\vdash15$, assemble $B$ from all corners and $D_\lambda+10$ sampled rows (no top-up was ever needed). Then extract a nonsingular $D_\lambda\times D_\lambda$ minor.
+\end{enumerate}
+The largest linear-algebra problem anywhere in this chain has a few thousand columns. No large dense elimination is involved.
+
+\subsection{Certificate format (KLCHK-cert-1)}
+There is one directory per prime. The file \texttt{deg8.npz} stores, for each $\nu\vdash 8$: the kernel matrix $K$ (columns of $\SYT(\nu)$ ordered by the base-$16$ row-word code), the row specifications, and the witness row and column indices. The files \texttt{deg9.npz}, \dots, \texttt{deg14.npz} store the same per shape, in lifted coordinates (corners increasing, then the child basis order), together with the corner list. The file \texttt{certs/cert\_$\lambda$.json} stores $p$, the corners, the children, the child dimensions, $D_\lambda$, $D_\lambda$ explicit row specifications, and $\det\bmod p$.
+
+\subsection{Verification}
+The verifier \texttt{verify\_certs.py} is separate from the producing process. It recomputes:
+\begin{enumerate}[label=(V\arabic*),leftmargin=*]
+\item every row of every stored kernel, from its explicit specification, at the requested degrees, evaluating lifted rows through the whole stored tower below;
+\item for each shape: $AK=0$ exactly; the identity block in $K$; and the witness minor's determinant $\ne0$ modulo $p$, by plain numpy integer Gaussian elimination (no FFPACK);
+\item that the corner list is exactly the set of removable corners, and that the number of lifted columns is $\sum$ (child dimensions);
+\item for each $\lambda\vdash15$: all corners present; $D_\lambda=\sum$ child dimensions; and the $D_\lambda\times D_\lambda$ matrix of the certificate rows rebuilt, with $\det\ne0\bmod p$ by numpy elimination \emph{and} by FFPACK, equal to the stored value;
+\item that $p$ is a prime $>15$, and that all $176$ partitions have certificates;
+\item spot checks: random rows at every level up to degree $13$, re-evaluated by an independent pure-Python chain-form evaluator (based on the pure-Python polytabloid pairing of a third code base), required to agree with the C engine.
+\end{enumerate}
+
+\subsection{Independent evaluator and hardened verifier}
+Two further programs re-check the stored chain at $p=65521$.
+\begin{itemize}[leftmargin=*]
+\item \emph{Independent evaluator} (\texttt{klow.c} with Python drivers, \cite[\texttt{K-LOW}]{ARCH}). It was written from the definitions of this paper (Lemma~\ref{lem:poly}(b), Definition~\ref{def:lift} and its adjoint form) by a separate agent that neither read nor called \texttt{lift.c}, \texttt{eng.py}, \texttt{kcore.py} or the verifiers; it loads only the stored data files. For every stored shape of degrees $8$--$14$ it evaluates the witness rows and checks (C0)--(C5) of Lemma~\ref{lem:suff}; every witness determinant is computed by its own numpy elimination, by big-integer Bareiss elimination for minors of size $\le120$, and by Sage (\texttt{matrix(GF(p)).det()}) for all \NklowMinors{} non-empty minors. For every $\lambda\vdash15$ it recomputes the corners and $D_\lambda$, checks the certificate rows, rebuilds $B$ and computes $\det B$ by numpy and by Bareiss elimination. It was validated against literal constructions: James polytabloids expanded as word vectors, explicit forward lifts with exact rationals, the highest-weight property, and a negative control (Section~\ref{sec:controls}); at degree $8$ all \NklowLitEight{} stored rows were also checked from literal vectors with no engine at all.
+\item \emph{Audit evaluator} (\texttt{indep\_eval.py}, pure Python and numpy, \cite[\texttt{K-AUDIT}]{ARCH}). Written by the arithmetic and code audit; it imports nothing from the original pipeline, but its author had reviewed \texttt{lift.c}. It rebuilt all $176$ degree-$15$ matrices $B$ (\NieCerts/176 with nonzero determinant equal to the stored value). Its $169$ non-empty matrices are identical, entry by entry, to those of the independent evaluator (\NklowBsame/\NklowBfiles). Entry-by-entry comparison with the original C engine on all certificates: \StatCompare.
+\item \emph{Hardened verifier} (\texttt{verify\_certs\_v2.py}, \cite[\texttt{K-HARD}]{ARCH}). The original verifier plus strict validation of every input (primality and range of $p$, exact key sets, integer dtypes, entry ranges, letters in $[0,\ell(\lambda))$, weights, cut points, witness indices, complete corner lists, children and child dimensions, $D_\lambda$, duplicate rows) and guards at the boundary of the C engine. Validation passed at both primes (\StatHardVal); the full run at $65521$ passed ($\NhardShapes/463$ kernels, $\NhardCerts/176$ certificates). Its corruption test suite behaved as expected in \NhardTests/\NhardTestsTot{} cases.
+\end{itemize}
+
+\subsection{Trusted computing base}\label{sec:trust}
+The Main Theorem relies on the following; the verification levels (i)--(v) are defined in Section~\ref{sec:levels}.
+\begin{enumerate}[label=(T\arabic*),leftmargin=*]
+\item \emph{Mathematics.} \S\S\ref{sec:reduction}--\ref{sec:soundness}: Lemmas~\ref{lem:lin}--\ref{lem:Md}, \ref{lem:poly}, \ref{lem:modp}, \ref{lem:Jmodule}, \ref{lem:G2}, Propositions~\ref{prop:hw} and~\ref{prop:pieri}, Theorem~\ref{thm:L}, Lemma~\ref{lem:tower} and Lemma~\ref{lem:suff}, including the literature inputs flagged there (semisimplicity and characters of $S(\ell,d)$ for $p>d$; James's standard basis theorem; Schur--Weyl duality and Pieri's rule) and Kuzmin's lower bound.
+\item \emph{One correct row evaluator.} The entries $\ip{r}{\eta^\mu_j}$ and $B[r,(j,k)]$ must be evaluated correctly by \emph{at least one} complete chain of checks. Two complete chains exist at $65521$: (a)~the independent evaluator \texttt{klow.c}, which checked (C0)--(C5) at every degree $8$--$14$ and rebuilt all $176$ certificates; (b)~the original engine \texttt{lift.c}, used by the producer and by both verifiers (levels (ii) and (iv)). Either chain alone suffices. The original engine is therefore \emph{no longer required}; it remains a cross-check. A common error would require the same misreading of the specification in independently written code; this residual risk is addressed by the literal tests and by the agreement of the evaluators at degree $15$ (all $169$ non-empty matrices identical for \texttt{klow.c} and the audit evaluator\ifCompare, and for the audit evaluator and \texttt{lift.c}, so all three agree entry by entry\fi) and on sampled lower-degree rows (\cite[\texttt{K-LOW/REPORT.md}]{ARCH}: $488$ rows at degrees $9$--$14$, $0$ mismatches).
+\item \emph{Elimination.} For chain (a): numpy modular elimination written for the independent evaluator; every witness minor of degrees $8$--$14$ also by Sage/FLINT (\NklowMinorsOk/\NklowMinors{} equal and nonzero), those of size $\le120$ also by Bareiss; every degree-$15$ determinant also by Bareiss ($\NklowBareiss$ of $169$ non-empty matrices; $\max D_\lambda=120$). For chain (b): numpy elimination and FFPACK.
+\item \emph{Arithmetic.} Residues are $<p<2^{16}$. For \texttt{lift.c} and the verifiers the separate audit proved bounds for every unreduced accumulator (worst case $120\cdot 2^{13}(p-1)^2<2^{52}$ in \texttt{lift.c}; every \texttt{int64} path of the verifier below $2^{62}$), an overflow-instrumented build found no wrap-around, and sanitizer runs were clean. For \texttt{klow.c} the corresponding bounds ($<2^{45}$ for every \texttt{uint64} accumulator) are argued in its source header; they have not been audited separately. Python integers are exact.
+\item \emph{Software, hardware and data identity.} Python, numpy, gcc, Sage and the hardware. All checks read the same stored files (sha256 recorded in the logs and in the archive manifest).
+\end{enumerate}
+\emph{Not trusted:} the producing process and its eliminator, the random number generator (rows are stored explicitly), the original engine \texttt{lift.c} (see (T2)), FFPACK, the original verifier, and the production pipeline of \S\ref{sec:repro}.
+
+%==========================================================
+\section{Verification levels and status}\label{sec:levels}
+
+\subsection{Five levels}
+We use the following terms throughout. A stage is \emph{complete} at a level only if the corresponding log shows it. Otherwise it is \emph{pending}.
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item \emph{In-run checks.} The producing process checks its own output. For each kernel it checks $AK=0$, the identity block and a nonsingular witness minor (Lemma~\ref{lem:wit}). For each degree-$15$ test it finds a nonsingular $D_\lambda\times D_\lambda$ minor. The same code computes and checks.
+\item \emph{Separate rank verification.} The separate program \texttt{verify\_certs.py} reloads the stored kernels and certificates and regenerates every row from its explicit specification. It then recomputes (V1)--(V5) of \S\ref{sec:certs} with its own elimination code (numpy, and FFPACK for determinants). It shares only the row-evaluation engine (T2) with the producer.
+\item \emph{Independent relation/entry reconstruction.} The matrix entries $\ip{r}{\xi}$ (expansion of $s_5$, polytabloid pairing, lift recursion) are recomputed by code that shares nothing with \texttt{lchk/lift.c}, and compared.
+\item \emph{End-to-end independent verification at a prime.} Level~(ii) is complete for \emph{every} stored object of the chain at one prime. That means all kernels at degrees $8$--$14$ and all $176$ certificates, with the certificates referring to exactly these files (sha256 recorded in the verifier logs). This is the hypothesis of the Main Theorem.
+\item \emph{Reproduction by alternative pipelines.} The same statements are obtained by code with an independent kernel extractor: the production pipeline (\S\ref{sec:repro}), the direct route without Theorem~\ref{thm:L}, and an independent direct checker. A reproduction is not a certificate. The production pipeline is also a port of the same lift formula, so it guards against implementation errors but not against an error in that formula. The formula is covered by the proof of Proposition~\ref{prop:hw}, by exact tests and by the regressions.
+\end{enumerate}
+
+\subsection{Status table}
+Table~\ref{tab:status} is generated by \texttt{scripts/status.py} from the logs of the computation at build time (2026-12-07 01:12 UTC). All jobs it covers had finished by then. Level-(iii) entries are computed from the logs of the independent evaluator (\texttt{K-LOW}) and of the audit evaluator (\texttt{K-AUDIT}, \texttt{K-REC41}).
+
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{Q{2.2cm}Q{2.3cm}Q{2.7cm}Q{2.7cm}Q{1.9cm}Q{2.8cm}}
+\caption{Verification status by stage and level. ``Stage'' rows A--F belong to the certifying pipeline, G is the production pipeline and H the direct route ($k\le3$). Fractions count shapes (degrees $\le14$) or partitions (degree $15$).}\label{tab:status}\\
+\toprule
+stage & (i) in-run & (ii) separate rank & (iii) indep.\ entries & (iv) end-to-end & (v) alt.\ pipelines\\
+\midrule\endfirsthead
+\toprule
+stage & (i) & (ii) & (iii) & (iv) & (v)\\
+\midrule\endhead
+A: $p{=}65521$, deg $8$--$13$ & \stAi & \stAii & \stAiii & \stAiv & \stAv\\
+B: $p{=}65521$, deg $14$ & \stBi & \stBii & \stBiii & \stBiv & \stBv\\
+C: $p{=}65521$, deg $15$ & \stCi & \stCii & \stCiii & \stCiv & \stCv\\
+\midrule
+D: $p{=}65519$, deg $8$--$13$ & \stDi & \stDii & \stDiii & \stDiv & \stDv\\
+E: $p{=}65519$, deg $14$ & \stEi & \stEii & \stEiii & \stEiv & \stEv\\
+F: $p{=}65519$, deg $15$ & \stFi & \stFii & \stFiii & \stFiv & \stFv\\
+\midrule
+G: production $32003/31991$ & \stGi & \stGii & \stGiii & \stGiv & \stGv\\
+H: direct route, $k\le3$ & \stHi & \stHii & \stHiii & \stHiv & \stHv\\
+\bottomrule
+\end{longtable}
+}
+
+\noindent\emph{Notes.} At $65519$ the final verifier pass re-checked degrees $13$ and $14$ in full, after an earlier run had stopped partway through degree~$13$. It was then stopped by its memory cap during the certificate checks, so the remaining certificates were re-checked one per process (logs \texttt{verify\_p65519\_certs\_fq\_*}). The counts in Table~\ref{tab:status} are the union of these logs.
+
+\subsection{Dependency chains and the case $D_\lambda=0$}\label{sec:D0}
+Every degree-$15$ certificate depends on the whole chain below it. Suppose a stored kernel at some degree $d\le14$ were too small, i.e.\ violated $(\star)$. Then every space lifted from it would be too small as well, and a later full-rank test could succeed falsely. Checking the degree-$15$ determinants (stage C(ii)) does not detect this; only level~(ii) at every degree, i.e.\ level~(iv), does. This matters most for the seven partitions with $D_\lambda=0$:
+\[ (15),\ (14,1),\ (13,2),\ (13,1^2),\ (12,3),\ (12,2,1),\ (12,1^3). \]
+For these the degree-$15$ certificate is vacuous: $B$ has no columns, and the stored ``determinant'' is that of the empty matrix. The conclusion $m_\lambda=0$ rests entirely on the zero null spaces of their degree-$14$ children $(14)$, $(13,1)$, $(12,2)$, $(12,1^2)$, $(11,3)$, $(11,2,1)$, $(11,1^3)$. At $p=65521$ these are direct kernels of dimension $0$ (with $f_\mu=1,13,77,78,273,560,286$). The only witness for each is a nonsingular $f_\mu\times f_\mu$ minor of the sampled degree-$14$ relation matrix. For these seven $\lambda$, the status of the Theorem~L argument is therefore exactly the status of stage~B: level (ii) \StatAfourteen, and level (iii) \StatKlow{} (each of the seven witness minors was re-evaluated by the independent evaluator and its determinant recomputed by two further eliminators). All seven have hook class $k\le3$, so they are independently confirmed by the direct route (stage~H). Those with $k\le2$ are also covered by the Shestakov--Zhukavets theorem \cite[Theorem~3.1]{SZ04}.
+
+\subsection{Dimension reduction}\label{sec:dimred}
+The largest direct test is for the staircase $\lambda=(5,4,3,2,1)$, with $f_\lambda=292{,}864$ columns. Theorem~\ref{thm:L} replaces it by the matrix $B$ with
+\[ D_{(5,4,3,2,1)}=19+27+28+27+19=120 \]
+columns. These are the null-space dimensions of the five children $(4,4,3,2,1)$, $(5,3,3,2,1)$, $(5,4,2,2,1)$, $(5,4,3,1,1)$ and $(5,4,3,2)$, which are lifted (tower) kernels at degree $14$. The certificate stores $120$ explicit rows. Its determinant modulo $65521$ is nonzero, and the same children dimensions occur at $65519$. Over all $\lambda\vdash15$, $\sum_\lambda D_\lambda=5351$, against $\sum_\lambda f_\lambda=10{,}349{,}536$, and $42$ partitions have $f_\lambda>10^5$. The price is the chain below degree $15$. Its largest kernel computations at $65521$ have $2079$ columns and at most $3150$ sampled rows (a direct degree-$14$ kernel). The largest degree-$13$ null space has dimension $145$, and the largest degree-$14$ null space has dimension $33$. These figures were read from the stored kernel files \cite[\texttt{K-LCHK/data/p65521}]{ARCH}.
+
+%==========================================================
+\section{Results}\label{sec:results}
+Each item is tagged with the verification level it has reached (Section~\ref{sec:levels}).
+
+\subsection{Certifying run at $p=65521$}
+\begin{itemize}[leftmargin=*]
+\item Degrees $8$--$13$: all $328$ shapes passed (i) and (ii) ((V1)--(V3), $0$ failures). \NspotA{} spot checks of level (iii) found $0$ mismatches.
+\item Degree $14$: all $135$ shapes ($101$ lifted, $34$ direct) passed (i): $AK=0$, identity block, nonzero witness determinant. We have $\sum_{\mu\vdash14}d_\mu=1249$ and $\max d_\mu=33$. Level (ii): \StatAfourteen{} (\NverAfourteen/135 in the logs at build time).
+\item Degree $15$: all $176$ partitions $\lambda\vdash15$ give $\rank B=D_\lambda$, so all pass (i). All $176$ certificates pass (ii) ((V4)--(V5)), with determinants from two engines agreeing with the stored values. $D_\lambda$ ranges over $[0,120]$, with $\sum_\lambda D_\lambda=5351$. Seven $\lambda$ have $D_\lambda=0$ (\S\ref{sec:D0}).
+\item End-to-end (iv) at $65521$: \StatAetoe. Hardened verifier, full run: \StatHard{} (\NhardShapes/463 kernels, \NhardCerts/176 certificates).
+\item Independent evaluator (iii): checks (C0)--(C5) of Lemma~\ref{lem:suff} on all \NklowShapes{} shapes of degrees $8$--$14$ (\NklowRows{} witness rows evaluated), $0$ failures; \NklowMinorsOk/\NklowMinors{} non-empty witness minors with nonzero determinant confirmed by Sage; all \NklowCerts/176 degree-$15$ certificates rebuilt ($7$ with $D_\lambda=0$; for the other $169$, $\det B\neq0$ equal to the stored value by two eliminators). Audit evaluator: \NieCerts/176 certificates rebuilt, matrices identical to the independent evaluator's (\NklowBsame/\NklowBfiles).
+\end{itemize}
+
+\subsection{Second prime $p=65519$}
+At build time (2026-12-07 01:12 UTC), \NcertB{} of the $176$ degree-$15$ certificates at $p=65519$ had been written (level (i)). All have full rank, with the same $D_\lambda$ as at $65521$. The degree-$13$ and degree-$14$ null-space dimensions agree with $p=65521$ for all $236$ shapes. Level (ii): \NverBlow/328 shapes of degrees $8$--$13$ are verified, degree $14$ is \StatBfourteen{} (\NverBfourteen/135), and \NcertokB/176 certificates are verified. End-to-end (iv) at $65519$: \StatBetoe. The hardened verifier's input validation passed at $65519$; no level-(iii) reconstruction was done at this prime.
+
+\subsection{Full table}
+Table~\ref{tab:all} lists all $176$ partitions. Columns:
+\begin{itemize}[leftmargin=*]
+\item $f_\lambda$; the hook class $k$;
+\item the children null-space dimensions $d_{\lambda-\varepsilon_a}$ (corners in increasing row order) at $p=65521$, and their sum $D_\lambda$;
+\item ``65521'': V = certificate verified;
+\item ``65519'': V = certificate verified, F = full-rank certificate written but not verified, pend.\ = not computed;
+\item ``prod'': $D_\lambda$ in the production pipeline at $p=32003/31991$, with full rank at both primes and two row seeds each;
+\item ``dch'': production Theorem-L test with \emph{direct} degree-$14$ children (F = full rank, -- = not run);
+\item ``direct'': direct full-rank computations at degree $15$ (P = first production code, R = certificate-emitting rerun, C = independent checker code; the digit is the number of primes, each $>15$).
+\end{itemize}
+
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{lrrlrcccc l}
+\caption{All $\lambda\vdash15$.}\label{tab:all}\\
+\toprule
+$\lambda$ & $f_\lambda$ & $k$ & children $d_\mu$ & $D_\lambda$ & 65521 & 65519 & prod & dch & direct\\
+\midrule\endfirsthead
+\toprule
+$\lambda$ & $f_\lambda$ & $k$ & children $d_\mu$ & $D_\lambda$ & 65521 & 65519 & prod & dch & direct\\
+\midrule\endhead
+$(15)$ & 1 & 1 & 0 & 0 & V & V & 0/0 & -- & C2 P2 \\
+$(14,1)$ & 14 & 2 & 0+0 & 0 & V & V & 0/0 & -- & C2 P2 \\
+$(13,2)$ & 90 & 2 & 0+0 & 0 & V & V & 0/0 & -- & C2 P2 \\
+$(13,1^{2})$ & 91 & 2 & 0+0 & 0 & V & V & 0/0 & -- & C2 P2 \\
+$(12,3)$ & 350 & 2 & 0+0 & 0 & V & V & 0/0 & F & C2 P2 \\
+$(12,2,1)$ & 715 & 3 & 0+0+0 & 0 & V & V & 0/0 & F & C2 P2 \\
+$(12,1^{3})$ & 364 & 2 & 0+0 & 0 & V & V & 0/0 & F & C2 P2 \\
+$(11,4)$ & 910 & 2 & 1+0 & 1 & V & V & 1/1 & F & C2 P2 \\
+$(11,3,1)$ & 2835 & 3 & 3+0+0 & 3 & V & V & 3/3 & F & C2 P2 \\
+$(11,2^{2})$ & 1925 & 3 & 2+0 & 2 & V & V & 2/2 & F & C2 P2 \\
+$(11,2,1^{2})$ & 2925 & 3 & 3+0+0 & 3 & V & V & 3/3 & F & C2 P2 \\
+$(11,1^{4})$ & 1001 & 2 & 1+0 & 1 & V & V & 1/1 & F & C2 P2 \\
+$(10,5)$ & 1638 & 2 & 2+1 & 3 & V & V & 3/3 & F & C2 P2 \\
+$(10,4,1)$ & 7007 & 3 & 5+3+1 & 9 & V & V & 9/9 & F & C2 P2 \\
+$(10,3,2)$ & 9100 & 3 & 7+2+3 & 12 & V & V & 12/12 & F & C2 P2 \\
+$(10,3,1^{2})$ & 11088 & 3 & 7+3+3 & 13 & V & V & 13/13 & F & C2 P2 \\
+$(10,2^{2},1)$ & 9450 & 3 & 6+3+2 & 11 & V & V & 11/11 & F & C2 P2 \\
+$(10,2,1^{3})$ & 7722 & 3 & 5+1+3 & 9 & V & V & 9/9 & F & C2 P2 \\
+$(10,1^{5})$ & 2002 & 2 & 3+1 & 4 & V & V & 4/4 & F & C2 P2 \\
+$(9,6)$ & 2002 & 2 & 1+2 & 3 & V & V & 3/3 & F & C2 P2 \\
+$(9,5,1)$ & 11375 & 3 & 5+5+2 & 12 & V & V & 12/12 & F & C2 P2 \\
+$(9,4,2)$ & 22113 & 3 & 9+7+5 & 21 & V & V & 21/21 & F & C1 P1 \\
+$(9,4,1^{2})$ & 25025 & 3 & 9+7+5 & 21 & V & V & 21/21 & F & C1 P1 \\
+$(9,3^{2})$ & 12740 & 3 & 4+7 & 11 & V & V & 11/11 & F & C2 P2 \\
+$(9,3,2,1)$ & 42042 & 4 & 16+6+7+7 & 36 & V & V & 36/36 & F & -- \\
+$(9,3,1^{3})$ & 26950 & 3 & 11+5+7 & 23 & V & V & 23/23 & F & C1 P1 \\
+$(9,2^{3})$ & 13650 & 3 & 6+6 & 12 & V & V & 12/12 & F & C2 P2 \\
+$(9,2^{2},1^{2})$ & 24948 & 3 & 11+5+6 & 22 & V & V & 22/22 & F & C1 P1 \\
+$(9,2,1^{4})$ & 14300 & 3 & 6+3+5 & 14 & V & V & 14/14 & F & C2 P2 \\
+$(9,1^{6})$ & 3003 & 2 & 2+3 & 5 & V & V & 5/5 & F & C2 P2 \\
+$(8,7)$ & 1430 & 2 & 1+1 & 2 & V & V & 2/2 & F & C2 P2 \\
+$(8,6,1)$ & 11583 & 3 & 3+5+1 & 9 & V & V & 9/9 & F & C2 P2 \\
+$(8,5,2)$ & 32032 & 3 & 6+9+5 & 20 & V & V & 20/20 & F & P1 \\
+$(8,5,1^{2})$ & 35100 & 3 & 8+9+5 & 22 & V & V & 22/22 & F & P1 \\
+$(8,4,3)$ & 35035 & 3 & 9+4+9 & 22 & V & V & 22/22 & F & P1 \\
+$(8,4,2,1)$ & 91000 & 4 & 21+16+9+9 & 55 & V & V & 55/55 & F & -- \\
+$(8,4,1^{3})$ & 53625 & 3 & 14+11+9 & 34 & V & V & 34/34 & F & R2 \\
+$(8,3^{2},1)$ & 57330 & 4 & 15+16+4 & 35 & V & V & 35/35 & F & -- \\
+$(8,3,2^{2})$ & 58968 & 4 & 15+6+16 & 37 & V & V & 37/37 & F & -- \\
+$(8,3,2,1^{2})$ & 100100 & 4 & 27+11+11+16 & 65 & V & V & 65/65 & F & -- \\
+$(8,3,1^{4})$ & 44550 & 3 & 14+6+11 & 31 & V & V & 31/31 & F & R2 \\
+$(8,2^{3},1)$ & 42042 & 3 & 12+11+6 & 29 & V & V & 29/29 & F & R2 \\
+$(8,2^{2},1^{3})$ & 43120 & 3 & 13+6+11 & 30 & V & V & 30/30 & F & R2 \\
+$(8,2,1^{5})$ & 19305 & 3 & 8+2+6 & 16 & V & V & 16/16 & F & C1 P1 \\
+$(8,1^{7})$ & 3432 & 2 & 2+2 & 4 & V & V & 4/4 & F & C2 P2 \\
+$(7^{2},1)$ & 5005 & 3 & 3+1 & 4 & V & V & 4/4 & F & C2 P2 \\
+$(7,6,2)$ & 25025 & 3 & 3+6+3 & 12 & V & V & 12/12 & F & C1 P1 \\
+$(7,6,1^{2})$ & 27027 & 3 & 3+8+3 & 14 & V & V & 14/14 & F & C1 P1 \\
+$(7,5,3)$ & 45045 & 3 & 7+9+6 & 22 & V & V & 22/22 & F & R2 \\
+$(7,5,2,1)$ & 108108 & 4 & 16+21+8+6 & 51 & V & V & 51/51 & F & -- \\
+$(7,5,1^{3})$ & 61425 & 3 & 9+14+8 & 31 & V & V & 31/31 & F & R2 \\
+$(7,4^{2})$ & 25025 & 3 & 3+9 & 12 & V & V & 12/12 & F & C1 P1 \\
+$(7,4,3,1)$ & 135135 & 4 & 22+15+21+9 & 67 & V & V & 67/67 & F & -- \\
+$(7,4,2^{2})$ & 112112 & 4 & 19+15+21 & 55 & V & V & 55/55 & F & -- \\
+$(7,4,2,1^{2})$ & 184275 & 4 & 33+27+14+21 & 95 & V & V & 95/95 & -- & -- \\
+$(7,4,1^{4})$ & 75075 & 3 & 16+14+14 & 44 & V & V & 44/44 & F & R1 \\
+$(7,3^{2},2)$ & 90090 & 4 & 15+15+15 & 45 & V & V & 45/45 & F & -- \\
+$(7,3^{2},1^{2})$ & 122850 & 4 & 23+27+15 & 65 & V & V & 65/65 & F & -- \\
+$(7,3,2^{2},1)$ & 159250 & 4 & 30+12+27+15 & 84 & V & V & 84/84 & F & -- \\
+$(7,3,2,1^{3})$ & 150150 & 4 & 32+13+14+27 & 86 & V & V & 86/86 & F & -- \\
+$(7,3,1^{5})$ & 51975 & 3 & 13+8+14 & 35 & V & V & 35/35 & F & R2 \\
+$(7,2^{4})$ & 34398 & 3 & 6+12 & 18 & V & V & 18/18 & F & P1 \\
+$(7,2^{3},1^{2})$ & 70070 & 3 & 16+13+12 & 41 & V & V & 41/41 & F & R2 \\
+$(7,2^{2},1^{4})$ & 51975 & 3 & 14+8+13 & 35 & V & V & 35/35 & F & R2 \\
+$(7,2,1^{6})$ & 19305 & 3 & 6+2+8 & 16 & V & V & 16/16 & F & C1 P1 \\
+$(7,1^{8})$ & 3003 & 2 & 3+2 & 5 & V & V & 5/5 & F & C2 P2 \\
+$(6^{2},3)$ & 21450 & 3 & 7+3 & 10 & V & V & 10/10 & F & C1 P1 \\
+$(6^{2},2,1)$ & 50050 & 4 & 16+3+3 & 22 & V & V & 22/22 & F & -- \\
+$(6^{2},1^{3})$ & 28028 & 3 & 9+3 & 12 & V & V & 12/12 & F & C1 P1 \\
+$(6,5,4)$ & 30030 & 3 & 3+3+7 & 13 & V & V & 13/13 & F & C1 P1 \\
+$(6,5,3,1)$ & 128700 & 4 & 10+22+16+7 & 55 & V & V & 55/55 & F & -- \\
+$(6,5,2^{2})$ & 100100 & 4 & 9+19+16 & 44 & V & V & 44/44 & F & -- \\
+$(6,5,2,1^{2})$ & 162162 & 4 & 16+33+9+16 & 74 & V & V & 74/74 & -- & -- \\
+$(6,5,1^{4})$ & 63700 & 3 & 6+16+9 & 31 & V & V & 31/31 & F & R2 \\
+$(6,4^{2},1)$ & 80080 & 4 & 9+22+3 & 34 & V & V & 34/34 & F & -- \\
+$(6,4,3,2)$ & 175175 & 4 & 19+15+19+22 & 75 & V & V & 75/75 & F & -- \\
+$(6,4,3,1^{2})$ & 231660 & 4 & 27+23+33+22 & 105 & V & V & 105/105 & -- & -- \\
+$(6,4,2^{2},1)$ & 243243 & 4 & 28+30+33+19 & 110 & V & V & 110/110 & -- & -- \\
+$(6,4,2,1^{3})$ & 221130 & 4 & 30+32+16+33 & 111 & V & V & 111/111 & -- & -- \\
+$(6,4,1^{5})$ & 70070 & 3 & 12+13+16 & 41 & V & V & 41/41 & F & R1 \\
+$(6,3^{3})$ & 50050 & 4 & 6+15 & 21 & V & V & 21/21 & F & -- \\
+$(6,3^{2},2,1)$ & 210210 & 4 & 27+30+23+15 & 95 & V & V & 95/95 & -- & -- \\
+$(6,3^{2},1^{3})$ & 156000 & 4 & 23+32+23 & 78 & V & V & 78/78 & F & -- \\
+$(6,3,2^{3})$ & 112112 & 4 & 16+6+30 & 52 & V & V & 52/52 & F & -- \\
+$(6,3,2^{2},1^{2})$ & 221130 & 4 & 33+16+32+30 & 111 & V & V & 111/111 & -- & -- \\
+$(6,3,2,1^{4})$ & 150150 & 4 & 27+14+13+32 & 86 & V & V & 86/86 & F & -- \\
+$(6,3,1^{6})$ & 43120 & 3 & 11+6+13 & 30 & V & V & 30/30 & F & R2 \\
+$(6,2^{4},1)$ & 63700 & 3 & 9+16+6 & 31 & V & V & 31/31 & F & R2 \\
+$(6,2^{3},1^{3})$ & 75075 & 3 & 14+14+16 & 44 & V & V & 44/44 & F & R1 \\
+$(6,2^{2},1^{5})$ & 44550 & 3 & 11+6+14 & 31 & V & V & 31/31 & F & R2 \\
+$(6,2,1^{7})$ & 14300 & 3 & 5+3+6 & 14 & V & V & 14/14 & F & C2 P2 \\
+$(6,1^{9})$ & 2002 & 2 & 1+3 & 4 & V & V & 4/4 & F & C2 P2 \\
+$(5^{3})$ & 6006 & 3 & 3 & 3 & V & V & 3/3 & F & C2 P2 \\
+$(5^{2},4,1)$ & 54054 & 4 & 9+10+3 & 22 & V & V & 22/22 & F & -- \\
+$(5^{2},3,2)$ & 96525 & 4 & 19+9+10 & 38 & V & V & 38/38 & F & -- \\
+$(5^{2},3,1^{2})$ & 126126 & 4 & 27+16+10 & 53 & V & V & 53/53 & F & -- \\
+$(5^{2},2^{2},1)$ & 125125 & 4 & 28+16+9 & 53 & V & V & 53/53 & -- & -- \\
+$(5^{2},2,1^{3})$ & 112112 & 4 & 30+6+16 & 52 & V & V & 52/52 & F & -- \\
+$(5^{2},1^{5})$ & 34398 & 3 & 12+6 & 18 & V & V & 18/18 & F & P1 \\
+$(5,4^{2},2)$ & 81081 & 4 & 4+19+9 & 32 & V & V & 32/32 & F & -- \\
+$(5,4^{2},1^{2})$ & 100100 & 4 & 6+27+9 & 42 & V & V & 42/42 & F & -- \\
+$(5,4,3^{2})$ & 75075 & 4 & 4+6+19 & 29 & V & V & 29/29 & F & -- \\
+$(5,4,3,2,1)$ & 292864 & 5 & 19+27+28+27+19 & 120 & V & V & 120/120 & -- & -- \\
+$(5,4,3,1^{3})$ & 210210 & 4 & 15+23+30+27 & 95 & V & V & 95/95 & F & -- \\
+$(5,4,2^{3})$ & 125125 & 4 & 9+16+28 & 53 & V & V & 53/53 & -- & -- \\
+$(5,4,2^{2},1^{2})$ & 243243 & 4 & 19+33+30+28 & 110 & V & V & 110/110 & -- & -- \\
+$(5,4,2,1^{4})$ & 159250 & 4 & 15+27+12+30 & 84 & V & V & 84/84 & F & -- \\
+$(5,4,1^{6})$ & 42042 & 3 & 6+11+12 & 29 & V & V & 29/29 & F & R2 \\
+$(5,3^{3},1)$ & 100100 & 4 & 9+27+6 & 42 & V & V & 42/42 & -- & -- \\
+$(5,3^{2},2^{2})$ & 126126 & 4 & 10+16+27 & 53 & V & V & 53/53 & -- & -- \\
+$(5,3^{2},2,1^{2})$ & 231660 & 4 & 22+33+23+27 & 105 & V & V & 105/105 & -- & -- \\
+$(5,3^{2},1^{4})$ & 122850 & 4 & 15+27+23 & 65 & V & V & 65/65 & F & -- \\
+$(5,3,2^{3},1)$ & 162162 & 4 & 16+9+33+16 & 74 & V & V & 74/74 & -- & -- \\
+$(5,3,2^{2},1^{3})$ & 184275 & 4 & 21+14+27+33 & 95 & V & V & 95/95 & -- & -- \\
+$(5,3,2,1^{5})$ & 100100 & 4 & 16+11+11+27 & 65 & V & V & 65/65 & F & -- \\
+$(5,3,1^{7})$ & 24948 & 3 & 6+5+11 & 22 & V & V & 22/22 & F & C1 P1 \\
+$(5,2^{5})$ & 28028 & 3 & 3+9 & 12 & V & V & 12/12 & F & C1 P1 \\
+$(5,2^{4},1^{2})$ & 61425 & 3 & 8+14+9 & 31 & V & V & 31/31 & F & R2 \\
+$(5,2^{3},1^{4})$ & 53625 & 3 & 9+11+14 & 34 & V & V & 34/34 & F & R2 \\
+$(5,2^{2},1^{6})$ & 26950 & 3 & 7+5+11 & 23 & V & V & 23/23 & F & C1 P1 \\
+$(5,2,1^{8})$ & 7722 & 3 & 4+1+5 & 10 & V & V & 10/10 & F & C2 P2 \\
+$(5,1^{10})$ & 1001 & 2 & 2+1 & 3 & V & V & 3/3 & F & C2 P2 \\
+$(4^{3},3)$ & 24024 & 4 & 4+4 & 8 & V & V & 8/8 & F & -- \\
+$(4^{3},2,1)$ & 75075 & 4 & 19+6+4 & 29 & V & V & 29/29 & F & -- \\
+$(4^{3},1^{3})$ & 50050 & 4 & 15+6 & 21 & V & V & 21/21 & F & -- \\
+$(4^{2},3^{2},1)$ & 81081 & 4 & 9+19+4 & 32 & V & V & 32/32 & F & -- \\
+$(4^{2},3,2^{2})$ & 96525 & 4 & 10+9+19 & 38 & V & V & 38/38 & F & -- \\
+$(4^{2},3,2,1^{2})$ & 175175 & 4 & 22+19+15+19 & 75 & V & V & 75/75 & F & -- \\
+$(4^{2},3,1^{4})$ & 90090 & 4 & 15+15+15 & 45 & V & V & 45/45 & F & -- \\
+$(4^{2},2^{3},1)$ & 100100 & 4 & 16+19+9 & 44 & V & V & 44/44 & F & -- \\
+$(4^{2},2^{2},1^{3})$ & 112112 & 4 & 21+15+19 & 55 & V & V & 55/55 & F & -- \\
+$(4^{2},2,1^{5})$ & 58968 & 4 & 16+6+15 & 37 & V & V & 37/37 & F & -- \\
+$(4^{2},1^{7})$ & 13650 & 3 & 6+6 & 12 & V & V & 12/12 & F & C2 P2 \\
+$(4,3^{3},2)$ & 54054 & 4 & 3+10+9 & 22 & V & V & 22/22 & F & -- \\
+$(4,3^{3},1^{2})$ & 80080 & 4 & 3+22+9 & 34 & V & V & 34/34 & F & -- \\
+$(4,3^{2},2^{2},1)$ & 128700 & 4 & 7+16+22+10 & 55 & V & V & 55/55 & F & -- \\
+$(4,3^{2},2,1^{3})$ & 135135 & 4 & 9+21+15+22 & 67 & V & V & 67/67 & F & -- \\
+$(4,3^{2},1^{5})$ & 57330 & 4 & 4+16+15 & 35 & V & V & 35/35 & F & -- \\
+$(4,3,2^{4})$ & 50050 & 4 & 3+3+16 & 22 & V & V & 22/22 & F & -- \\
+$(4,3,2^{3},1^{2})$ & 108108 & 4 & 6+8+21+16 & 51 & V & V & 51/51 & F & -- \\
+$(4,3,2^{2},1^{4})$ & 91000 & 4 & 8+9+16+21 & 54 & V & V & 54/54 & F & -- \\
+$(4,3,2,1^{6})$ & 42042 & 4 & 6+7+6+16 & 35 & V & V & 35/35 & F & -- \\
+$(4,3,1^{8})$ & 9450 & 3 & 2+4+6 & 12 & V & V & 12/12 & F & C2 P2 \\
+$(4,2^{5},1)$ & 27027 & 3 & 2+8+3 & 13 & V & V & 13/13 & F & C1 P1 \\
+$(4,2^{4},1^{3})$ & 35100 & 3 & 3+9+8 & 20 & V & V & 20/20 & F & P1 \\
+$(4,2^{3},1^{5})$ & 25025 & 3 & 3+7+9 & 19 & V & V & 19/19 & F & C1 P1 \\
+$(4,2^{2},1^{7})$ & 11088 & 3 & 3+4+7 & 14 & V & V & 14/14 & F & C2 P2 \\
+$(4,2,1^{9})$ & 2925 & 3 & 1+2+4 & 7 & V & V & 7/7 & F & C2 P2 \\
+$(4,1^{11})$ & 364 & 2 & 1+2 & 3 & V & V & 3/3 & F & C2 P2 \\
+$(3^{5})$ & 6006 & 3 & 3 & 3 & V & V & 3/3 & F & C2 P2 \\
+$(3^{4},2,1)$ & 30030 & 3 & 7+3+3 & 13 & V & V & 13/13 & F & C1 P1 \\
+$(3^{4},1^{3})$ & 25025 & 3 & 9+3 & 12 & V & V & 12/12 & F & C1 P1 \\
+$(3^{3},2^{3})$ & 21450 & 3 & 3+7 & 10 & V & V & 10/10 & F & C1 P1 \\
+$(3^{3},2^{2},1^{2})$ & 45045 & 3 & 6+9+7 & 22 & V & V & 22/22 & F & R2 \\
+$(3^{3},2,1^{4})$ & 35035 & 3 & 8+4+9 & 21 & V & V & 21/21 & F & P1 \\
+$(3^{3},1^{6})$ & 12740 & 3 & 6+4 & 10 & V & V & 10/10 & F & C2 P2 \\
+$(3^{2},2^{4},1)$ & 25025 & 3 & 2+6+3 & 11 & V & V & 11/11 & F & C1 P1 \\
+$(3^{2},2^{3},1^{3})$ & 32032 & 3 & 3+8+6 & 17 & V & V & 17/17 & F & P1 \\
+$(3^{2},2^{2},1^{5})$ & 22113 & 3 & 3+6+8 & 17 & V & V & 17/17 & F & C1 P1 \\
+$(3^{2},2,1^{7})$ & 9100 & 3 & 3+2+6 & 11 & V & V & 11/11 & F & C2 P2 \\
+$(3^{2},1^{9})$ & 1925 & 3 & 1+2 & 3 & V & V & 3/3 & F & C2 P2 \\
+$(3,2^{6})$ & 5005 & 3 & 1+2 & 3 & V & V & 3/3 & F & C2 P2 \\
+$(3,2^{5},1^{2})$ & 11583 & 3 & 0+3+2 & 5 & V & V & 5/5 & F & C2 P2 \\
+$(3,2^{4},1^{4})$ & 11375 & 3 & 1+3+3 & 7 & V & V & 7/7 & F & C2 P2 \\
+$(3,2^{3},1^{6})$ & 7007 & 3 & 1+3+3 & 7 & V & V & 7/7 & F & C2 P2 \\
+$(3,2^{2},1^{8})$ & 2835 & 3 & 1+1+3 & 5 & V & V & 5/5 & F & C2 P2 \\
+$(3,2,1^{10})$ & 715 & 3 & 1+1+1 & 3 & V & V & 3/3 & F & C2 P2 \\
+$(3,1^{12})$ & 91 & 2 & 0+1 & 1 & V & V & 1/1 & -- & C2 P2 \\
+$(2^{7},1)$ & 1430 & 2 & 0+1 & 1 & V & V & 1/1 & F & C2 P2 \\
+$(2^{6},1^{3})$ & 2002 & 2 & 1+0 & 1 & V & V & 1/1 & F & C2 P2 \\
+$(2^{5},1^{5})$ & 1638 & 2 & 1+1 & 2 & V & V & 2/2 & F & C2 P2 \\
+$(2^{4},1^{7})$ & 910 & 2 & 1+1 & 2 & V & V & 2/2 & F & C2 P2 \\
+$(2^{3},1^{9})$ & 350 & 2 & 1+1 & 2 & V & V & 2/2 & F & C2 P2 \\
+$(2^{2},1^{11})$ & 90 & 2 & 0+1 & 1 & V & V & 1/1 & -- & C2 P2 \\
+$(2,1^{13})$ & 14 & 2 & 1+0 & 1 & V & V & 0/0 & -- & C2 P2 \\
+$(1^{15})$ & 1 & 1 & 1 & 1 & V & V & 0/0 & -- & C2 P2 \\
+\bottomrule
+\end{longtable}
+}
+
+The two $D_\lambda$ differences between the checker and production, $(2,1^{13})$ and $(1^{15})$, have checker $D=1$ against production $0$. Both come from the child $(1^{14})$. In the checker it is a direct level with undersampled rows and has a sound $1$-dimensional superset kernel (Remark~\ref{rem:L}(3)). Both $\lambda$ are still full rank.
+
+%==========================================================
+\section{Independent reproductions}\label{sec:repro}
+
+\subsection{Production pipeline (Theorem L, primes $32003$ and $31991$)}
+This is a separate C implementation. Its kernel extractor is a modified dense blocked RREF, and the lift is an independent port.
+\begin{itemize}[leftmargin=*]
+\item Base degree $13$: direct kernels for all $101$ $\nu\vdash13$ at both primes (independent seeds), with dimensions identical at the two primes.
+\item Tower lift $13\to14$ for all $135$ $\mu\vdash14$, with $d_\mu$ identical at both primes.
+\item Theorem~\ref{thm:L} at degree $15$: all $176$ $\lambda$ full rank at both primes, with two row seeds each. $D_\lambda$ is identical at the two primes, $\sum D_\lambda=5349$, and it agrees with the checker on $174/176$ $\lambda$ (differences explained above).
+\item Second route: Theorem~\ref{thm:L} with \emph{direct} degree-$14$ children, for the $\lambda$ whose children have been computed directly. So far $\NdirChildren$ $\lambda$, all full rank with the same $D_\lambda$.
+\end{itemize}
+The production kernels carry self-checks (re-streaming all generated rows against $K$). Their rank witness, however, comes from the same eliminator. In the sense of Lemma~\ref{lem:wit}(iii) the production run is therefore a reproduction, not a certificate.
+
+\subsection{Comparison with Eick's $A(2,5,F)$}
+For a relatively free algebra on $2$ generators, the dimension in degree $d$ is $\sum_{\lambda=(a,b)\vdash d} m_\lambda\,(a-b+1)$, the sum over partitions with at most two rows. Eick's weight vector of $A(2,5,F)$ in characteristic $0$ \cite[\S4.6]{Ei11} is $(2,4,8,16,26,44,70,104,140,168,172,137,76,21)$, and degree $15$ is zero. The checker's tower dimensions $d_\lambda$ (Section~\ref{sec:results}) give, in degrees $8$ to $14$, the values $104,140,168,172,137,76,21$ at both $p=65521$ and $p=65519$, and Theorem~\ref{thm:L} gives $0$ in degree $15$. This agreement with an independent published computation by a different method shows that the tower spaces for two-row shapes are exact, not merely containing, in these degrees.
+
+\subsection{Degree-$14$ consistency}
+\begin{itemize}[leftmargin=*]
+\item The production tower dimensions equal the $47$ directly computed degree-$14$ deficits (two primes) of the first production run, and the tower spaces equal the directly computed kernels (span comparison) for all compared $\mu$ (at least $57$).
+\item The checker's $d_\mu$ equal the production tower's on $134/135$ $\mu$. The exception is $(1^{14})$, discussed above.
+\item The checker's $d_\mu$ equal all $47$ first-production direct deficits and all $58$ direct deficits of the independent direct checker.
+\end{itemize}
+These nonzero degree-$14$ values are upper bounds for the true $m_\mu$, and they are consistent with Kuzmin's lower bound.
+
+\subsection{Direct route for the $109$ partitions with $k\le3$}
+By Lemma~\ref{lem:modp}, a full-rank sampled matrix $M_\lambda$ modulo any prime certifies $m_\lambda=0$ directly, without Theorem~\ref{thm:L}. All $109$ partitions with $k(\lambda)\le3$ (up to $f_\lambda=75{,}075$) reached full rank in direct computations:
+\begin{itemize}[leftmargin=*]
+\item the first production code: $89$ $\lambda$;
+\item a certificate-emitting rerun: the remaining $20$, at $p=32003$, $16$ of them also at $31991$, with pivot-row certificate files;
+\item an independent checker with disjoint code (Python/Cython with FFPACK): $\NKCHK$ of the $89$, at $p=65521$, and also at $65519$ for all $\lambda$ with $f_\lambda\le15{,}015$.
+\end{itemize}
+Altogether, $\NtwoPrimes$ of the $109$ were confirmed at two or more primes. No degree-$15$ rank deficiency occurred in any direct run. The pivot-row certificates of the rerun have been independently re-checked only on four small cases. This route is an independent \emph{confirmation} for $k\le3$, and the Main Theorem does not depend on it.
+
+\subsection{Small-$n$ regressions}
+Both pipelines reproduce the known values with the full chain (direct base, tower, Theorem L):
+\begin{itemize}[leftmargin=*]
+\item $n=3$ ($N(3)=6$): all $11$ $\lambda\vdash6$ zero, and the nonzero degree-$5$ deficits reproduced;
+\item $n=4$ ($N(4)=10$, \cite{VL93}): all $42$ $\lambda\vdash10$ zero, and all $23$ nonzero $\lambda\vdash9$ reproduced with identical null spaces.
+\end{itemize}
+The checker matched tower against direct at $26/26$ shapes ($n=3$) and $132/132$ ($n=4$, $p=65521$). At $p=65519$ one direct-side undersampling at $(1^{10})$ was resolved with $5000$ rows. At $n=5$, degrees $8$--$11$, $150$ shapes were compared with direct computations. The two sampled-direct mismatches, $(2,1^7)$ and $(3,1^8)$, were resolved by $20000$-row direct runs that equal the tower.
+
+%==========================================================
+\section{Negative controls}\label{sec:controls}
+
+Every soundness-critical ingredient was deliberately broken. Counts are numbers of $\lambda$ with a wrong verdict: FZ = false zero, FNZ = false nonzero.
+
+\begin{center}\small
+\begin{tabular}{lcccc}
+\toprule
+variant & $n{=}4,d{=}9$ & $n{=}4,d{=}10$ & $n{=}3,d{=}5$ & $n{=}3,d{=}6$\\
+ & (30 $\lambda$, 23 $\ne0$) & (42 $\lambda$) & (7 $\lambda$, 3 $\ne0$) & (11 $\lambda$)\\
+\midrule
+baseline & 0 & 0 & 0 & 0\\
+no lowering terms & 23 FZ & 0 & 3 FZ & 0\\
+drop last corner & 22 FZ & 0 & 3 FZ & 0\\
+right-multiplied rows only & 27 FNZ & 36 FNZ & 6 FNZ & 7 FNZ\\
+left-multiplied rows only & 19 FNZ & 16 FNZ & 4 FNZ & 2 FNZ\\
+corrupted $s_5$ (one ordering dropped) & 23 FZ & 0 & 3 FZ & 0\\
+$D-3$ rows & 23 FNZ & 17 FNZ & -- & --\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+These are the certifying pipeline's counts. For $n=4$ ($d=9,10$) and $n=3$, $d=6$, the production pipeline and an earlier independent prototype obtained identical counts for the lowering-term, right-only and left-only variants.
+
+At $n=5$, degree $15$ (production, tower children):
+\begin{itemize}[leftmargin=*]
+\item right-multiplied rows only give rank $0$ in every tested case. This is what Remark~\ref{rem:L}(2) predicts when the children spaces equal the true surviving spaces; it is an observation, not a consequence of the construction;
+\item left-multiplied rows only (no internal substitutions) give a false nonzero on $29/54$ tested certified $\lambda$ and on $7/8$ tested others.
+\end{itemize}
+Five tampered certificate copies were all rejected by the verifier: changed determinant, duplicated row, dropped corner, changed kernel entry, dropped kernel column. The hardened verifier was run on corrupted copies of the real $p=65521$ data and of an $n=4$ tower (letters out of range, wrong weights, bad cut points, non-partitions, wrong corners, children or child dimensions, $D_\lambda$ mismatches, duplicate rows, out-of-range or non-integer entries, wrong witness indices, missing or extra files, malformed JSON, non-prime or mismatched $p$, a changed determinant, and the five legacy tamper cases); it behaved as expected in \NhardTests/\NhardTestsTot{} cases \cite[\texttt{K-HARD/TESTS.md}]{ARCH}. For the independent evaluator, a lift computed with every denominator $D(b)$ replaced by $D(b)+1$ fails to be highest weight in \NklowCtrl{} test cases, as it must. The comparison of $v_a$ with \texttt{PieriMaps} (\S\ref{sec:intro}, $46$ cases) is a further external control of the lift formula.
+
+\emph{Caveat.} False-zero adversaries (missing lowering terms, a dropped corner, a corrupted relation) cannot be seen at the critical degree, where every answer is zero. They are detected by the regressions one degree below ($m\ne0$), and by the $n=5$ comparisons with direct deficits at degrees $8$--$14$.
+
+%==========================================================
+\section{Limitations and open items}\label{sec:limitations}
+
+\begin{enumerate}[leftmargin=*]
+\item \emph{Computer-assisted, not formalised.} The Main Theorem is conditional on (T1)--(T5). It has not been formally verified, and no human expert has reviewed the mathematics or the code.
+\item \emph{Evaluators.} The minimal trusted base contains one correct row evaluator. The independent evaluator \texttt{klow.c} was written from the same paper as the original engine, so a shared misreading of the specification is the residual risk; it is addressed by literal tests, not by an independent specification. The arithmetic bounds of \texttt{klow.c} are argued in its source but were not separately audited.
+\item \emph{Second prime.} At $65519$ the chain passed levels (i), (ii) and (iv) with the original engine; no independent reconstruction (level (iii)) was done there. Mathematically one prime suffices (Lemma~\ref{lem:modp}).
+\item \emph{C engine versus audit evaluator, entry by entry, on all certificates:} \StatCompare. (This comparison is not needed for the minimal trusted base; it shows that the three evaluators agree at degree $15$, not at degrees $8$--$14$, where agreement rests on level (ii) with \texttt{lift.c} and level (iii) with \texttt{klow.c} separately.)
+\item \emph{Direct route.} The pivot-row certificates of the certificate-emitting rerun have been independently re-checked only on four small cases (stage H(ii)).
+\item \emph{Literature inputs} (T1). The status of every citation is recorded in the bibliography; theorem numbers that we could not verify are marked as such. Kuzmin's paper \cite{Ku75}, Olver's report \cite{Ol82}, the full text of \cite{VL98} and the manuscript accompanying \cite{Sch26} were not seen.
+\item \emph{Novelty.} The novelty statements are qualified by a literature search of 6 December 2026 in which some databases were unavailable; unpublished or concurrent work cannot be excluded.
+\item \emph{Review.} The reviews so far are by AI systems: an adversarial review of the Theorem~L argument (before draft v1, text only), and an external review of draft v1 without code or data, addressed in v2. No independent human expert has reviewed the draft.
+\end{enumerate}
+
+\section*{Statement on AI assistance}
+The computations, the code (producer, verifiers, independent evaluators), the literature searches and the drafting of this manuscript were carried out by AI agents (Anthropic Claude models) working under the direction of the author, who set the goals, the verification standards and the constraints, and decided what was run and reported. Independence claims in this paper refer to separate AI agents with restricted access to each other's code, not to separate human teams. External AI systems were used as referees. No human expert has yet checked the mathematics or the code. All responsibility for errors lies with the author.
+
+\begin{thebibliography}{99}
+
+\bibitem{ARCH} M.~A.~Righi, computation archive \texttt{KUZMIN5-archive} (certificates, kernels, code, verification reports, logs, reproduction scripts), private, not yet released. Reserved DOI (not yet published): 10.5281/zenodo.24911129. Paths of the form \texttt{K-xxx/\dots} refer to its \texttt{reports/} directory.
+
+\bibitem{AST71} R.~M.~Asherova, Yu.~F.~Smirnov and V.~N.~Tolstoy, \emph{Projection operators for simple Lie groups}, Teoret.\ Mat.\ Fiz.\ \textbf{8} (1971), no.~2, 255--271; English transl.\ Theoret.\ and Math.\ Phys.\ \textbf{8} (1971), 813--825. doi:10.1007/BF01038003.
+
+\bibitem{BMP16} M.~R.~Bremner, S.~Madariaga and L.~A.~Peresi, \emph{Structure theory for the group algebra of the symmetric group, with applications to polynomial identities for the octonions}, Comment.\ Math.\ Univ.\ Carolin.\ \textbf{57} (2016), no.~4, 413--452. doi:10.14712/1213-7243.2015.188; arXiv:1407.3810.
+
+\bibitem{BR87} A.~Berele and A.~Regev, \emph{Hook Young diagrams with applications to combinatorics and to representations of Lie superalgebras}, Adv.\ Math.\ \textbf{64} (1987), 118--175. doi:10.1016/0001-8708(87)90007-7.
+
+\bibitem{DN98} S.~R.~Doty and D.~K.~Nakano, \emph{Semisimple Schur algebras}, Math.\ Proc.\ Cambridge Philos.\ Soc.\ \textbf{124} (1998), 15--20. doi:10.1017/S0305004197002466.
+
+\bibitem{DI43} Ya.~S.~Dubnov and V.~K.~Ivanov, \emph{Sur l'abaissement du degr\'e des polyn\^omes en affineurs}, C.~R.\ (Doklady) Acad.\ Sci.\ URSS (N.S.) \textbf{41} (1943), 95--98. Zbl~0060.03308. (Metadata verified via zbMATH; the paper was not seen.)
+
+\bibitem{Ei11} B.~Eick, \emph{Computing nilpotent quotients of associative algebras and algebras satisfying a polynomial identity}, Internat.\ J.\ Algebra Comput.\ \textbf{21} (2011), 1339--1355. doi:10.1142/S0218196711006649. (Full text consulted.)
+
+\bibitem{Go26} D.~Goel, \emph{Improving Razmyslov's (1974) bound: the Nagata--Higman index is at most $n^2-2$ for $n\ge3$}, arXiv:2611.26641v1 (2026); expanded version Zenodo, doi:10.5281/zenodo.24488431 (v1.96, 2026).
+
+\bibitem{Gr80} J.~A.~Green, \emph{Polynomial Representations of $GL_n$}, Lecture Notes in Math.\ \textbf{830}, Springer, 1980; 2nd ed.\ with an appendix by K.~Erdmann, J.~A.~Green and M.~Schocker, Springer, 2007, doi:10.1007/3-540-46944-3. (Chapter titles verified from the publisher's metadata. The numbers \S2.4, (2.6c) and (3.5a) are cited via secondary sources.)
+
+\bibitem{Hi56} G.~Higman, \emph{On a conjecture of Nagata}, Proc.\ Cambridge Philos.\ Soc.\ \textbf{52} (1956), 1--4. doi:10.1017/S0305004100030899.
+
+\bibitem{Ja78} G.~D.~James, \emph{The Representation Theory of the Symmetric Groups}, Lecture Notes in Math.\ \textbf{682}, Springer, 1978. doi:10.1007/BFb0067708. (Ch.~8, ``The standard basis of the Specht module'', pp.~29--33, verified from the publisher's metadata. Theorem~8.4, Lemma~8.3 and Definition~3.10 are cited via secondary sources.)
+
+\bibitem{Ku75} E.~N.~Kuzmin, \emph{On the Nagata--Higman theorem} (Russian), in: Mathematical Structures -- Computational Mathematics -- Mathematical Modeling, Proc.\ dedicated to the 60th birthday of Acad.\ L.~Iliev, Sofia, 1975, 101--107. (Not seen. Bibliographic data as given in \cite{SZ04} and \cite{Lo12}, which also state the result.)
+
+\bibitem{Lo12} A.~A.~Lopatin, \emph{On the nilpotency degree of the algebra with identity $x^n=0$}, J.\ Algebra \textbf{371} (2012), 350--366. doi:10.1016/j.jalgebra.2012.08.007.
+
+\bibitem{LS13} A.~A.~Lopatin and I.~P.~Shestakov, \emph{Associative nil-algebras over finite fields}, Internat.\ J.\ Algebra Comput.\ \textbf{23} (2013), 1881--1894. doi:10.1142/S0218196713500471.
+
+\bibitem{MO92} M.~Maliakas and P.~J.~Olver, \emph{Explicit generalized Pieri maps}, J.\ Algebra \textbf{148} (1992), no.~1, 68--85. doi:10.1016/0021-8693(92)90237-G. (Volume, issue and pages from the Crossref record; the text was not seen.)
+
+\bibitem{Mo06} A.~I.~Molev, \emph{Gelfand--Tsetlin bases for classical Lie algebras}, in: Handbook of Algebra, Vol.~4 (M.~Hazewinkel, ed.), Elsevier, 2006, 109--170. doi:10.1016/S1570-7954(06)80006-9; arXiv:math/0211289.
+
+\bibitem{Na52} M.~Nagata, \emph{On the nilpotency of nil-algebras}, J.\ Math.\ Soc.\ Japan \textbf{4} (1952), 296ff. doi:10.2969/jmsj/00430296.
+
+\bibitem{Ol82} P.~J.~Olver, \emph{Differential hyperforms~I}, University of Minnesota Mathematics Report 82-101, 1982. (Not seen; cited as in \cite{SW11,HMS21}.)
+
+\bibitem{Ra74} Yu.~P.~Razmyslov, \emph{Trace identities of full matrix algebras over a field of characteristic zero}, Izv.\ Akad.\ Nauk SSSR Ser.\ Mat.\ \textbf{38} (1974), 723--756; English transl.\ Math.\ USSR-Izv.\ \textbf{8} (1974), 727--760. doi:10.1070/IM1974v008n04ABEH002126.
+
+\bibitem{St99} R.~P.~Stanley, \emph{Enumerative Combinatorics}, Vol.~2, Cambridge Univ.\ Press, 1999.
+
+\bibitem{HMS21} M.~Hunziker, J.~A.~Miller and M.~Sepanski, \emph{Explicit Pieri inclusions}, Electron.\ J.\ Combin.\ \textbf{28} (2021), no.~3, Paper P3.49. doi:10.37236/9216.
+
+\bibitem{Sa09} S.~V.~Sam, \emph{Computing inclusions of Schur modules}, J.\ Softw.\ Algebra Geom.\ \textbf{1} (2009), 5--10. doi:10.2140/jsag.2009.1.5. (Macaulay2 package \texttt{PieriMaps}.)
+
+\bibitem{Sch26} W.~Sch\"utzer, \emph{Certified multiplicities of polynomial identities and central polynomials of matrix algebras}, dataset, Zenodo, 2026, doi:10.5281/zenodo.23807360 (concept doi:10.5281/zenodo.23807359); browsable as \emph{Matrix Algebras Identity Tables}, \url{https://www.dm.ufscar.br/profs/waldeck/pi/}. The method is described in the companion manuscript W.~Sch\"utzer and H.~L.~Talpo, \emph{Certified computation of low-degree polynomial identities of matrix algebras} (2026), which we have not seen.
+
+\bibitem{SW11} S.~V.~Sam and J.~Weyman, \emph{Pieri resolutions for classical groups}, J.\ Algebra \textbf{329} (2011), 222--259. doi:10.1016/j.jalgebra.2010.03.008.
+
+\bibitem{SZ04} I.~Shestakov and N.~Zhukavets, \emph{On associative algebras satisfying the identity $x^5=0$}, Algebra Discrete Math.\ 2004, no.~1, 112--120. Zbl~1067.16044.
+
+\bibitem{VL93} M.~Vaughan-Lee, \emph{An algorithm for computing graded algebras}, J.\ Symbolic Comput.\ \textbf{16} (1993), 345--354. doi:10.1006/jsco.1993.1052. Zbl~0801.16025. (Full text consulted: \S2 algorithm, \S3 proof of $N(4)=10$.)
+
+\bibitem{VL98} M.~Vaughan-Lee, \emph{Superalgebras and dimensions of algebras}, Internat.\ J.\ Algebra Comput.\ \textbf{8} (1998), 97--125. doi:10.1142/S0218196798000065.
+
+\bibitem{Zh89} D.~P.~Zhelobenko, \emph{Extremal projectors and generalized Mickelsson algebras over reductive Lie algebras}, Math.\ USSR-Izv.\ \textbf{33} (1989), no.~1, 85--100. doi:10.1070/IM1989v033n01ABEH000815.
+
+\end{thebibliography}
+
+\end{document}

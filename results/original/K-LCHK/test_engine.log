@@ -1,0 +1,291 @@
+{"test": "T1_column_map_sign", "shapes": 75, "words": 2340, "mismatches": 0, "ok": true, "utc": "2026-12-06T12:27:33Z"}
+{"test": "T2_lift_hw_1level", "lam": "2", "noproj": 1, "D": 1, "f": 1, "rank": 1, "hw_violations": 0, "expected_failure_seen": true, "utc": "2026-12-06T12:27:33Z"}
+{"test": "T2_lift_hw_1level", "lam": "1-1", "noproj": 1, "D": 1, "f": 1, "rank": 1, "hw_violations": 1, "expected_failure_seen": true, "utc": "2026-12-06T12:27:33Z"}
+{"test": "T2_lift_hw_1level", "lam": "3", "noproj": 1, "D": 1, "f": 1, "rank": 1, "hw_violations": 0, "expected_failure_seen": true, "utc": "2026-12-06T12:27:33Z"}
+{"test": "T2_lift_hw_1level", "lam": "2-1", "noproj": 1, "D": 2, "f": 2, "rank": 2, "hw_violations": 1, "expected_failure_seen": true, "utc": "2026-12-06T12:27:33Z"}
+{"test": "T2_lift_hw_1level", "lam": "1-1-1", "noproj": 1, "D": 1, "f": 1, "rank": 1, "hw_violations": 1, "expected_failure_seen": true, "utc": "2026-12-06T12:27:33Z"}
+{"test": "T2_lift_hw_1level", "lam": "4", "noproj": 1, "D": 1, "f": 1, "rank": 1, "hw_violations": 0, "expected_failure_seen": true, "utc": "2026-12-06T12:27:33Z"}
+{"test": "T2_lift_hw_1level", "lam": "3-1", "noproj": 1, "D": 3, "f": 3, "rank": 3, "hw_violations": 1, "expected_failure_seen": true, "utc": "2026-12-06T12:27:33Z"}
+{"test": "T2_lift_hw_1level", "lam": "2-2", "noproj": 1, "D": 2, "f": 2, "rank": 2, "hw_violations": 2, "expected_failure_seen": true, "utc": "2026-12-06T12:27:33Z"}
+{"test": "T2_lift_hw_1level", "lam": "2-1-1", "noproj": 1, "D": 3, "f": 3, "rank": 3, "hw_violations": 2, "expected_failure_seen": true, "utc": "2026-12-06T12:27:33Z"}
+{"test": "T2_lift_hw_1level", "lam": "1-1-1-1", "noproj": 1, "D": 1, "f": 1, "rank": 1, "hw_violations": 1, "expected_failure_seen": true, "utc": "2026-12-06T12:27:33Z"}
+{"test": "T2_lift_hw_1level", "lam": "5", "noproj": 1, "D": 1, "f": 1, "rank": 1, "hw_violations": 0, "expected_failure_seen": true, "utc": "2026-12-06T12:27:33Z"}
+{"test": "T2_lift_hw_1level", "lam": "4-1", "noproj": 1, "D": 4, "f": 4, "rank": 4, "hw_violations": 1, "expected_failure_seen": true, "utc": "2026-12-06T12:27:33Z"}
+{"test": "T2_lift_hw_1level", "lam": "3-2", "noproj": 1, "D": 5, "f": 5, "rank": 5, "hw_violations": 3, "expected_failure_seen": true, "utc": "2026-12-06T12:27:33Z"}
+{"test": "T2_lift_hw_1level", "lam": "3-1-1", "noproj": 1, "D": 6, "f": 6, "rank": 6, "hw_violations": 3, "expected_failure_seen": true, "utc": "2026-12-06T12:27:33Z"}
+{"test": "T2_lift_hw_1level", "lam": "2-2-1", "noproj": 1, "D": 5, "f": 5, "rank": 5, "hw_violations": 5, "expected_failure_seen": true, "utc": "2026-12-06T12:27:33Z"}
+{"test": "T2_lift_hw_1level", "lam": "2-1-1-1", "noproj": 1, "D": 4, "f": 4, "rank": 4, "hw_violations": 3, "expected_failure_seen": true, "utc": "2026-12-06T12:27:33Z"}
+{"test": "T2_lift_hw_1level", "lam": "1-1-1-1-1", "noproj": 1, "D": 1, "f": 1, "rank": 1, "hw_violations": 1, "expected_failure_seen": true, "utc": "2026-12-06T12:27:33Z"}
+{"test": "T2_lift_hw_1level", "lam": "6", "noproj": 0, "D": 1, "f": 1, "rank": 1, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:27:33Z"}
+{"test": "T2_lift_hw_1level", "lam": "6", "noproj": 1, "D": 1, "f": 1, "rank": 1, "hw_violations": 0, "expected_failure_seen": true, "utc": "2026-12-06T12:27:33Z"}
+{"test": "T2_lift_hw_2level", "lam": "6", "D": 1, "f": 1, "rank": 1, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:27:33Z"}
+{"test": "T2_lift_hw_1level", "lam": "5-1", "noproj": 0, "D": 5, "f": 5, "rank": 5, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:27:33Z"}
+{"test": "T2_lift_hw_1level", "lam": "5-1", "noproj": 1, "D": 5, "f": 5, "rank": 5, "hw_violations": 1, "expected_failure_seen": true, "utc": "2026-12-06T12:27:33Z"}
+{"test": "T2_lift_hw_2level", "lam": "5-1", "D": 5, "f": 5, "rank": 5, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:27:33Z"}
+{"test": "T2_lift_hw_1level", "lam": "4-2", "noproj": 0, "D": 9, "f": 9, "rank": 9, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:27:33Z"}
+{"test": "T2_lift_hw_1level", "lam": "4-2", "noproj": 1, "D": 9, "f": 9, "rank": 9, "hw_violations": 4, "expected_failure_seen": true, "utc": "2026-12-06T12:27:33Z"}
+{"test": "T2_lift_hw_2level", "lam": "4-2", "D": 9, "f": 9, "rank": 9, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:27:33Z"}
+{"test": "T2_lift_hw_1level", "lam": "4-1-1", "noproj": 0, "D": 10, "f": 10, "rank": 10, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:27:33Z"}
+{"test": "T2_lift_hw_1level", "lam": "4-1-1", "noproj": 1, "D": 10, "f": 10, "rank": 10, "hw_violations": 4, "expected_failure_seen": true, "utc": "2026-12-06T12:27:33Z"}
+{"test": "T2_lift_hw_2level", "lam": "4-1-1", "D": 10, "f": 10, "rank": 10, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:27:33Z"}
+{"test": "T2_lift_hw_1level", "lam": "3-3", "noproj": 0, "D": 5, "f": 5, "rank": 5, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:27:33Z"}
+{"test": "T2_lift_hw_1level", "lam": "3-3", "noproj": 1, "D": 5, "f": 5, "rank": 5, "hw_violations": 5, "expected_failure_seen": true, "utc": "2026-12-06T12:27:33Z"}
+{"test": "T2_lift_hw_2level", "lam": "3-3", "D": 5, "f": 5, "rank": 5, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:27:33Z"}
+{"test": "T2_lift_hw_1level", "lam": "3-2-1", "noproj": 0, "D": 16, "f": 16, "rank": 16, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:27:33Z"}
+{"test": "T2_lift_hw_1level", "lam": "3-2-1", "noproj": 1, "D": 16, "f": 16, "rank": 16, "hw_violations": 11, "expected_failure_seen": true, "utc": "2026-12-06T12:27:33Z"}
+{"test": "T2_lift_hw_2level", "lam": "3-2-1", "D": 16, "f": 16, "rank": 16, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:27:33Z"}
+{"test": "T2_lift_hw_1level", "lam": "3-1-1-1", "noproj": 0, "D": 10, "f": 10, "rank": 10, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:27:33Z"}
+{"test": "T2_lift_hw_1level", "lam": "3-1-1-1", "noproj": 1, "D": 10, "f": 10, "rank": 10, "hw_violations": 6, "expected_failure_seen": true, "utc": "2026-12-06T12:27:33Z"}
+{"test": "T2_lift_hw_2level", "lam": "3-1-1-1", "D": 10, "f": 10, "rank": 10, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:27:33Z"}
+{"test": "T2_lift_hw_1level", "lam": "2-2-2", "noproj": 0, "D": 5, "f": 5, "rank": 5, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:27:33Z"}
+{"test": "T2_lift_hw_1level", "lam": "2-2-2", "noproj": 1, "D": 5, "f": 5, "rank": 5, "hw_violations": 5, "expected_failure_seen": true, "utc": "2026-12-06T12:27:33Z"}
+{"test": "T2_lift_hw_2level", "lam": "2-2-2", "D": 5, "f": 5, "rank": 5, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:27:33Z"}
+{"test": "T2_lift_hw_1level", "lam": "2-2-1-1", "noproj": 0, "D": 9, "f": 9, "rank": 9, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:27:33Z"}
+{"test": "T2_lift_hw_1level", "lam": "2-2-1-1", "noproj": 1, "D": 9, "f": 9, "rank": 9, "hw_violations": 9, "expected_failure_seen": true, "utc": "2026-12-06T12:27:33Z"}
+{"test": "T2_lift_hw_2level", "lam": "2-2-1-1", "D": 9, "f": 9, "rank": 9, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:27:33Z"}
+{"test": "T2_lift_hw_1level", "lam": "2-1-1-1-1", "noproj": 0, "D": 5, "f": 5, "rank": 5, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:27:33Z"}
+{"test": "T2_lift_hw_1level", "lam": "2-1-1-1-1", "noproj": 1, "D": 5, "f": 5, "rank": 5, "hw_violations": 4, "expected_failure_seen": true, "utc": "2026-12-06T12:27:33Z"}
+{"test": "T2_lift_hw_2level", "lam": "2-1-1-1-1", "D": 5, "f": 5, "rank": 5, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:27:33Z"}
+{"test": "T2_lift_hw_1level", "lam": "1-1-1-1-1-1", "noproj": 0, "D": 1, "f": 1, "rank": 1, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:27:33Z"}
+{"test": "T2_lift_hw_1level", "lam": "1-1-1-1-1-1", "noproj": 1, "D": 1, "f": 1, "rank": 1, "hw_violations": 1, "expected_failure_seen": true, "utc": "2026-12-06T12:27:33Z"}
+{"test": "T2_lift_hw_2level", "lam": "1-1-1-1-1-1", "D": 1, "f": 1, "rank": 1, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:27:33Z"}
+{"test": "T2_lift_hw_1level", "lam": "7", "noproj": 0, "D": 1, "f": 1, "rank": 1, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:27:33Z"}
+{"test": "T2_lift_hw_1level", "lam": "7", "noproj": 1, "D": 1, "f": 1, "rank": 1, "hw_violations": 0, "expected_failure_seen": true, "utc": "2026-12-06T12:27:33Z"}
+{"test": "T2_lift_hw_2level", "lam": "7", "D": 1, "f": 1, "rank": 1, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:27:33Z"}
+{"test": "T2_lift_hw_1level", "lam": "6-1", "noproj": 0, "D": 6, "f": 6, "rank": 6, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:27:33Z"}
+{"test": "T2_lift_hw_1level", "lam": "6-1", "noproj": 1, "D": 6, "f": 6, "rank": 6, "hw_violations": 1, "expected_failure_seen": true, "utc": "2026-12-06T12:27:33Z"}
+{"test": "T2_lift_hw_2level", "lam": "6-1", "D": 6, "f": 6, "rank": 6, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:27:33Z"}
+{"test": "T2_lift_hw_1level", "lam": "5-2", "noproj": 0, "D": 14, "f": 14, "rank": 14, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:27:33Z"}
+{"test": "T2_lift_hw_1level", "lam": "5-2", "noproj": 1, "D": 14, "f": 14, "rank": 14, "hw_violations": 5, "expected_failure_seen": true, "utc": "2026-12-06T12:27:33Z"}
+{"test": "T2_lift_hw_2level", "lam": "5-2", "D": 14, "f": 14, "rank": 14, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:27:33Z"}
+{"test": "T2_lift_hw_1level", "lam": "5-1-1", "noproj": 0, "D": 15, "f": 15, "rank": 15, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:27:33Z"}
+{"test": "T2_lift_hw_1level", "lam": "5-1-1", "noproj": 1, "D": 15, "f": 15, "rank": 15, "hw_violations": 5, "expected_failure_seen": true, "utc": "2026-12-06T12:27:33Z"}
+{"test": "T2_lift_hw_2level", "lam": "5-1-1", "D": 15, "f": 15, "rank": 15, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:27:33Z"}
+{"test": "T2_lift_hw_1level", "lam": "4-3", "noproj": 0, "D": 14, "f": 14, "rank": 14, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:27:33Z"}
+{"test": "T2_lift_hw_1level", "lam": "4-3", "noproj": 1, "D": 14, "f": 14, "rank": 14, "hw_violations": 9, "expected_failure_seen": true, "utc": "2026-12-06T12:27:33Z"}
+{"test": "T2_lift_hw_2level", "lam": "4-3", "D": 14, "f": 14, "rank": 14, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:27:33Z"}
+{"test": "T2_lift_hw_1level", "lam": "4-2-1", "noproj": 0, "D": 35, "f": 35, "rank": 35, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:27:33Z"}
+{"test": "T2_lift_hw_1level", "lam": "4-2-1", "noproj": 1, "D": 35, "f": 35, "rank": 35, "hw_violations": 19, "expected_failure_seen": true, "utc": "2026-12-06T12:27:33Z"}
+{"test": "T2_lift_hw_2level", "lam": "4-2-1", "D": 35, "f": 35, "rank": 35, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:27:33Z"}
+{"test": "T2_lift_hw_1level", "lam": "4-1-1-1", "noproj": 0, "D": 20, "f": 20, "rank": 20, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:27:33Z"}
+{"test": "T2_lift_hw_1level", "lam": "4-1-1-1", "noproj": 1, "D": 20, "f": 20, "rank": 20, "hw_violations": 10, "expected_failure_seen": true, "utc": "2026-12-06T12:27:33Z"}
+{"test": "T2_lift_hw_2level", "lam": "4-1-1-1", "D": 20, "f": 20, "rank": 20, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:27:33Z"}
+{"test": "T2_lift_hw_1level", "lam": "3-3-1", "noproj": 0, "D": 21, "f": 21, "rank": 21, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:27:33Z"}
+{"test": "T2_lift_hw_1level", "lam": "3-3-1", "noproj": 1, "D": 21, "f": 21, "rank": 21, "hw_violations": 21, "expected_failure_seen": true, "utc": "2026-12-06T12:27:33Z"}
+{"test": "T2_lift_hw_2level", "lam": "3-3-1", "D": 21, "f": 21, "rank": 21, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:27:33Z"}
+{"test": "T2_lift_hw_1level", "lam": "3-2-2", "noproj": 0, "D": 21, "f": 21, "rank": 21, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:27:33Z"}
+{"test": "T2_lift_hw_1level", "lam": "3-2-2", "noproj": 1, "D": 21, "f": 21, "rank": 21, "hw_violations": 16, "expected_failure_seen": true, "utc": "2026-12-06T12:27:33Z"}
+{"test": "T2_lift_hw_2level", "lam": "3-2-2", "D": 21, "f": 21, "rank": 21, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:27:33Z"}
+{"test": "T2_lift_hw_1level", "lam": "3-2-1-1", "noproj": 0, "D": 35, "f": 35, "rank": 35, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:27:33Z"}
+{"test": "T2_lift_hw_1level", "lam": "3-2-1-1", "noproj": 1, "D": 35, "f": 35, "rank": 35, "hw_violations": 26, "expected_failure_seen": true, "utc": "2026-12-06T12:27:33Z"}
+{"test": "T2_lift_hw_2level", "lam": "3-2-1-1", "D": 35, "f": 35, "rank": 35, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:27:33Z"}
+{"test": "T2_lift_hw_1level", "lam": "3-1-1-1-1", "noproj": 0, "D": 15, "f": 15, "rank": 15, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:27:33Z"}
+{"test": "T2_lift_hw_1level", "lam": "3-1-1-1-1", "noproj": 1, "D": 15, "f": 15, "rank": 15, "hw_violations": 10, "expected_failure_seen": true, "utc": "2026-12-06T12:27:33Z"}
+{"test": "T2_lift_hw_2level", "lam": "3-1-1-1-1", "D": 15, "f": 15, "rank": 15, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:27:33Z"}
+{"test": "T2_lift_hw_1level", "lam": "2-2-2-1", "noproj": 0, "D": 14, "f": 14, "rank": 14, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:27:33Z"}
+{"test": "T2_lift_hw_1level", "lam": "2-2-2-1", "noproj": 1, "D": 14, "f": 14, "rank": 14, "hw_violations": 14, "expected_failure_seen": true, "utc": "2026-12-06T12:27:34Z"}
+{"test": "T2_lift_hw_2level", "lam": "2-2-2-1", "D": 14, "f": 14, "rank": 14, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:27:34Z"}
+{"test": "T2_lift_hw_1level", "lam": "2-2-1-1-1", "noproj": 0, "D": 14, "f": 14, "rank": 14, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:27:34Z"}
+{"test": "T2_lift_hw_1level", "lam": "2-2-1-1-1", "noproj": 1, "D": 14, "f": 14, "rank": 14, "hw_violations": 14, "expected_failure_seen": true, "utc": "2026-12-06T12:27:34Z"}
+{"test": "T2_lift_hw_2level", "lam": "2-2-1-1-1", "D": 14, "f": 14, "rank": 14, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:27:34Z"}
+{"test": "T2_lift_hw_1level", "lam": "2-1-1-1-1-1", "noproj": 0, "D": 6, "f": 6, "rank": 6, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:27:34Z"}
+{"test": "T2_lift_hw_1level", "lam": "2-1-1-1-1-1", "noproj": 1, "D": 6, "f": 6, "rank": 6, "hw_violations": 5, "expected_failure_seen": true, "utc": "2026-12-06T12:27:34Z"}
+{"test": "T2_lift_hw_2level", "lam": "2-1-1-1-1-1", "D": 6, "f": 6, "rank": 6, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:27:34Z"}
+{"test": "T2_lift_hw_1level", "lam": "1-1-1-1-1-1-1", "noproj": 0, "D": 1, "f": 1, "rank": 1, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:27:34Z"}
+{"test": "T2_lift_hw_1level", "lam": "1-1-1-1-1-1-1", "noproj": 1, "D": 1, "f": 1, "rank": 1, "hw_violations": 1, "expected_failure_seen": true, "utc": "2026-12-06T12:27:34Z"}
+{"test": "T2_lift_hw_2level", "lam": "1-1-1-1-1-1-1", "D": 1, "f": 1, "rank": 1, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:27:34Z"}
+{"test": "T2_summary", "ok": true, "utc": "2026-12-06T12:27:34Z"}
+{"test": "T1_column_map_sign", "shapes": 75, "words": 2340, "mismatches": 0, "ok": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "2", "noproj": 1, "D": 1, "f": 1, "rank": 1, "hw_violations": 0, "expected_failure_seen": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "1-1", "noproj": 1, "D": 1, "f": 1, "rank": 1, "hw_violations": 1, "expected_failure_seen": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "3", "noproj": 1, "D": 1, "f": 1, "rank": 1, "hw_violations": 0, "expected_failure_seen": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "2-1", "noproj": 1, "D": 2, "f": 2, "rank": 2, "hw_violations": 1, "expected_failure_seen": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "1-1-1", "noproj": 1, "D": 1, "f": 1, "rank": 1, "hw_violations": 1, "expected_failure_seen": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "4", "noproj": 1, "D": 1, "f": 1, "rank": 1, "hw_violations": 0, "expected_failure_seen": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "3-1", "noproj": 1, "D": 3, "f": 3, "rank": 3, "hw_violations": 1, "expected_failure_seen": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "2-2", "noproj": 1, "D": 2, "f": 2, "rank": 2, "hw_violations": 2, "expected_failure_seen": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "2-1-1", "noproj": 1, "D": 3, "f": 3, "rank": 3, "hw_violations": 2, "expected_failure_seen": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "1-1-1-1", "noproj": 1, "D": 1, "f": 1, "rank": 1, "hw_violations": 1, "expected_failure_seen": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "5", "noproj": 1, "D": 1, "f": 1, "rank": 1, "hw_violations": 0, "expected_failure_seen": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "4-1", "noproj": 1, "D": 4, "f": 4, "rank": 4, "hw_violations": 1, "expected_failure_seen": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "3-2", "noproj": 1, "D": 5, "f": 5, "rank": 5, "hw_violations": 3, "expected_failure_seen": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "3-1-1", "noproj": 1, "D": 6, "f": 6, "rank": 6, "hw_violations": 3, "expected_failure_seen": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "2-2-1", "noproj": 1, "D": 5, "f": 5, "rank": 5, "hw_violations": 5, "expected_failure_seen": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "2-1-1-1", "noproj": 1, "D": 4, "f": 4, "rank": 4, "hw_violations": 3, "expected_failure_seen": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "1-1-1-1-1", "noproj": 1, "D": 1, "f": 1, "rank": 1, "hw_violations": 1, "expected_failure_seen": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "6", "noproj": 0, "D": 1, "f": 1, "rank": 1, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "6", "noproj": 1, "D": 1, "f": 1, "rank": 1, "hw_violations": 0, "expected_failure_seen": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_2level", "lam": "6", "D": 1, "f": 1, "rank": 1, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "5-1", "noproj": 0, "D": 5, "f": 5, "rank": 5, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "5-1", "noproj": 1, "D": 5, "f": 5, "rank": 5, "hw_violations": 1, "expected_failure_seen": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_2level", "lam": "5-1", "D": 5, "f": 5, "rank": 5, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "4-2", "noproj": 0, "D": 9, "f": 9, "rank": 9, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "4-2", "noproj": 1, "D": 9, "f": 9, "rank": 9, "hw_violations": 4, "expected_failure_seen": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_2level", "lam": "4-2", "D": 9, "f": 9, "rank": 9, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "4-1-1", "noproj": 0, "D": 10, "f": 10, "rank": 10, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "4-1-1", "noproj": 1, "D": 10, "f": 10, "rank": 10, "hw_violations": 4, "expected_failure_seen": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_2level", "lam": "4-1-1", "D": 10, "f": 10, "rank": 10, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "3-3", "noproj": 0, "D": 5, "f": 5, "rank": 5, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "3-3", "noproj": 1, "D": 5, "f": 5, "rank": 5, "hw_violations": 5, "expected_failure_seen": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_2level", "lam": "3-3", "D": 5, "f": 5, "rank": 5, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "3-2-1", "noproj": 0, "D": 16, "f": 16, "rank": 16, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "3-2-1", "noproj": 1, "D": 16, "f": 16, "rank": 16, "hw_violations": 11, "expected_failure_seen": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_2level", "lam": "3-2-1", "D": 16, "f": 16, "rank": 16, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "3-1-1-1", "noproj": 0, "D": 10, "f": 10, "rank": 10, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "3-1-1-1", "noproj": 1, "D": 10, "f": 10, "rank": 10, "hw_violations": 6, "expected_failure_seen": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_2level", "lam": "3-1-1-1", "D": 10, "f": 10, "rank": 10, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "2-2-2", "noproj": 0, "D": 5, "f": 5, "rank": 5, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "2-2-2", "noproj": 1, "D": 5, "f": 5, "rank": 5, "hw_violations": 5, "expected_failure_seen": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_2level", "lam": "2-2-2", "D": 5, "f": 5, "rank": 5, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "2-2-1-1", "noproj": 0, "D": 9, "f": 9, "rank": 9, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "2-2-1-1", "noproj": 1, "D": 9, "f": 9, "rank": 9, "hw_violations": 9, "expected_failure_seen": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_2level", "lam": "2-2-1-1", "D": 9, "f": 9, "rank": 9, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "2-1-1-1-1", "noproj": 0, "D": 5, "f": 5, "rank": 5, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "2-1-1-1-1", "noproj": 1, "D": 5, "f": 5, "rank": 5, "hw_violations": 4, "expected_failure_seen": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_2level", "lam": "2-1-1-1-1", "D": 5, "f": 5, "rank": 5, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "1-1-1-1-1-1", "noproj": 0, "D": 1, "f": 1, "rank": 1, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "1-1-1-1-1-1", "noproj": 1, "D": 1, "f": 1, "rank": 1, "hw_violations": 1, "expected_failure_seen": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_2level", "lam": "1-1-1-1-1-1", "D": 1, "f": 1, "rank": 1, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "7", "noproj": 0, "D": 1, "f": 1, "rank": 1, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "7", "noproj": 1, "D": 1, "f": 1, "rank": 1, "hw_violations": 0, "expected_failure_seen": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_2level", "lam": "7", "D": 1, "f": 1, "rank": 1, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "6-1", "noproj": 0, "D": 6, "f": 6, "rank": 6, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "6-1", "noproj": 1, "D": 6, "f": 6, "rank": 6, "hw_violations": 1, "expected_failure_seen": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_2level", "lam": "6-1", "D": 6, "f": 6, "rank": 6, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "5-2", "noproj": 0, "D": 14, "f": 14, "rank": 14, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "5-2", "noproj": 1, "D": 14, "f": 14, "rank": 14, "hw_violations": 5, "expected_failure_seen": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_2level", "lam": "5-2", "D": 14, "f": 14, "rank": 14, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "5-1-1", "noproj": 0, "D": 15, "f": 15, "rank": 15, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "5-1-1", "noproj": 1, "D": 15, "f": 15, "rank": 15, "hw_violations": 5, "expected_failure_seen": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_2level", "lam": "5-1-1", "D": 15, "f": 15, "rank": 15, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "4-3", "noproj": 0, "D": 14, "f": 14, "rank": 14, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "4-3", "noproj": 1, "D": 14, "f": 14, "rank": 14, "hw_violations": 9, "expected_failure_seen": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_2level", "lam": "4-3", "D": 14, "f": 14, "rank": 14, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "4-2-1", "noproj": 0, "D": 35, "f": 35, "rank": 35, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "4-2-1", "noproj": 1, "D": 35, "f": 35, "rank": 35, "hw_violations": 19, "expected_failure_seen": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_2level", "lam": "4-2-1", "D": 35, "f": 35, "rank": 35, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "4-1-1-1", "noproj": 0, "D": 20, "f": 20, "rank": 20, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "4-1-1-1", "noproj": 1, "D": 20, "f": 20, "rank": 20, "hw_violations": 10, "expected_failure_seen": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_2level", "lam": "4-1-1-1", "D": 20, "f": 20, "rank": 20, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "3-3-1", "noproj": 0, "D": 21, "f": 21, "rank": 21, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "3-3-1", "noproj": 1, "D": 21, "f": 21, "rank": 21, "hw_violations": 21, "expected_failure_seen": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_2level", "lam": "3-3-1", "D": 21, "f": 21, "rank": 21, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "3-2-2", "noproj": 0, "D": 21, "f": 21, "rank": 21, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "3-2-2", "noproj": 1, "D": 21, "f": 21, "rank": 21, "hw_violations": 16, "expected_failure_seen": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_2level", "lam": "3-2-2", "D": 21, "f": 21, "rank": 21, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "3-2-1-1", "noproj": 0, "D": 35, "f": 35, "rank": 35, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "3-2-1-1", "noproj": 1, "D": 35, "f": 35, "rank": 35, "hw_violations": 26, "expected_failure_seen": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_2level", "lam": "3-2-1-1", "D": 35, "f": 35, "rank": 35, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "3-1-1-1-1", "noproj": 0, "D": 15, "f": 15, "rank": 15, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "3-1-1-1-1", "noproj": 1, "D": 15, "f": 15, "rank": 15, "hw_violations": 10, "expected_failure_seen": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_2level", "lam": "3-1-1-1-1", "D": 15, "f": 15, "rank": 15, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "2-2-2-1", "noproj": 0, "D": 14, "f": 14, "rank": 14, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "2-2-2-1", "noproj": 1, "D": 14, "f": 14, "rank": 14, "hw_violations": 14, "expected_failure_seen": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_2level", "lam": "2-2-2-1", "D": 14, "f": 14, "rank": 14, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "2-2-1-1-1", "noproj": 0, "D": 14, "f": 14, "rank": 14, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "2-2-1-1-1", "noproj": 1, "D": 14, "f": 14, "rank": 14, "hw_violations": 14, "expected_failure_seen": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_2level", "lam": "2-2-1-1-1", "D": 14, "f": 14, "rank": 14, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "2-1-1-1-1-1", "noproj": 0, "D": 6, "f": 6, "rank": 6, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "2-1-1-1-1-1", "noproj": 1, "D": 6, "f": 6, "rank": 6, "hw_violations": 5, "expected_failure_seen": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_2level", "lam": "2-1-1-1-1-1", "D": 6, "f": 6, "rank": 6, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "1-1-1-1-1-1-1", "noproj": 0, "D": 1, "f": 1, "rank": 1, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:34:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "1-1-1-1-1-1-1", "noproj": 1, "D": 1, "f": 1, "rank": 1, "hw_violations": 1, "expected_failure_seen": true, "utc": "2026-12-06T12:34:57Z"}
+{"test": "T2_lift_hw_2level", "lam": "1-1-1-1-1-1-1", "D": 1, "f": 1, "rank": 1, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:34:57Z"}
+{"test": "T2_summary", "ok": true, "utc": "2026-12-06T12:34:57Z"}
+{"test": "T1_column_map_sign", "shapes": 75, "words": 2340, "mismatches": 0, "ok": true, "utc": "2026-12-06T12:40:55Z"}
+{"test": "T2_lift_hw_1level", "lam": "2", "noproj": 1, "D": 1, "f": 1, "rank": 1, "hw_violations": 0, "expected_failure_seen": true, "utc": "2026-12-06T12:40:55Z"}
+{"test": "T2_lift_hw_1level", "lam": "1-1", "noproj": 1, "D": 1, "f": 1, "rank": 1, "hw_violations": 1, "expected_failure_seen": true, "utc": "2026-12-06T12:40:55Z"}
+{"test": "T2_lift_hw_1level", "lam": "3", "noproj": 1, "D": 1, "f": 1, "rank": 1, "hw_violations": 0, "expected_failure_seen": true, "utc": "2026-12-06T12:40:55Z"}
+{"test": "T2_lift_hw_1level", "lam": "2-1", "noproj": 1, "D": 2, "f": 2, "rank": 2, "hw_violations": 1, "expected_failure_seen": true, "utc": "2026-12-06T12:40:55Z"}
+{"test": "T2_lift_hw_1level", "lam": "1-1-1", "noproj": 1, "D": 1, "f": 1, "rank": 1, "hw_violations": 1, "expected_failure_seen": true, "utc": "2026-12-06T12:40:55Z"}
+{"test": "T2_lift_hw_1level", "lam": "4", "noproj": 1, "D": 1, "f": 1, "rank": 1, "hw_violations": 0, "expected_failure_seen": true, "utc": "2026-12-06T12:40:55Z"}
+{"test": "T2_lift_hw_1level", "lam": "3-1", "noproj": 1, "D": 3, "f": 3, "rank": 3, "hw_violations": 1, "expected_failure_seen": true, "utc": "2026-12-06T12:40:55Z"}
+{"test": "T2_lift_hw_1level", "lam": "2-2", "noproj": 1, "D": 2, "f": 2, "rank": 2, "hw_violations": 2, "expected_failure_seen": true, "utc": "2026-12-06T12:40:55Z"}
+{"test": "T2_lift_hw_1level", "lam": "2-1-1", "noproj": 1, "D": 3, "f": 3, "rank": 3, "hw_violations": 2, "expected_failure_seen": true, "utc": "2026-12-06T12:40:55Z"}
+{"test": "T2_lift_hw_1level", "lam": "1-1-1-1", "noproj": 1, "D": 1, "f": 1, "rank": 1, "hw_violations": 1, "expected_failure_seen": true, "utc": "2026-12-06T12:40:55Z"}
+{"test": "T2_lift_hw_1level", "lam": "5", "noproj": 1, "D": 1, "f": 1, "rank": 1, "hw_violations": 0, "expected_failure_seen": true, "utc": "2026-12-06T12:40:55Z"}
+{"test": "T2_lift_hw_1level", "lam": "4-1", "noproj": 1, "D": 4, "f": 4, "rank": 4, "hw_violations": 1, "expected_failure_seen": true, "utc": "2026-12-06T12:40:55Z"}
+{"test": "T2_lift_hw_1level", "lam": "3-2", "noproj": 1, "D": 5, "f": 5, "rank": 5, "hw_violations": 3, "expected_failure_seen": true, "utc": "2026-12-06T12:40:55Z"}
+{"test": "T2_lift_hw_1level", "lam": "3-1-1", "noproj": 1, "D": 6, "f": 6, "rank": 6, "hw_violations": 3, "expected_failure_seen": true, "utc": "2026-12-06T12:40:55Z"}
+{"test": "T2_lift_hw_1level", "lam": "2-2-1", "noproj": 1, "D": 5, "f": 5, "rank": 5, "hw_violations": 5, "expected_failure_seen": true, "utc": "2026-12-06T12:40:55Z"}
+{"test": "T2_lift_hw_1level", "lam": "2-1-1-1", "noproj": 1, "D": 4, "f": 4, "rank": 4, "hw_violations": 3, "expected_failure_seen": true, "utc": "2026-12-06T12:40:55Z"}
+{"test": "T2_lift_hw_1level", "lam": "1-1-1-1-1", "noproj": 1, "D": 1, "f": 1, "rank": 1, "hw_violations": 1, "expected_failure_seen": true, "utc": "2026-12-06T12:40:55Z"}
+{"test": "T2_lift_hw_1level", "lam": "6", "noproj": 0, "D": 1, "f": 1, "rank": 1, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:40:55Z"}
+{"test": "T2_lift_hw_1level", "lam": "6", "noproj": 1, "D": 1, "f": 1, "rank": 1, "hw_violations": 0, "expected_failure_seen": true, "utc": "2026-12-06T12:40:55Z"}
+{"test": "T2_lift_hw_2level", "lam": "6", "D": 1, "f": 1, "rank": 1, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:40:55Z"}
+{"test": "T2_lift_hw_1level", "lam": "5-1", "noproj": 0, "D": 5, "f": 5, "rank": 5, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:40:55Z"}
+{"test": "T2_lift_hw_1level", "lam": "5-1", "noproj": 1, "D": 5, "f": 5, "rank": 5, "hw_violations": 1, "expected_failure_seen": true, "utc": "2026-12-06T12:40:55Z"}
+{"test": "T2_lift_hw_2level", "lam": "5-1", "D": 5, "f": 5, "rank": 5, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:40:55Z"}
+{"test": "T2_lift_hw_1level", "lam": "4-2", "noproj": 0, "D": 9, "f": 9, "rank": 9, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:40:55Z"}
+{"test": "T2_lift_hw_1level", "lam": "4-2", "noproj": 1, "D": 9, "f": 9, "rank": 9, "hw_violations": 4, "expected_failure_seen": true, "utc": "2026-12-06T12:40:55Z"}
+{"test": "T2_lift_hw_2level", "lam": "4-2", "D": 9, "f": 9, "rank": 9, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:40:55Z"}
+{"test": "T2_lift_hw_1level", "lam": "4-1-1", "noproj": 0, "D": 10, "f": 10, "rank": 10, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:40:55Z"}
+{"test": "T2_lift_hw_1level", "lam": "4-1-1", "noproj": 1, "D": 10, "f": 10, "rank": 10, "hw_violations": 4, "expected_failure_seen": true, "utc": "2026-12-06T12:40:55Z"}
+{"test": "T2_lift_hw_2level", "lam": "4-1-1", "D": 10, "f": 10, "rank": 10, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:40:55Z"}
+{"test": "T2_lift_hw_1level", "lam": "3-3", "noproj": 0, "D": 5, "f": 5, "rank": 5, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:40:55Z"}
+{"test": "T2_lift_hw_1level", "lam": "3-3", "noproj": 1, "D": 5, "f": 5, "rank": 5, "hw_violations": 5, "expected_failure_seen": true, "utc": "2026-12-06T12:40:55Z"}
+{"test": "T2_lift_hw_2level", "lam": "3-3", "D": 5, "f": 5, "rank": 5, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:40:55Z"}
+{"test": "T2_lift_hw_1level", "lam": "3-2-1", "noproj": 0, "D": 16, "f": 16, "rank": 16, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:40:55Z"}
+{"test": "T2_lift_hw_1level", "lam": "3-2-1", "noproj": 1, "D": 16, "f": 16, "rank": 16, "hw_violations": 11, "expected_failure_seen": true, "utc": "2026-12-06T12:40:55Z"}
+{"test": "T2_lift_hw_2level", "lam": "3-2-1", "D": 16, "f": 16, "rank": 16, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:40:55Z"}
+{"test": "T2_lift_hw_1level", "lam": "3-1-1-1", "noproj": 0, "D": 10, "f": 10, "rank": 10, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:40:55Z"}
+{"test": "T2_lift_hw_1level", "lam": "3-1-1-1", "noproj": 1, "D": 10, "f": 10, "rank": 10, "hw_violations": 6, "expected_failure_seen": true, "utc": "2026-12-06T12:40:55Z"}
+{"test": "T2_lift_hw_2level", "lam": "3-1-1-1", "D": 10, "f": 10, "rank": 10, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:40:55Z"}
+{"test": "T2_lift_hw_1level", "lam": "2-2-2", "noproj": 0, "D": 5, "f": 5, "rank": 5, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:40:55Z"}
+{"test": "T2_lift_hw_1level", "lam": "2-2-2", "noproj": 1, "D": 5, "f": 5, "rank": 5, "hw_violations": 5, "expected_failure_seen": true, "utc": "2026-12-06T12:40:55Z"}
+{"test": "T2_lift_hw_2level", "lam": "2-2-2", "D": 5, "f": 5, "rank": 5, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:40:55Z"}
+{"test": "T2_lift_hw_1level", "lam": "2-2-1-1", "noproj": 0, "D": 9, "f": 9, "rank": 9, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:40:55Z"}
+{"test": "T2_lift_hw_1level", "lam": "2-2-1-1", "noproj": 1, "D": 9, "f": 9, "rank": 9, "hw_violations": 9, "expected_failure_seen": true, "utc": "2026-12-06T12:40:55Z"}
+{"test": "T2_lift_hw_2level", "lam": "2-2-1-1", "D": 9, "f": 9, "rank": 9, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:40:55Z"}
+{"test": "T2_lift_hw_1level", "lam": "2-1-1-1-1", "noproj": 0, "D": 5, "f": 5, "rank": 5, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:40:55Z"}
+{"test": "T2_lift_hw_1level", "lam": "2-1-1-1-1", "noproj": 1, "D": 5, "f": 5, "rank": 5, "hw_violations": 4, "expected_failure_seen": true, "utc": "2026-12-06T12:40:55Z"}
+{"test": "T2_lift_hw_2level", "lam": "2-1-1-1-1", "D": 5, "f": 5, "rank": 5, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:40:55Z"}
+{"test": "T2_lift_hw_1level", "lam": "1-1-1-1-1-1", "noproj": 0, "D": 1, "f": 1, "rank": 1, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:40:55Z"}
+{"test": "T2_lift_hw_1level", "lam": "1-1-1-1-1-1", "noproj": 1, "D": 1, "f": 1, "rank": 1, "hw_violations": 1, "expected_failure_seen": true, "utc": "2026-12-06T12:40:55Z"}
+{"test": "T2_lift_hw_2level", "lam": "1-1-1-1-1-1", "D": 1, "f": 1, "rank": 1, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:40:55Z"}
+{"test": "T2_lift_hw_1level", "lam": "7", "noproj": 0, "D": 1, "f": 1, "rank": 1, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:40:55Z"}
+{"test": "T2_lift_hw_1level", "lam": "7", "noproj": 1, "D": 1, "f": 1, "rank": 1, "hw_violations": 0, "expected_failure_seen": true, "utc": "2026-12-06T12:40:55Z"}
+{"test": "T2_lift_hw_2level", "lam": "7", "D": 1, "f": 1, "rank": 1, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:40:55Z"}
+{"test": "T2_lift_hw_1level", "lam": "6-1", "noproj": 0, "D": 6, "f": 6, "rank": 6, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:40:55Z"}
+{"test": "T2_lift_hw_1level", "lam": "6-1", "noproj": 1, "D": 6, "f": 6, "rank": 6, "hw_violations": 1, "expected_failure_seen": true, "utc": "2026-12-06T12:40:55Z"}
+{"test": "T2_lift_hw_2level", "lam": "6-1", "D": 6, "f": 6, "rank": 6, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:40:55Z"}
+{"test": "T2_lift_hw_1level", "lam": "5-2", "noproj": 0, "D": 14, "f": 14, "rank": 14, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:40:55Z"}
+{"test": "T2_lift_hw_1level", "lam": "5-2", "noproj": 1, "D": 14, "f": 14, "rank": 14, "hw_violations": 5, "expected_failure_seen": true, "utc": "2026-12-06T12:40:55Z"}
+{"test": "T2_lift_hw_2level", "lam": "5-2", "D": 14, "f": 14, "rank": 14, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:40:55Z"}
+{"test": "T2_lift_hw_1level", "lam": "5-1-1", "noproj": 0, "D": 15, "f": 15, "rank": 15, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:40:55Z"}
+{"test": "T2_lift_hw_1level", "lam": "5-1-1", "noproj": 1, "D": 15, "f": 15, "rank": 15, "hw_violations": 5, "expected_failure_seen": true, "utc": "2026-12-06T12:40:55Z"}
+{"test": "T2_lift_hw_2level", "lam": "5-1-1", "D": 15, "f": 15, "rank": 15, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:40:55Z"}
+{"test": "T2_lift_hw_1level", "lam": "4-3", "noproj": 0, "D": 14, "f": 14, "rank": 14, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:40:55Z"}
+{"test": "T2_lift_hw_1level", "lam": "4-3", "noproj": 1, "D": 14, "f": 14, "rank": 14, "hw_violations": 9, "expected_failure_seen": true, "utc": "2026-12-06T12:40:55Z"}
+{"test": "T2_lift_hw_2level", "lam": "4-3", "D": 14, "f": 14, "rank": 14, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:40:55Z"}
+{"test": "T2_lift_hw_1level", "lam": "4-2-1", "noproj": 0, "D": 35, "f": 35, "rank": 35, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:40:55Z"}
+{"test": "T2_lift_hw_1level", "lam": "4-2-1", "noproj": 1, "D": 35, "f": 35, "rank": 35, "hw_violations": 19, "expected_failure_seen": true, "utc": "2026-12-06T12:40:56Z"}
+{"test": "T2_lift_hw_2level", "lam": "4-2-1", "D": 35, "f": 35, "rank": 35, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:40:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "4-1-1-1", "noproj": 0, "D": 20, "f": 20, "rank": 20, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:40:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "4-1-1-1", "noproj": 1, "D": 20, "f": 20, "rank": 20, "hw_violations": 10, "expected_failure_seen": true, "utc": "2026-12-06T12:40:56Z"}
+{"test": "T2_lift_hw_2level", "lam": "4-1-1-1", "D": 20, "f": 20, "rank": 20, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:40:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "3-3-1", "noproj": 0, "D": 21, "f": 21, "rank": 21, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:40:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "3-3-1", "noproj": 1, "D": 21, "f": 21, "rank": 21, "hw_violations": 21, "expected_failure_seen": true, "utc": "2026-12-06T12:40:56Z"}
+{"test": "T2_lift_hw_2level", "lam": "3-3-1", "D": 21, "f": 21, "rank": 21, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:40:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "3-2-2", "noproj": 0, "D": 21, "f": 21, "rank": 21, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:40:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "3-2-2", "noproj": 1, "D": 21, "f": 21, "rank": 21, "hw_violations": 16, "expected_failure_seen": true, "utc": "2026-12-06T12:40:56Z"}
+{"test": "T2_lift_hw_2level", "lam": "3-2-2", "D": 21, "f": 21, "rank": 21, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:40:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "3-2-1-1", "noproj": 0, "D": 35, "f": 35, "rank": 35, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:40:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "3-2-1-1", "noproj": 1, "D": 35, "f": 35, "rank": 35, "hw_violations": 26, "expected_failure_seen": true, "utc": "2026-12-06T12:40:56Z"}
+{"test": "T2_lift_hw_2level", "lam": "3-2-1-1", "D": 35, "f": 35, "rank": 35, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:40:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "3-1-1-1-1", "noproj": 0, "D": 15, "f": 15, "rank": 15, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:40:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "3-1-1-1-1", "noproj": 1, "D": 15, "f": 15, "rank": 15, "hw_violations": 10, "expected_failure_seen": true, "utc": "2026-12-06T12:40:56Z"}
+{"test": "T2_lift_hw_2level", "lam": "3-1-1-1-1", "D": 15, "f": 15, "rank": 15, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:40:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "2-2-2-1", "noproj": 0, "D": 14, "f": 14, "rank": 14, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:40:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "2-2-2-1", "noproj": 1, "D": 14, "f": 14, "rank": 14, "hw_violations": 14, "expected_failure_seen": true, "utc": "2026-12-06T12:40:56Z"}
+{"test": "T2_lift_hw_2level", "lam": "2-2-2-1", "D": 14, "f": 14, "rank": 14, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:40:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "2-2-1-1-1", "noproj": 0, "D": 14, "f": 14, "rank": 14, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:40:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "2-2-1-1-1", "noproj": 1, "D": 14, "f": 14, "rank": 14, "hw_violations": 14, "expected_failure_seen": true, "utc": "2026-12-06T12:40:56Z"}
+{"test": "T2_lift_hw_2level", "lam": "2-2-1-1-1", "D": 14, "f": 14, "rank": 14, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:40:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "2-1-1-1-1-1", "noproj": 0, "D": 6, "f": 6, "rank": 6, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:40:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "2-1-1-1-1-1", "noproj": 1, "D": 6, "f": 6, "rank": 6, "hw_violations": 5, "expected_failure_seen": true, "utc": "2026-12-06T12:40:56Z"}
+{"test": "T2_lift_hw_2level", "lam": "2-1-1-1-1-1", "D": 6, "f": 6, "rank": 6, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:40:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "1-1-1-1-1-1-1", "noproj": 0, "D": 1, "f": 1, "rank": 1, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:40:56Z"}
+{"test": "T2_lift_hw_1level", "lam": "1-1-1-1-1-1-1", "noproj": 1, "D": 1, "f": 1, "rank": 1, "hw_violations": 1, "expected_failure_seen": true, "utc": "2026-12-06T12:40:56Z"}
+{"test": "T2_lift_hw_2level", "lam": "1-1-1-1-1-1-1", "D": 1, "f": 1, "rank": 1, "hw_violations": 0, "ok": true, "utc": "2026-12-06T12:40:56Z"}
+{"test": "T2_summary", "ok": true, "utc": "2026-12-06T12:40:56Z"}

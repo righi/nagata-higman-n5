@@ -1,0 +1,3 @@
+{"stage": "loaded", "deg": 10, "sha256": {"deg8.npz": "ef0eb88986c7db73c0187999f067f90866bb5f74cb35fff00635e04a06a33107", "deg9.npz": "9b553ab7b2cfe54618e6822f07fffa573f9c56c1cbd69aa2f93ec949284eb4bd", "deg10.npz": "95a3ce398c0607c2bbbff6f328d002455631c18705a2111b29fb945dd6b49a4e"}, "nshapes": 94, "maxrss_mb": 47, "utc": "2026-12-06T23:45:40"}
+{"lam": "3-3-2-1-1", "deg": 10, "kind": "lift", "c": 296, "dim": 183, "corners": [1, 2, 4], "nrows_stored": 312, "nwit": 113, "viol": 0, "det": 42833, "det_bareiss": 42833, "nclear": 0, "Asha": "cdbbb915659dd5e5", "t_rows": 0.18, "t_det": 0.77, "rows_per_s": 636.903, "memo_gb": 0.06, "bad": [], "ok": true, "maxrss_mb": 67, "utc": "2026-12-06T23:45:40"}
+{"stage": "done", "deg": 10, "maxrss_mb": 67, "utc": "2026-12-06T23:45:40"}

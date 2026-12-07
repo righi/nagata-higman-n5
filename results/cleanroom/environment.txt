@@ -1,0 +1,8 @@
+date: 2026-12-06T23:43:13Z
+cleanroom root: <scratch>/cleanroom/KUZMIN5-archive (HOME=<scratch>/cleanroom/home, env -i)
+Python 3.12.16
+numpy 2.5.5
+gcc (conda-forge gcc 16.2.0-7) 16.2.0
+sage 10.10
+klow.so (built from klow_v1.c): 5c68b0b98d3f8b28f6e02176361fb7c8c8b92a3b5d17002008ccae15cea34367
+liblift.so (built from lift.c): 88b77ca13fcb84146b559ed415555a6c1ca98fbe1d4bbc12d3871ae18655cbb1

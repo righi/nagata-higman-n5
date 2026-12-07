@@ -1,0 +1,64 @@
+OK  baseline_copy                expected PASS         observed PASS         exit 0  
+OK  cert_letter_16               expected E-LETTER     observed E-LETTER     exit 2  cert_11-4.json: row 0: letter out of range [0,2): word [16, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 1]
+OK  cert_letter_-1               expected E-LETTER     observed E-LETTER     exit 2  cert_11-4.json: row 0: letter out of range [0,2): word [-1, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 1]
+OK  cert_letter_5                expected E-LETTER     observed E-LETTER     exit 2  cert_5-4-3-2-1.json: row 0: letter out of range [0,5): word [5, 1, 0, 3, 0, 2, 1, 1, 4, 0, 2, 0, 3, 0, 2]
+OK  kernel_letter_16             expected E-LETTER     observed E-LETTER     exit 2  deg12.npz 6-4-2: row 0: letter out of range [0,3): word [16, 0, 0, 1, 0, 2, 0, 1, 2, 1, 1, 0]
+OK  kernel_letter_-1             expected E-LETTER     observed E-LETTER     exit 2  deg9.npz 5-4: row 0: letter out of range [0,2): word [0, 1, 0, -1, 1, 0, 0, 1, 1]
+OK  cert_wrong_weight            expected E-WEIGHT     observed E-WEIGHT     exit 2  cert_9-3-3.json: row 0: word [2, 1, 2, 1, 0, 0, 0, 0, 0, 1, 0, 0, 2, 1, 0] has 8 copies of letter 0, weight la
+OK  kernel_wrong_weight          expected E-WEIGHT     observed E-WEIGHT     exit 2  deg10.npz 4-3-2-1: row 0: word [2, 1, 0, 3, 2, 1, 0, 1, 0, 1] has 3 copies of letter 0, weight lam needs 4
+OK  cert_cut_zero                expected E-CUT        observed E-CUT        exit 2  cert_11-4.json: row 0: cut points [0, 9, 11, 12] not 0 < c1 < ... < c4 < 15
+OK  cert_cut_eq_d                expected E-CUT        observed E-CUT        exit 2  cert_11-4.json: row 0: cut points [5, 9, 11, 15] not 0 < c1 < ... < c4 < 15
+OK  cert_cut_ge_d                expected E-CUT        observed E-CUT        exit 2  cert_11-4.json: row 0: cut points [5, 9, 11, 99] not 0 < c1 < ... < c4 < 15
+OK  cert_cut_nonincr             expected E-CUT        observed E-CUT        exit 2  cert_11-4.json: row 0: cut points [5, 5, 11, 12] not 0 < c1 < ... < c4 < 15
+OK  kernel_cut_bad               expected E-CUT        observed E-CUT        exit 2  deg11.npz 5-3-2-1: row 0: cut points [0, 2, 3, 6] not 0 < c1 < ... < c4 < 11
+OK  cert_lam_nonpartition        expected E-PART       observed E-PART       exit 2  cert_11-4.json: shape (4, 11) is not a partition (parts must be positive, weakly decreasing)
+OK  cert_lam_mismatch            expected E-PART       observed E-PART       exit 2  cert_11-4.json: lam field '10-5' does not match file name
+OK  cert_file_nonpartition       expected E-EXTRA      observed E-EXTRA      exit 2  certs/cert_4-5-6.json is not a certificate for a partition of 15: [E-PART] certs/cert_4-5-6.json: shape (4, 5,
+OK  cert_corner_dropped          expected E-CORNER     observed E-CORNER     exit 2  cert_9-3-3.json: corners [2] != removable corners [0, 2] (increasing)
+OK  cert_corner_order            expected E-CORNER     observed E-CORNER     exit 2  cert_9-3-3.json: corners [2, 0] != removable corners [0, 2] (increasing)
+OK  kernel_corner_wrong          expected E-CORNER     observed E-CORNER     exit 2  deg11.npz 5-3-2-1: stored corners [3, 2, 1, 0] != removable corners [0, 1, 2, 3] (increasing)
+OK  cert_wrong_children          expected E-CHILD      observed E-CHILD      exit 2  cert_9-3-3.json: children ['9-3-2', '9-3-2'] != lam minus corners ['8-3-3', '9-3-2']
+OK  cert_wrong_child_dim         expected E-DIM        observed E-DIM        exit 2  cert_9-3-3.json: child_dims [5, 7] != stored kernel dims [4, 7]
+OK  cert_D_mismatch              expected E-DIM        observed E-DIM        exit 2  cert_9-3-3.json: D = 12 != sum of child dims 11
+OK  cert_rows_ne_D               expected E-DIM        observed E-DIM        exit 2  cert_9-3-3.json: 10 rows != D = 11
+OK  cert_dup_row                 expected E-DUPROW     observed E-DUPROW     exit 2  cert_9-3-3.json: duplicated row spec
+OK  cert_det_changed             expected FAIL         observed FAIL         exit 1  {"check": "summary", "dir": "<dev>/K-HARD/tests/tmp/c
+OK  cert_det_out_of_range        expected E-RANGE      observed E-RANGE      exit 2  cert_11-4.json: det_mod_p = 65521 outside [0,p)
+OK  cert_wrong_p                 expected E-PMISMATCH  observed E-PMISMATCH  exit 2  cert_11-4.json: stated p = 65519 != 65521
+OK  tower_wrong_p                expected E-PMISMATCH  observed E-PMISMATCH  exit 2  tower.jsonl line 1: p = 65519 != 65521
+OK  dir_p_mismatch               expected E-PMISMATCH  observed E-PMISMATCH  exit 2  directory name 'p65521' does not match p = 65519 (expected p65519)
+OK  p_nonprime                   expected E-PRIME      observed E-PRIME      exit 2  p = 65523 is not prime
+OK  p_le_15                      expected E-PRIME      observed E-PRIME      exit 2  p = 13 must be > 15 and > top degree 15
+OK  p_ge_2^16                    expected E-PRIME      observed E-PRIME      exit 2  p = 65537 >= 2^16 (outside the proved arithmetic bounds of K-AUDIT)
+OK  cert_float_det               expected E-JSON       observed E-JSON       exit 2  cert_11-4.json: float 65520.0 in JSON where integers expected
+OK  cert_nan_entry               expected E-JSON       observed E-JSON       exit 2  cert_11-4.json: non-finite constant NaN in JSON
+OK  cert_bool_entry              expected E-SHAPE      observed E-SHAPE      exit 2  cert_11-4.json: row 0 is not a list of 19 integers
+OK  cert_str_D                   expected E-JSON       observed E-JSON       exit 2  cert_11-4.json: field D = '1' is not an integer
+OK  kernel_K_float               expected E-DTYPE      observed E-DTYPE      exit 2  deg10.npz 4-3-2-1 K: dtype float64 is not an integer dtype
+OK  kernel_K_nan                 expected E-DTYPE      observed E-DTYPE      exit 2  deg10.npz 4-3-2-1 K: dtype float64 is not an integer dtype
+OK  kernel_specs_float           expected E-DTYPE      observed E-DTYPE      exit 2  deg9.npz 5-4 specs: dtype float64 is not an integer dtype
+OK  kernel_K_eq_p                expected E-KRANGE     observed E-KRANGE     exit 2  deg9.npz 2-1-1-1-1-1-1-1: K entry outside [0,p): min 0 max 65521
+OK  kernel_K_gt_p                expected E-KRANGE     observed E-KRANGE     exit 2  deg9.npz 2-1-1-1-1-1-1-1: K entry outside [0,p): min 0 max 65528
+OK  kernel_K_negative            expected E-KRANGE     observed E-KRANGE     exit 2  deg9.npz 2-1-1-1-1-1-1-1: K entry outside [0,p): min -1 max 49140
+OK  kernel_K_shape               expected E-DIM        observed E-DIM        exit 2  deg12.npz 6-4-2: K shape (358, 113) inconsistent with #cols 359 (lift)
+OK  kernel_witness_dup           expected E-WITNESS    observed E-WITNESS    exit 2  deg10.npz 4-3-2-1: witness indices not distinct
+OK  kernel_witness_range         expected E-WITNESS    observed E-WITNESS    exit 2  deg10.npz 4-3-2-1: witness index out of range (rows < 460, cols < 444)
+OK  kernel_extra_key             expected E-KEYS       observed E-KEYS       exit 2  deg9.npz: unexpected arrays ['5-4|K2']
+OK  kernel_missing_key           expected E-KEYS       observed E-KEYS       exit 2  deg9.npz 5-4: missing array specs
+OK  kernel_truncated             expected E-READ       observed E-READ       exit 2  <dev>/K-HARD/tests/tmp/kernel_truncated/p65521/deg13.
+OK  kernel_missing_file          expected E-MISSING    observed E-MISSING    exit 2  <dev>/K-HARD/tests/tmp/kernel_missing_file/p65521/deg
+OK  cert_truncated               expected E-READ       observed E-READ       exit 2  cert_9-3-3.json: cannot parse JSON (JSONDecodeError: Expecting value: line 1 column 479 (char 478))
+OK  cert_missing                 expected E-MISSING    observed E-MISSING    exit 2  1 certificate(s) missing: ['10-5']
+OK  cert_extra_wrong_degree      expected E-EXTRA      observed E-EXTRA      exit 2  certs/cert_14.json is not a certificate for a partition of 15: [E-PART] certs/cert_14.json: shape (14,) has si
+OK  cert_extra_duplicate         expected E-EXTRA      observed E-EXTRA      exit 2  unexpected entry certs/cert_11-4.json.bak
+OK  cert_extra_noncanonical      expected E-EXTRA      observed E-EXTRA      exit 2  certs/cert_011-4.json is not a certificate for a partition of 15: [E-PART] certs/cert_011-4.json: shape string
+OK  engine_guard_letter          expected E-LETTER     observed E-LETTER     exit 2  rows_from_specs 3-2: row 0: letter out of range [0,2): word [16, 0, 0, 1, 1]
+OK  engine_guard_table           expected E-TABLE      observed E-TABLE      exit 2  shape table full (4095 >= 4095)
+OK  engine_guard_child           expected E-CHILD      observed E-CHILD      exit 2  add_lift 2-1: child id 0 invalid for corner 0
+OK  n4_baseline                  expected PASS         observed PASS         exit 0  
+OK  tamper_cert_det              expected REJECT       observed FAIL         exit 1  {"check": "summary", "dir": "<dev>/K-HARD/tests/tmp/t
+OK  tamper_cert_dup_row          expected REJECT       observed E-DUPROW     exit 2  cert_3-1-1-1-1-1-1-1.json: duplicated row spec
+OK  tamper_cert_corner           expected REJECT       observed E-CORNER     exit 2  cert_2-1-1-1-1-1-1-1-1.json: corners [8] != removable corners [0, 8] (increasing)
+OK  tamper_kernel_entry          expected REJECT       observed FAIL         exit 1  {"check": "summary", "dir": "<dev>/K-HARD/tests/tmp/t
+OK  tamper_kernel_col_dropped    expected REJECT       observed E-WITNESS    exit 2  deg9.npz 6-2-1: witness size 6x6 != #cols - dim = 7
+SUITE: 63/63 as expected

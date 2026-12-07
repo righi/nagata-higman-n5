@@ -1,0 +1,75 @@
+== env LCHK_LIB=<dev>/K-AUDIT/src/instr/liblift_instr.so python3 -u src/adversarial.py --fill rand --rows 3 --p 65521
+{"target": "1-1-1-1-1-1-1-1-1-1-1-1-1-1-1", "p": 65521, "fill": "rand", "rows": 3, "dim": 1, "mismatch": 0, "nonzero": 0, "t_c": 0.15, "t_py": 9.45, "bigint": true, "instr": {"ovf": 0, "max_acc": 214976339373264, "max_prod": 4292870400, "nadd": 797417}}
+{"target": "2-1-1-1-1-1-1-1-1-1-1-1-1-1", "p": 65521, "fill": "rand", "rows": 3, "dim": 3, "mismatch": 0, "nonzero": 4, "t_c": 0.21, "t_py": 14.62, "bigint": true, "instr": {"ovf": 0, "max_acc": 242804699028194, "max_prod": 4292870400, "nadd": 3224488}}
+{"target": "3-2-1-1-1-1-1-1-1-1-1-1", "p": 65521, "fill": "rand", "rows": 3, "dim": 6, "mismatch": 0, "nonzero": 10, "t_c": 0.13, "t_py": 9.18, "bigint": true, "instr": {"ovf": 0, "max_acc": 242804699028194, "max_prod": 4292870400, "nadd": 5209802}}
+{"target": "2-2-2-2-2-1-1-1-1-1", "p": 65521, "fill": "rand", "rows": 3, "dim": 4, "mismatch": 0, "nonzero": 8, "t_c": 0.33, "t_py": 23.87, "bigint": true, "instr": {"ovf": 0, "max_acc": 242804699028194, "max_prod": 4292870400, "nadd": 11150434}}
+{"target": "4-2-1-1-1-1-1-1-1-1-1", "p": 65521, "fill": "rand", "rows": 3, "dim": 6, "mismatch": 0, "nonzero": 18, "t_c": 0.12, "t_py": 9.13, "bigint": true, "instr": {"ovf": 0, "max_acc": 242804699028194, "max_prod": 4292870400, "nadd": 13121562}}
+{"target": "7-1-1-1-1-1-1-1-1", "p": 65521, "fill": "rand", "rows": 3, "dim": 4, "mismatch": 0, "nonzero": 8, "t_c": 0.01, "t_py": 1.01, "bigint": true, "instr": {"ovf": 0, "max_acc": 242804699028194, "max_prod": 4292870400, "nadd": 13290496}}
+{"target": "9-3-3", "p": 65521, "fill": "rand", "rows": 3, "dim": 4, "mismatch": 0, "nonzero": 8, "t_c": 0.01, "t_py": 0.36, "bigint": true, "instr": {"ovf": 0, "max_acc": 242804699028194, "max_prod": 4292870400, "nadd": 13596224}}
+{"summary": true, "all_match": true}
+exit=0
+== env LCHK_LIB=<dev>/K-AUDIT/src/instr/liblift_instr.so python3 -u src/adversarial.py --fill max --rows 3 --p 65519
+{"target": "1-1-1-1-1-1-1-1-1-1-1-1-1-1-1", "p": 65519, "fill": "max", "rows": 3, "dim": 1, "mismatch": 0, "nonzero": 0, "t_c": 0.11, "t_py": 7.5, "bigint": true, "instr": {"ovf": 0, "max_acc": 217744911347364, "max_prod": 4292608324, "nadd": 659729}}
+{"target": "2-1-1-1-1-1-1-1-1-1-1-1-1-1", "p": 65519, "fill": "max", "rows": 3, "dim": 3, "mismatch": 0, "nonzero": 0, "t_c": 0.19, "t_py": 12.99, "bigint": true, "instr": {"ovf": 0, "max_acc": 217744911347364, "max_prod": 4292608324, "nadd": 2874990}}
+{"target": "3-2-1-1-1-1-1-1-1-1-1-1", "p": 65519, "fill": "max", "rows": 3, "dim": 6, "mismatch": 0, "nonzero": 4, "t_c": 0.16, "t_py": 11.24, "bigint": true, "instr": {"ovf": 0, "max_acc": 217744911347364, "max_prod": 4292608324, "nadd": 5227300}}
+{"target": "2-2-2-2-2-1-1-1-1-1", "p": 65519, "fill": "max", "rows": 3, "dim": 4, "mismatch": 0, "nonzero": 12, "t_c": 0.24, "t_py": 16.75, "bigint": true, "instr": {"ovf": 0, "max_acc": 217744911347364, "max_prod": 4292608324, "nadd": 9290326}}
+{"target": "4-2-1-1-1-1-1-1-1-1-1", "p": 65519, "fill": "max", "rows": 3, "dim": 6, "mismatch": 0, "nonzero": 10, "t_c": 0.08, "t_py": 6.28, "bigint": true, "instr": {"ovf": 0, "max_acc": 217744911347364, "max_prod": 4292608324, "nadd": 10593988}}
+{"target": "7-1-1-1-1-1-1-1-1", "p": 65519, "fill": "max", "rows": 3, "dim": 4, "mismatch": 0, "nonzero": 4, "t_c": 0.01, "t_py": 1.21, "bigint": true, "instr": {"ovf": 0, "max_acc": 217744911347364, "max_prod": 4292608324, "nadd": 10802398}}
+{"target": "9-3-3", "p": 65519, "fill": "max", "rows": 3, "dim": 4, "mismatch": 0, "nonzero": 12, "t_c": 0.01, "t_py": 0.43, "bigint": true, "instr": {"ovf": 0, "max_acc": 217744911347364, "max_prod": 4292608324, "nadd": 11164228}}
+{"summary": true, "all_match": true}
+exit=0
+== env LCHK_LIB=<dev>/K-AUDIT/src/instr/liblift_instr.so python3 -u src/adversarial.py --fill rand --rows 3 --p 65519
+{"target": "1-1-1-1-1-1-1-1-1-1-1-1-1-1-1", "p": 65519, "fill": "rand", "rows": 3, "dim": 1, "mismatch": 0, "nonzero": 0, "t_c": 0.15, "t_py": 9.48, "bigint": true, "instr": {"ovf": 0, "max_acc": 214963215455208, "max_prod": 4292608324, "nadd": 797417}}
+{"target": "2-1-1-1-1-1-1-1-1-1-1-1-1-1", "p": 65519, "fill": "rand", "rows": 3, "dim": 3, "mismatch": 0, "nonzero": 4, "t_c": 0.21, "t_py": 14.46, "bigint": true, "instr": {"ovf": 0, "max_acc": 241824484405615, "max_prod": 4292608324, "nadd": 3224488}}
+{"target": "3-2-1-1-1-1-1-1-1-1-1-1", "p": 65519, "fill": "rand", "rows": 3, "dim": 6, "mismatch": 0, "nonzero": 10, "t_c": 0.13, "t_py": 9.15, "bigint": true, "instr": {"ovf": 0, "max_acc": 241824484405615, "max_prod": 4292608324, "nadd": 5209802}}
+{"target": "2-2-2-2-2-1-1-1-1-1", "p": 65519, "fill": "rand", "rows": 3, "dim": 4, "mismatch": 0, "nonzero": 8, "t_c": 0.33, "t_py": 23.73, "bigint": true, "instr": {"ovf": 0, "max_acc": 241824484405615, "max_prod": 4292608324, "nadd": 11150434}}
+{"target": "4-2-1-1-1-1-1-1-1-1-1", "p": 65519, "fill": "rand", "rows": 3, "dim": 6, "mismatch": 0, "nonzero": 18, "t_c": 0.12, "t_py": 9.05, "bigint": true, "instr": {"ovf": 0, "max_acc": 241824484405615, "max_prod": 4292608324, "nadd": 13121562}}
+{"target": "7-1-1-1-1-1-1-1-1", "p": 65519, "fill": "rand", "rows": 3, "dim": 4, "mismatch": 0, "nonzero": 8, "t_c": 0.01, "t_py": 0.99, "bigint": true, "instr": {"ovf": 0, "max_acc": 241824484405615, "max_prod": 4292608324, "nadd": 13290496}}
+{"target": "9-3-3", "p": 65519, "fill": "rand", "rows": 3, "dim": 4, "mismatch": 0, "nonzero": 8, "t_c": 0.01, "t_py": 0.35, "bigint": true, "instr": {"ovf": 0, "max_acc": 241824484405615, "max_prod": 4292608324, "nadd": 13596222}}
+{"summary": true, "all_match": true}
+exit=0
+== env LD_PRELOAD=<sage-env>/bin/../lib/gcc/x86_64-conda-linux-gnu/16.2.0/libasan.so:<sage-env>/bin/../lib/gcc/x86_64-conda-linux-gnu/16.2.0/libubsan.so LCHK_LIB=<dev>/K-AUDIT/src/instr/liblift_san.so python3 -u src/adversarial.py --fill max --rows 2 --bigint 0 --p 65521
+{"target": "1-1-1-1-1-1-1-1-1-1-1-1-1-1-1", "p": 65521, "fill": "max", "rows": 2, "dim": 1, "mismatch": 0, "nonzero": 0, "t_c": 0.34, "t_py": 9.68, "bigint": false, "instr": null}
+{"target": "2-1-1-1-1-1-1-1-1-1-1-1-1-1", "p": 65521, "fill": "max", "rows": 2, "dim": 3, "mismatch": 0, "nonzero": 0, "t_c": 0.16, "t_py": 4.83, "bigint": false, "instr": null}
+{"target": "3-2-1-1-1-1-1-1-1-1-1-1", "p": 65521, "fill": "max", "rows": 2, "dim": 6, "mismatch": 0, "nonzero": 10, "t_c": 0.35, "t_py": 9.35, "bigint": false, "instr": null}
+{"target": "2-2-2-2-2-1-1-1-1-1", "p": 65521, "fill": "max", "rows": 2, "dim": 4, "mismatch": 0, "nonzero": 4, "t_c": 0.61, "t_py": 15.54, "bigint": false, "instr": null}
+{"target": "4-2-1-1-1-1-1-1-1-1-1", "p": 65521, "fill": "max", "rows": 2, "dim": 6, "mismatch": 0, "nonzero": 6, "t_c": 0.22, "t_py": 6.64, "bigint": false, "instr": null}
+{"target": "7-1-1-1-1-1-1-1-1", "p": 65521, "fill": "max", "rows": 2, "dim": 4, "mismatch": 0, "nonzero": 4, "t_c": 0.03, "t_py": 1.15, "bigint": false, "instr": null}
+{"target": "9-3-3", "p": 65521, "fill": "max", "rows": 2, "dim": 4, "mismatch": 0, "nonzero": 8, "t_c": 0.03, "t_py": 0.64, "bigint": false, "instr": null}
+{"summary": true, "all_match": true}
+exit=0
+== env LD_PRELOAD=<sage-env>/bin/../lib/gcc/x86_64-conda-linux-gnu/16.2.0/libasan.so:<sage-env>/bin/../lib/gcc/x86_64-conda-linux-gnu/16.2.0/libubsan.so LCHK_LIB=<dev>/K-AUDIT/src/instr/liblift_san.so python3 -u src/c_eval.py --dir inputs/data/p65521 --certs 11-4,9-3-3,2-1-1-1-1-1-1-1-1-1-1-1-1-1,1-1-1-1-1-1-1-1-1-1-1-1-1-1-1,8-4-2-1,7-4-2-2 --out work/Bc_san --kernel_rows 1-1-1-1-1-1-1-1-1-1-1-1-1-1,2-2-2-2-2-2-1-1,5-4-3-2 --nk 10
+loaded 0.5
+{"lam": "11-4", "D": 1, "det": 65520, "stored": 65520, "match": true, "t": 0.0, "instr": null}
+{"lam": "9-3-3", "D": 11, "det": 6415, "stored": 6415, "match": true, "t": 0.4, "instr": null}
+{"lam": "2-1-1-1-1-1-1-1-1-1-1-1-1-1", "D": 1, "det": 65497, "stored": 65497, "match": true, "t": 0.2, "instr": null}
+{"lam": "1-1-1-1-1-1-1-1-1-1-1-1-1-1-1", "D": 1, "det": 120, "stored": 120, "match": true, "t": 0.3, "instr": null}
+{"lam": "8-4-2-1", "D": 55, "det": 14863, "stored": 14863, "match": true, "t": 9.2, "instr": null}
+{"lam": "7-4-2-2", "D": 55, "det": 37697, "stored": 37697, "match": true, "t": 47.1, "instr": null}
+{"kernel14": "1-1-1-1-1-1-1-1-1-1-1-1-1-1", "kind": "base", "nrows": 10, "viol": 0, "instr": null}
+{"kernel14": "2-2-2-2-2-2-1-1", "kind": "base", "nrows": 10, "viol": 0, "instr": null}
+{"kernel14": "5-4-3-2", "kind": "lift", "nrows": 10, "viol": 0, "instr": null}
+{"done": true, "t": 74.8, "instr": null}
+exit=0
+== env LCHK_LIB=<dev>/K-AUDIT/src/instr/liblift_ref.so python3 -u src/c_eval.py --dir inputs/data/p65521 --certs 11-4,9-3-3,8-4-2-1,7-4-2-2,6-3-3-2-1 --out work/Bc_ref
+loaded 0.3
+{"lam": "11-4", "D": 1, "det": 65520, "stored": 65520, "match": true, "t": 0.0, "instr": null}
+{"lam": "9-3-3", "D": 11, "det": 6415, "stored": 6415, "match": true, "t": 0.1, "instr": null}
+{"lam": "8-4-2-1", "D": 55, "det": 14863, "stored": 14863, "match": true, "t": 1.9, "instr": null}
+{"lam": "7-4-2-2", "D": 55, "det": 37697, "stored": 37697, "match": true, "t": 9.2, "instr": null}
+{"lam": "6-3-3-2-1", "D": 95, "det": 56349, "stored": 56349, "match": true, "t": 76.7, "instr": null}
+{"done": true, "t": 88.1, "instr": null}
+exit=0
+== env LCHK_LIB=<dev>/K-AUDIT/inputs/lchk/liblift.so python3 -u src/c_eval.py --dir inputs/data/p65521 --certs 11-4,9-3-3,8-4-2-1,7-4-2-2 --out work/Bc_shipped --kernel_rows 1-1-1-1-1-1-1-1-1-1-1-1-1-1,2-2-2-2-2-2-1-1,5-4-3-2,4-3-2-2-1-1-1 --nk 10
+loaded 0.3
+{"lam": "11-4", "D": 1, "det": 65520, "stored": 65520, "match": true, "t": 0.0, "instr": null}
+{"lam": "9-3-3", "D": 11, "det": 6415, "stored": 6415, "match": true, "t": 0.1, "instr": null}
+{"lam": "8-4-2-1", "D": 55, "det": 14863, "stored": 14863, "match": true, "t": 1.5, "instr": null}
+{"lam": "7-4-2-2", "D": 55, "det": 37697, "stored": 37697, "match": true, "t": 7.0, "instr": null}
+{"kernel14": "1-1-1-1-1-1-1-1-1-1-1-1-1-1", "kind": "base", "nrows": 10, "viol": 0, "instr": null}
+{"kernel14": "2-2-2-2-2-2-1-1", "kind": "base", "nrows": 10, "viol": 0, "instr": null}
+{"kernel14": "5-4-3-2", "kind": "lift", "nrows": 10, "viol": 0, "instr": null}
+{"kernel14": "4-3-2-2-1-1-1", "kind": "lift", "nrows": 10, "viol": 0, "instr": null}
+{"done": true, "t": 47.5, "instr": null}
+exit=0
+ALLDONE

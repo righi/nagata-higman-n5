@@ -1,0 +1,17 @@
+"""Entry-by-entry comparison: independent Python B (K-AUDIT/work/Bpy + K-REC41/work/Bpy) vs C-engine B (work/Bc_all), all 176 certs, p=65521."""
+import numpy as np, os, json
+p = 65521; out = []
+for l in open('work/all176.txt').read().split():
+    fpy = next((f for f in (f'work/Bpy/B_{l}.npy', f'../K-AUDIT/work/Bpy/B_{l}.npy') if os.path.exists(f)), None)
+    fc = f'work/Bc_all/B_{l}.npy'
+    r = dict(lam=l, py=fpy, c=os.path.exists(fc))
+    if fpy and r['c']:
+        A = np.load(fpy) % p; C = np.load(fc) % p
+        r.update(shape_py=list(A.shape), shape_c=list(C.shape), entries=int(A.size),
+                 mismatches=(int(np.count_nonzero(A != C)) if A.shape == C.shape else None))
+    out.append(r)
+open('logs/compare_entries.jsonl', 'w').write('\n'.join(json.dumps(r) for r in out) + '\n')
+cmp = [r for r in out if r.get('mismatches') is not None]
+print(f"compared {len(cmp)}/176 certs; entries {sum(r['entries'] for r in cmp)}; mismatching entries {sum(r['mismatches'] for r in cmp)}; "
+      f"shape mismatches {sum(1 for r in out if 'shape_py' in r and r['mismatches'] is None)}; missing py {sum(1 for r in out if not r['py'])}; missing C {sum(1 for r in out if not r['c'])}")
+print("D=0 certs (empty B) are included only if files exist.")

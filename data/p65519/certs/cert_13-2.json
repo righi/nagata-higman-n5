@@ -1,0 +1,1 @@
+{"format": "KLCHK-cert-1", "lam": "13-2", "p": 65519, "n": 5, "deg": 15, "corners": [0, 1], "children": ["12-2", "13-1"], "child_dims": [0, 0], "D": 0, "rows": [], "det_mod_p": 1, "tower_dir": "data/p65519", "base": 8}

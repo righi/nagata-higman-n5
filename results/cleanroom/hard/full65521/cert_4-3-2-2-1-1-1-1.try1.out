@@ -1,0 +1,9 @@
+VALIDATION OK: {"shapes": 463, "spec_rows": 134208, "K_entries": 8665247, "certs": 176, "cert_rows": 5351, "max_registrations": 1102} t=0.4s
+deg 8: shapes 0 bad 0 spot 0/0 t=0s
+deg 9: shapes 0 bad 0 spot 0/0 t=0s
+deg 10: shapes 0 bad 0 spot 0/0 t=0s
+deg 11: shapes 0 bad 0 spot 0/0 t=0s
+deg 12: shapes 0 bad 0 spot 0/0 t=0s
+deg 13: shapes 0 bad 0 spot 0/0 t=0s
+deg 14: shapes 0 bad 0 spot 0/0 t=1s
+scripts/common.sh: line 11: 3871462 Killed                     "${pre[@]}" nice -n "$NICE" "$@"
