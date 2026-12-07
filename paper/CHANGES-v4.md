@@ -74,3 +74,8 @@ Lemma 8.2). New items: Remark 4.3, **Lemma 4.4** (scalar extension), **Lemma 8.3
 - The author chose Option 2: \Unconditionaltrue. The Main Theorem now reads "Over fields of characteristic zero, N(5)=15". Its proof cites Kuzmin's bound, §§2–8 and the archive certificates, and is followed by the computer-assisted / not formally verified / no human expert review disclaimer.
 - Abstract: "subject to the verification status stated below" became "how its computations were verified is stated below", to match the unconditional statement.
 - Instrumented-run coverage updated to the final totals (K-KLAUD/logs/instr/FINAL.txt): degrees 8–13 all, 14: 127/135, 15: 91/176, 2.57·10^13 operations, 0 wraps.
+
+## 2026-12-07: PDF compatibility rebuild
+- The user reported that some PDF viewers, including Gemini, show only pages 1–21. The cause was traced to bitmap Type 3 fonts (textcomp symbols drawn from pk bitmaps, first used on page 22) and to a PDF 1.7 file with compressed object streams.
+- Fix: `\usepackage[T1]{fontenc}`, `lmodern` and `textcomp` (all fonts now scalable Type 1, 0 Type 3); `\pdfminorversion=4` and `\pdfobjcompresslevel=0` (PDF 1.4 with a classic xref table); hyperref PDF metadata (title, author).
+- No change to the text or the mathematics.
