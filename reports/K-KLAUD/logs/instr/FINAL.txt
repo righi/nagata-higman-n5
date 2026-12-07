@@ -1,0 +1,10 @@
+K-KLAUD instrumented real-data totals, 2026-12-06 21:55 EST (all workers finished)
+degree 8: 22/22 shapes evaluated, 22 ok, 22 sha-equal to K-LOW log, wraps 0, bad operands 0, ops 2223483
+degree 9: 30/30 shapes evaluated, 30 ok, 30 sha-equal to K-LOW log, wraps 0, bad operands 0, ops 46380598
+degree 10: 42/42 shapes evaluated, 42 ok, 42 sha-equal to K-LOW log, wraps 0, bad operands 0, ops 1636177013
+degree 11: 56/56 shapes evaluated, 56 ok, 56 sha-equal to K-LOW log, wraps 0, bad operands 0, ops 37364407426
+degree 12: 77/77 shapes evaluated, 77 ok, 77 sha-equal to K-LOW log, wraps 0, bad operands 0, ops 542913966945
+degree 13: 101/101 shapes evaluated, 101 ok, 101 sha-equal to K-LOW log, wraps 0, bad operands 0, ops 3890500326580
+degree 14: 127/135 shapes evaluated, 127 ok, 127 sha-equal to K-LOW log, wraps 0, bad operands 0, ops 15246685612444
+degree 15: 91/176 shapes evaluated, 91 ok, 84 sha-equal to K-LOW log, 7 with D=0, wraps 0, bad operands 0, ops 5973760115735
+TOTAL wraps 0, bad operands 0, checked ops 25692909210224

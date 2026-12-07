@@ -1,9 +1,9 @@
-# KUZMIN5-archive: computation archive for N(5) = 15 (private, not released)
+# KUZMIN5-archive: computation archive for N(5) = 15
 
-Working title of the manuscript (not yet confirmed): *The Nagata–Higman nilpotency index for n = 5 is 15*.
-Reserved DOI (not yet published): 10.5281/zenodo.24911129
+Manuscript: *The Nagata–Higman nilpotency index for n = 5 is 15* (`paper/paper.pdf`).
+DOI: 10.5281/zenodo.24911129
 
-**Status:** private computer-assisted proof candidate. No human expert has reviewed it. Do not redistribute.
+**Status:** computer-assisted proof. The finite computations have been independently checked (see `TCB.md`), but they have not been formally verified, and no human expert has reviewed the work yet.
 
 ## What it proves
 
@@ -11,7 +11,7 @@ Let N(n) be the Nagata–Higman index: the least N such that every associative a
 satisfying x^n = 0 satisfies x_1 ⋯ x_N = 0. Kuzmin proved N(n) ≥ n(n+1)/2 and conjectured equality.
 
 The data and code here certify **N(5) = 15**: m_λ = 0 for all 176 partitions λ ⊢ 15, which gives N(5) ≤ 15. This holds
-under the trusted computing base in `TCB.md`, and the mathematical argument is in `paper/paper.pdf` (manuscript v3).
+under the trusted computing base in `TCB.md`, and the mathematical argument is in `paper/paper.pdf` (manuscript v4).
 
 **How the certificate works**
 - **Kernels.** At p = 65521, the stored kernels of degrees 8–14 give, for every μ ⊢ d, a space N_μ of highest-weight
@@ -41,6 +41,10 @@ under the trusted computing base in `TCB.md`, and the mathematical argument is i
 The production pipeline (primes 32003/31991), the direct route for k ≤ 3, and the small-n control towers are described
 in the paper (§§12–13). They are **not** archived here; their results are reproductions, not part of the TCB.
 
+## Minimal verification (entry point)
+
+To check the proof's computational part with the minimal trusted base, run `scripts/00_check_manifest.sh`, `scripts/01_build.sh`, `scripts/05_validate_klow.sh` and `scripts/10_klow_chain.sh`. The last line of `run/klow/chain.out` must read `KLOW CHAIN DONE ... result=PASS`. The other scripts are redundant checks.
+
 ## How to verify
 
 Requirements: Python 3 with numpy, gcc, and SageMath (for the second eliminator only). Exact versions are in
@@ -49,6 +53,7 @@ Requirements: Python 3 with numpy, gcc, and SageMath (for the second eliminator 
 ```bash
 bash scripts/00_check_manifest.sh        # sha256 of every file      -> "MANIFEST OK: <n> files"
 bash scripts/01_build.sh                 # compile lift.c and klow_v1.c from source
+bash scripts/05_validate_klow.sh         # independent input validation for the klow chain (V1-V13) -> "VALIDATION OK"
 CPUS="0 1 2 3 4 5 6 7" bash scripts/10_klow_chain.sh   # K-LOW chain at p=65521 (the minimal-TCB proof check)
 bash scripts/20_hard_validate.sh         # hardened verifier, input validation, both primes
 CPUS="0 1 2 3" bash scripts/21_hard_full.sh            # hardened verifier, all 176 certificates at 65521 (lift.c chain)
@@ -109,4 +114,10 @@ The corruption-test driver depends on the development layout. Its results are in
 ## Authorship and licence
 
 Author: Michael Amor Righi (ORCID 0009-0006-3170-9540). All code, data and text were produced with substantial AI assistance (see the manuscript's statement
-on AI assistance). Licence: to be decided before any release.
+on AI assistance). Licence: the manuscript, data and documentation are licensed under CC BY 4.0 (`LICENSE`). The code (`code/`, `scripts/` and the scripts under `reports/`) is licensed under the Apache License 2.0 (`LICENSE-CODE`).
+
+## Version 4 changes (2026-12-07)
+- Manuscript v4 (`paper/`; changes in `paper/CHANGES-v4.md`).
+- Arithmetic and code audit of the klow evaluator, with an independent input validator: `reports/K-KLAUD/` (`AUDIT-KLOW.md`), validator `code/klow/validate_klow_inputs.py`, entry script `scripts/05_validate_klow.sh`.
+- Test scripts cited by the paper added: `reports/K-CHK/tests/test_basis.py` and `reports/K-LCHK/tests/controls.py` (documentation; they refer to the development layout and are not run from the archive).
+- Certificate `tower_dir` provenance strings were redacted to relative paths (see the `data/` row above), and prebuilt binaries were removed.

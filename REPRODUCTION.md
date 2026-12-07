@@ -210,3 +210,20 @@ Only the manuscript files `paper/paper_src.tex`, `paper/paper.tex` and `paper/pa
 
 ## Repository redaction (2026-12-07)
 For the repository copy, the `tower_dir` provenance string in the 352 certificate files was changed from an absolute local path to `data/p<prime>`, and the prebuilt `*.so.original` binaries were removed, because `scripts/01_build.sh` compiles from source. No other data or code was changed. The hardened verifier's validation-only mode was re-run on the redacted data; see `results/redacted/`.
+
+## Clean-room reproduction for version 4 (2026-12-07)
+**Environment.** `env -i`, an empty HOME, run inside a copy of the archive. CPUs 14–23 (10 workers in phase A, 6 in phase B), nice 12, systemd-run memory limits. The code and data were byte-identical to this archive; the files added after the run are `code/klow/validate_klow_inputs.py`, `scripts/05_validate_klow.sh`, documentation, the paper, and these logs.
+
+**Results:**
+- `scripts/01_build.sh`: BUILD OK.
+- `scripts/10_klow_chain.sh`: `KLOW CHAIN DONE … wall_s=2692 result=PASS`.
+  - Self-tests: OK. Literal degree 8: OK.
+  - Degrees 8–14: 22/30/42/56/77/101/135 shapes OK (463/463), 0 failures.
+  - Sage: all 446 non-empty witness minors equal and nonzero.
+  - Degree 15: 176/176 certificates OK (7 with D=0). 169 determinants are nonzero and equal the stored ones; Bareiss cross-check 169; all 169 B matrices identical to the indep_eval B.
+- `scripts/20_hard_validate.sh`: PASS at both primes.
+- `scripts/05_validate_klow.sh`: run on the final archive with VALIDATION OK (463 shapes, 176 certificates, 0 failures).
+
+**Logs.** `results/cleanroom-v4/`, with paths redacted.
+
+**Resources.** 2,692 s of wall time on 10 cores. Peak memory was about 11 GB per phase-B process.

@@ -1,0 +1,1 @@
+work/oob.c:2:57: runtime error: index 5 out of bounds for type 'int [4]'

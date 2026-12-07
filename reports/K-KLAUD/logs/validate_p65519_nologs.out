@@ -1,0 +1,2 @@
+{"datadir": "<dev>/K-LCHK/data/p65519", "p": 65519, "checks": {"V1": 3089, "V2": 429, "V3": 135, "V4": 617, "V5": 1166, "V6": 522, "V7": 141672, "V8": 139644, "V9": 139644, "V10": 2177, "V11": 926, "V12": 707, "V13": 815, "engine_base_shapes_compared": 56}, "failures": 0, "fail_codes": [], "shapes": 463, "certs": 176}
+VALIDATION OK

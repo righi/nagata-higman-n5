@@ -1,0 +1,18 @@
+++ gcc -O2 -shared -fPIC -Wall -Wextra -o build/klow_v1_instr.so build/klow_v1_instr.c
+build/klow_v1_instr.c: In function 'Fchain':
+build/klow_v1_instr.c:296:9: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+  296 |         if (leafcount > IMAX[11]) IMAX[11] = leafcount; ICNT[11]++;   /* keeps accumulators < 2^52 */
+      |         ^~
+build/klow_v1_instr.c:296:57: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+  296 |         if (leafcount > IMAX[11]) IMAX[11] = leafcount; ICNT[11]++;   /* keeps accumulators < 2^52 */
+      |                                                         ^~~~
+++ gcc -O2 -shared -fPIC -Wall -o build/klow_fmemo_instr.so build/klow_fmemo_instr.c
+build/klow_fmemo_instr.c: In function 'Fchain':
+build/klow_fmemo_instr.c:298:9: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+  298 |         if (leafcount > IMAX[11]) IMAX[11] = leafcount; ICNT[11]++;   /* keeps accumulators < 2^52 */
+      |         ^~
+build/klow_fmemo_instr.c:298:57: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+  298 |         if (leafcount > IMAX[11]) IMAX[11] = leafcount; ICNT[11]++;   /* keeps accumulators < 2^52 */
+      |                                                         ^~~~
+++ gcc -O1 -g -fsanitize=address,undefined,signed-integer-overflow,shift,bounds,pointer-overflow -fno-sanitize-recover=all -fno-omit-frame-pointer -shared -fPIC -o build/klow_v1_asan.so src/klow_v1.c
+++ gcc -O1 -g -fsanitize=address,undefined,signed-integer-overflow,shift,bounds,pointer-overflow -fno-sanitize-recover=all -fno-omit-frame-pointer -shared -fPIC -o build/klow_v1_instr_asan.so build/klow_v1_instr.c

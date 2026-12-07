@@ -1,0 +1,7 @@
+# Reproduction of K-LOW/src/klow.so from klow_v1.c
+cmd: cp klow_v1.c klow.c; gcc -O3 -march=native -shared -fPIC -o klow.so klow.c  (gcc 15.2.0)
+df490f0e2122541abb02336926a63019e656afc82c14cf4f79243c828d0eb891  klow.so
+df490f0e2122541abb02336926a63019e656afc82c14cf4f79243c828d0eb891  ../../../K-LOW/src/klow.so
+cmp: IDENTICAL BYTES
+other flag sets tried: -O2, -O3, -O2 -march=native -> different bytes
+compiler warning (-Walloc-size-larger-than) at phi scratch malloc: dim is int; dim>=0 is enforced in klow_add_shape (-13), so dead range

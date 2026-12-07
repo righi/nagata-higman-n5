@@ -1,0 +1,88 @@
+src/klow_v1.c: In function ‘syt_rec’:
+src/klow_v1.c:142:113: warning: conversion to ‘long unsigned int’ from ‘int’ may change the sign of the result [-Wsign-conversion]
+  142 |         if (syt_n == syt_cap) { syt_cap = syt_cap ? 2 * syt_cap : 64; syt_buf = (u64 *)realloc(syt_buf, syt_cap * sizeof(u64)); }
+      |                                                                                                                 ^
+src/klow_v1.c: In function ‘klow_add_shape’:
+src/klow_v1.c:188:24: warning: conversion to ‘size_t’ {aka ‘long unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  188 |         qsort(syt_buf, syt_n, sizeof(u64), cmp_u64);
+      |                        ^~~~~
+src/klow_v1.c:189:71: warning: conversion to ‘long unsigned int’ from ‘int’ may change the sign of the result [-Wsign-conversion]
+  189 |         s->nsyt = syt_n; s->codes = (u64 *)malloc((syt_n ? syt_n : 1) * sizeof(u64));
+      |                                                                       ^
+src/klow_v1.c:190:41: warning: conversion to ‘long unsigned int’ from ‘int’ may change the sign of the result [-Wsign-conversion]
+  190 |         memcpy(s->codes, syt_buf, syt_n * sizeof(u64));
+      |                                         ^
+src/klow_v1.c:219:26: warning: conversion to ‘long unsigned int’ from ‘int’ may change the sign of the result [-Wsign-conversion]
+  219 |     size_t n = (size_t)c * dim;
+      |                          ^
+src/klow_v1.c: In function ‘base_rec’:
+src/klow_v1.c:245:49: warning: conversion to ‘long unsigned int’ from ‘int’ may change the sign of the result [-Wsign-conversion]
+  245 |             const u32 *row = s->K + (size_t)col * s->dim;
+      |                                                 ^
+src/klow_v1.c: In function ‘raw_eval’:
+src/klow_v1.c:302:43: warning: conversion to ‘long unsigned int’ from ‘int’ may change the sign of the result [-Wsign-conversion]
+  302 |         int u[MAXD]; memcpy(u, w, (d - 1) * sizeof(int));
+      |                                           ^
+src/klow_v1.c: In function ‘phi’:
+src/klow_v1.c:316:27: warning: conversion to ‘long unsigned int’ from ‘int’ may change the sign of the result [-Wsign-conversion]
+  316 |     memset(out, 0, s->dim * sizeof(u64));
+      |                           ^
+src/klow_v1.c:321:46: warning: conversion to ‘size_t’ {aka ‘long unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  321 |         u64 *raw = (u64 *)calloc(s->c ? s->c : 1, sizeof(u64));
+      |                                  ~~~~~~~~~~~~^~~
+src/klow_v1.c:325:47: warning: conversion to ‘long unsigned int’ from ‘int’ may change the sign of the result [-Wsign-conversion]
+  325 |             const u32 *row = s->K + (size_t)j * s->dim;
+      |                                               ^
+src/klow_v1.c:332:37: warning: conversion to ‘size_t’ {aka ‘long unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  332 |     if (s->domemo) v = arena_alloc(s->dim);
+      |                                    ~^~~~~
+src/klow_v1.c:333:78: warning: conversion to ‘long unsigned int’ from ‘int’ may change the sign of the result [-Wsign-conversion]
+  333 |     else { if (!s->scratch) s->scratch = (u32 *)malloc((s->dim ? s->dim : 1) * sizeof(u32)); v = s->scratch; }
+      |                                                                              ^
+src/klow_v1.c: In function ‘klow_rows’:
+src/klow_v1.c:359:42: warning: conversion to ‘long unsigned int’ from ‘int’ may change the sign of the result [-Wsign-conversion]
+  359 |     u64 *acc = (u64 *)malloc((c ? c : 1) * sizeof(u64));
+      |                                          ^
+src/klow_v1.c:360:42: warning: conversion to ‘long unsigned int’ from ‘int’ may change the sign of the result [-Wsign-conversion]
+  360 |     u64 *tot = (u64 *)malloc((c ? c : 1) * sizeof(u64));
+      |                                          ^
+src/klow_v1.c:362:43: warning: conversion to ‘long unsigned int’ from ‘int’ may change the sign of the result [-Wsign-conversion]
+  362 |         const int *sp = specs + (size_t)i * (d + 4);
+      |                                           ^
+src/klow_v1.c:376:73: warning: conversion to ‘long unsigned int’ from ‘int’ may change the sign of the result [-Wsign-conversion]
+  376 |             else { keys[nw] = key; mult[nw] = 1; memcpy(words[nw], w, d * sizeof(int)); nw++; }
+      |                                                                         ^
+src/klow_v1.c:380:26: warning: conversion to ‘long unsigned int’ from ‘int’ may change the sign of the result [-Wsign-conversion]
+  380 |         memset(tot, 0, c * sizeof(u64));
+      |                          ^
+src/klow_v1.c:382:30: warning: conversion to ‘long unsigned int’ from ‘int’ may change the sign of the result [-Wsign-conversion]
+  382 |             memset(acc, 0, c * sizeof(u64));
+      |                              ^
+src/klow_v1.c:386:51: warning: conversion to ‘long unsigned int’ from ‘int’ may change the sign of the result [-Wsign-conversion]
+  386 |         for (int j = 0; j < c; j++) out[(size_t)i * c + j] = (u32)tot[j];
+      |                                                   ^
+src/klow_v1.c:386:55: warning: conversion to ‘long unsigned int’ from ‘int’ may change the sign of the result [-Wsign-conversion]
+  386 |         for (int j = 0; j < c; j++) out[(size_t)i * c + j] = (u32)tot[j];
+      |                                                       ^
+src/klow_v1.c: In function ‘klow_raw_word’:
+src/klow_v1.c:395:42: warning: conversion to ‘size_t’ {aka ‘long unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  395 |     u64 *acc = (u64 *)calloc(s->c ? s->c : 1, sizeof(u64));
+      |                              ~~~~~~~~~~~~^~~
+src/klow_v1.c:396:38: warning: conversion to ‘long unsigned int’ from ‘int’ may change the sign of the result [-Wsign-conversion]
+  396 |     int ww[MAXD]; memcpy(ww, w, s->d * sizeof(int));
+      |                                      ^
+src/klow_v1.c: In function ‘klow_phi_word’:
+src/klow_v1.c:405:38: warning: conversion to ‘long unsigned int’ from ‘int’ may change the sign of the result [-Wsign-conversion]
+  405 |     int ww[MAXD]; memcpy(ww, w, s->d * sizeof(int));
+      |                                      ^
+src/klow_v1.c:408:27: warning: conversion to ‘long unsigned int’ from ‘int’ may change the sign of the result [-Wsign-conversion]
+  408 |     memcpy(out, v, s->dim * sizeof(u32));
+      |                           ^
+src/klow_v1.c: In function ‘phi’:
+src/klow_v1.c:333:49: warning: argument 1 range [18446744065119617024, 18446744073709551612] exceeds maximum object size 9223372036854775807 [-Walloc-size-larger-than=]
+  333 |     else { if (!s->scratch) s->scratch = (u32 *)malloc((s->dim ? s->dim : 1) * sizeof(u32)); v = s->scratch; }
+      |                                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from src/klow_v1.c:26:
+/usr/include/stdlib.h:676:14: note: in a call to allocation function ‘malloc’ declared here
+  676 | extern void *malloc (size_t __size) __THROW __attribute_malloc__
+      |              ^~~~~~

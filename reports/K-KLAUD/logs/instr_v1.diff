@@ -1,0 +1,84 @@
+38a39,51
+> /* ===== K-KLAUD instrumentation (inserted) ===== */
+> #define NSITE 24
+> static unsigned long long IMAX[NSITE], IWRAP[NSITE], ICNT[NSITE], IBADOP[NSITE];
+> static inline uint64_t CA(uint64_t a, uint64_t b, int s) {
+>     uint64_t r; if (__builtin_add_overflow(a, b, &r)) IWRAP[s]++;
+>     ICNT[s]++; if (r > IMAX[s]) IMAX[s] = r; return r; }
+> static inline uint64_t CM(uint64_t a, uint64_t b, int s) {
+>     uint64_t r; if (__builtin_mul_overflow(a, b, &r)) IWRAP[s]++;
+>     ICNT[s]++; if (r > IMAX[s]) IMAX[s] = r; return r; }
+> /* checked multiply whose operands must both be reduced residues (< P); violations counted in IBADOP */
+> #define CMR(a, b, s) (((uint64_t)(a) >= P || (uint64_t)(b) >= P) ? (IBADOP[s]++, CM((a), (b), (s))) : CM((a), (b), (s)))
+> /* ===== end ===== */
+> 
+87c100
+<     while (e) { if (e & 1) r = r * a % P; a = a * a % P; e >>= 1; }
+---
+>     while (e) { if (e & 1) r = CM(r, a, 10) % P; a = CM(a, a, 10) % P; e >>= 1; }
+134c147
+<     for (int i = 0; i < d; i++) k = (k << 4) | (u64)w[i];
+---
+>     for (int i = 0; i < d; i++) { if (k >> 60) IWRAP[13]++; if ((u64)w[i] >= 16) IBADOP[13]++; k = (k << 4) | (u64)w[i]; ICNT[13]++; if (k > IMAX[13]) IMAX[13] = k; }
+147c160
+<             filled[i]++; syt_rec(part, L, filled, k + 1, d, code * 16 + (u64)i); filled[i]--;
+---
+>             filled[i]++; syt_rec(part, L, filled, k + 1, d, CA(CM(code, 16, 12), (u64)i, 12)); filled[i]--;
+212c225
+<                     if (inv * (u64)Dv % P != 1) return -10;
+---
+>                     if (CM(inv, (u64)Dv, 10) % P != 1) return -10;
+239c252
+<         for (int i = 0; i < b->d; i++) code = code * 16 + (u64)b->rowof[i];
+---
+>         for (int i = 0; i < b->d; i++) code = CA(CM(code, 16, 12), (u64)b->rowof[i], 12);
+243c256
+<             b->acc[col] += par ? P - 1 : 1;                 /* <= f_mu terms < 2^16 each */
+---
+>             b->acc[col] = CA(b->acc[col], par ? P - 1 : 1, 0);                 /* <= f_mu terms < 2^16 each */
+246,247c259,260
+<             if (par) for (int k = 0; k < s->dim; k++) b->acc[k] += P - row[k];
+<             else     for (int k = 0; k < s->dim; k++) b->acc[k] += row[k];
+---
+>             if (par) for (int k = 0; k < s->dim; k++) b->acc[k] = CA(b->acc[k], (row[k] >= P ? (IBADOP[1]++, P - row[k]) : P - row[k]), 1);
+>             else     for (int k = 0; k < s->dim; k++) b->acc[k] = CA(b->acc[k], (row[k] >= P ? (IBADOP[2]++, row[k]) : row[k]), 2);
+282,283c295,297
+<         if (++leafcount > (1u << 20)) { err_flag = -31; return; }   /* keeps accumulators < 2^52 */
+<         for (int t = 0; t < ch->dim; t++) out[t] += coef * v[t];   /* term < 2^32; <= 2^13 leaves per entry */
+---
+>         if (++leafcount > (1u << 20)) { err_flag = -31; return; }
+>         if (leafcount > IMAX[11]) IMAX[11] = leafcount; ICNT[11]++;   /* keeps accumulators < 2^52 */
+>         for (int t = 0; t < ch->dim; t++) out[t] = CA(out[t], CMR(coef, v[t], 3), 4);   /* term < 2^32; <= 2^13 leaves per entry */
+286c300
+<     u64 nc = coef * s->negDinv[k][c] % P;
+---
+>     u64 nc = CMR(coef, s->negDinv[k][c], 5) % P;
+326c340
+<             for (int t = 0; t < s->dim; t++) out[t] += raw[j] * row[t];   /* <= c <= 4096 terms < 2^32 */
+---
+>             for (int t = 0; t < s->dim; t++) out[t] = CA(out[t], CMR(raw[j], row[t], 6), 7);   /* <= c <= 4096 terms < 2^32 */
+384c398
+<             for (int j = 0; j < c; j++) tot[j] = (tot[j] + (u64)mult[t] * acc[j]) % P;
+---
+>             for (int j = 0; j < c; j++) tot[j] = CA(tot[j], CM((u64)mult[t], (acc[j] >= P ? (IBADOP[8]++, acc[j]) : acc[j]), 8), 9) % P;
+423a438,457
+> }
+> 
+> /* ===== K-KLAUD exports (appended) ===== */
+> void klow_instr_stats(unsigned long long *out) {   /* 4*NSITE: max, wraps, count, badop */
+>     for (int s = 0; s < NSITE; s++) { out[s] = IMAX[s]; out[NSITE + s] = IWRAP[s]; out[2 * NSITE + s] = ICNT[s]; out[3 * NSITE + s] = IBADOP[s]; }
+> }
+> void klow_instr_reset(void) { memset(IMAX, 0, sizeof IMAX); memset(IWRAP, 0, sizeof IWRAP); memset(ICNT, 0, sizeof ICNT); memset(IBADOP, 0, sizeof IBADOP); }
+> int klow_err(void) { return err_flag; }
+> long long klow_prime(void) { return (long long)P; }
+> int klow_shape_info(int sid, int *out) {   /* d, L, kind, c, dim, nsyt, ncorn */
+>     if (sid < 0 || sid >= NS) return -1;
+>     shape_t *s = &SH[sid];
+>     out[0] = s->d; out[1] = s->L; out[2] = s->kind; out[3] = s->c; out[4] = s->dim; out[5] = s->nsyt; out[6] = s->ncorn;
+>     return 0;
+> }
+> int klow_syt_codes(int sid, unsigned long long *out, int cap) {
+>     if (sid < 0 || sid >= NS || SH[sid].kind != 0) return -1;
+>     int n = SH[sid].nsyt < cap ? SH[sid].nsyt : cap;
+>     memcpy(out, SH[sid].codes, (size_t)n * sizeof(u64));
+>     return SH[sid].nsyt;

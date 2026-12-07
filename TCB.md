@@ -75,5 +75,6 @@ These components give *redundant* evidence:
   - a literal degree-8 check of all 2444 stored rows with no engine.
 
   The lift formula also agrees with Macaulay2 PieriMaps on 46 cases (`reports/K-NOV2/PIERIMAPS.md`).
+- **klow.c arithmetic.** Audited separately (`reports/K-KLAUD/AUDIT-KLOW.md`): every unreduced accumulator is ≤ 8192·(p−1)² < 2^45; the executed library is reproduced byte for byte from the audited source; an instrumented run (degrees 8–13 complete, 127/135 at degree 14, 91/176 at degree 15; 0 wraps) and sanitizer runs found no wrap-around or error. Eight robustness defects were found (D1–D8); none can produce a wrong value without the run failing.
 - **No human review.** No human expert has reviewed the mathematics or the code.
 - **No formal verification.** Nothing has been formally verified.

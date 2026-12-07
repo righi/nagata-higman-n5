@@ -1,0 +1,49 @@
+instr_real_8 {'records': 22, 'shapes': 22, 'ok': 22, 'not_ok': [], 'Asha_equal': 22, 'Asha_cmp_none': 0, 'Bsha_equal': 0, 'det_eq_stored': 0, 'AK_viol': 0, 'rows': 200, 'wraps': 0, 'badop': 0, 'ops': 2223483, 'err': []}
+instr_real_9 {'records': 30, 'shapes': 30, 'ok': 30, 'not_ok': [], 'Asha_equal': 30, 'Asha_cmp_none': 0, 'Bsha_equal': 0, 'det_eq_stored': 0, 'AK_viol': 0, 'rows': 474, 'wraps': 0, 'badop': 0, 'ops': 46380598, 'err': []}
+instr_real_10 {'records': 42, 'shapes': 42, 'ok': 42, 'not_ok': [], 'Asha_equal': 42, 'Asha_cmp_none': 0, 'Bsha_equal': 0, 'det_eq_stored': 0, 'AK_viol': 0, 'rows': 1989, 'wraps': 0, 'badop': 0, 'ops': 1636177013, 'err': []}
+instr_real_11 {'records': 56, 'shapes': 56, 'ok': 56, 'not_ok': [], 'Asha_equal': 56, 'Asha_cmp_none': 0, 'Bsha_equal': 0, 'det_eq_stored': 0, 'AK_viol': 0, 'rows': 6904, 'wraps': 0, 'badop': 0, 'ops': 37364407426, 'err': []}
+instr_real_12 {'records': 77, 'shapes': 77, 'ok': 77, 'not_ok': [], 'Asha_equal': 77, 'Asha_cmp_none': 0, 'Bsha_equal': 0, 'det_eq_stored': 0, 'AK_viol': 0, 'rows': 15999, 'wraps': 0, 'badop': 0, 'ops': 542913966945, 'err': []}
+instr_real_13 {'records': 76, 'shapes': 76, 'ok': 76, 'not_ok': [], 'Asha_equal': 76, 'Asha_cmp_none': 0, 'Bsha_equal': 0, 'det_eq_stored': 0, 'AK_viol': 0, 'rows': 18888, 'wraps': 0, 'badop': 0, 'ops': 2720640502909, 'err': []}
+instr_real_14 {'records': 115, 'shapes': 115, 'ok': 115, 'not_ok': [], 'Asha_equal': 115, 'Asha_cmp_none': 0, 'Bsha_equal': 0, 'det_eq_stored': 0, 'AK_viol': 0, 'rows': 36147, 'wraps': 0, 'badop': 0, 'ops': 9593042226124, 'err': []}
+instr_real_15 {'records': 77, 'shapes': 77, 'ok': 77, 'not_ok': [], 'Asha_equal': 0, 'Asha_cmp_none': 0, 'Bsha_equal': 70, 'det_eq_stored': 70, 'AK_viol': 0, 'rows': 0, 'wraps': 0, 'badop': 0, 'ops': 2977106245001, 'err': []}
+instr_fmemo_10_11 {'records': 98, 'shapes': 98, 'ok': 98, 'not_ok': [], 'Asha_equal': 98, 'Asha_cmp_none': 0, 'Bsha_equal': 0, 'det_eq_stored': 0, 'AK_viol': 0, 'rows': 8893, 'wraps': 0, 'badop': 0, 'ops': 38467805366, 'err': []}
+san_real_8 {'records': 22, 'shapes': 22, 'ok': 22, 'not_ok': [], 'Asha_equal': 22, 'Asha_cmp_none': 0, 'Bsha_equal': 0, 'det_eq_stored': 0, 'AK_viol': 0, 'rows': 200, 'wraps': 0, 'badop': 0, 'ops': 0, 'err': []}
+san_real_9 {'records': 30, 'shapes': 30, 'ok': 30, 'not_ok': [], 'Asha_equal': 30, 'Asha_cmp_none': 0, 'Bsha_equal': 0, 'det_eq_stored': 0, 'AK_viol': 0, 'rows': 474, 'wraps': 0, 'badop': 0, 'ops': 0, 'err': []}
+san_real_10 {'records': 42, 'shapes': 42, 'ok': 42, 'not_ok': [], 'Asha_equal': 42, 'Asha_cmp_none': 0, 'Bsha_equal': 0, 'det_eq_stored': 0, 'AK_viol': 0, 'rows': 1989, 'wraps': 0, 'badop': 0, 'ops': 0, 'err': []}
+san_real_11 {'records': 56, 'shapes': 56, 'ok': 56, 'not_ok': [], 'Asha_equal': 56, 'Asha_cmp_none': 0, 'Bsha_equal': 0, 'det_eq_stored': 0, 'AK_viol': 0, 'rows': 6904, 'wraps': 0, 'badop': 0, 'ops': 0, 'err': []}
+san_real_12 {'records': 6, 'shapes': 6, 'ok': 6, 'not_ok': [], 'Asha_equal': 2, 'Asha_cmp_none': 4, 'Bsha_equal': 0, 'det_eq_stored': 0, 'AK_viol': 0, 'rows': 32, 'wraps': 0, 'badop': 0, 'ops': 0, 'err': []}
+san_real_13 {'records': 4, 'shapes': 4, 'ok': 4, 'not_ok': [], 'Asha_equal': 1, 'Asha_cmp_none': 3, 'Bsha_equal': 0, 'det_eq_stored': 0, 'AK_viol': 0, 'rows': 18, 'wraps': 0, 'badop': 0, 'ops': 0, 'err': []}
+san_real_14 {'records': 5, 'shapes': 5, 'ok': 5, 'not_ok': [], 'Asha_equal': 1, 'Asha_cmp_none': 4, 'Bsha_equal': 0, 'det_eq_stored': 0, 'AK_viol': 0, 'rows': 16, 'wraps': 0, 'badop': 0, 'ops': 0, 'err': []}
+san_real_15 {'records': 8, 'shapes': 8, 'ok': 8, 'not_ok': [], 'Asha_equal': 0, 'Asha_cmp_none': 0, 'Bsha_equal': 8, 'det_eq_stored': 8, 'AK_viol': 0, 'rows': 0, 'wraps': 0, 'badop': 0, 'ops': 0, 'err': []}
+adv_conly_65519_max {'targets': 9, 'with_ref': 0, 'ref_equal': 0, 'wraps': 0, 'badop': 0, 'err': []}
+adv_conly_65519_rand {'targets': 9, 'with_ref': 0, 'ref_equal': 0, 'wraps': 0, 'badop': 0, 'err': []}
+adv_conly_65521_max {'targets': 9, 'with_ref': 0, 'ref_equal': 0, 'wraps': 0, 'badop': 0, 'err': []}
+adv_conly_65521_rand {'targets': 9, 'with_ref': 0, 'ref_equal': 0, 'wraps': 0, 'badop': 0, 'err': []}
+adv_ref_65519_max {'targets': 7, 'with_ref': 7, 'ref_equal': 7, 'wraps': 0, 'badop': 0, 'err': []}
+adv_ref_65519_rand {'targets': 7, 'with_ref': 7, 'ref_equal': 7, 'wraps': 0, 'badop': 0, 'err': []}
+adv_ref_65521_max {'targets': 7, 'with_ref': 7, 'ref_equal': 7, 'wraps': 0, 'badop': 0, 'err': []}
+adv_ref_65521_rand {'targets': 7, 'with_ref': 7, 'ref_equal': 7, 'wraps': 0, 'badop': 0, 'err': []}
+san_adv_conly_65519 {'targets': 5, 'with_ref': 0, 'ref_equal': 0, 'wraps': 0, 'badop': 0, 'err': []}
+san_adv_conly_65521 {'targets': 5, 'with_ref': 0, 'ref_equal': 0, 'wraps': 0, 'badop': 0, 'err': []}
+san_adv_ref_65519 {'targets': 4, 'with_ref': 4, 'ref_equal': 4, 'wraps': 0, 'badop': 0, 'err': []}
+san_adv_ref_65521 {'targets': 4, 'with_ref': 4, 'ref_equal': 4, 'wraps': 0, 'badop': 0, 'err': []}
+overall max {
+"base raw acc": 65520,
+"rows mult*acc": 1572480,
+"rows tot": 1637997,
+"SYT code": 320255973501901,
+"pack key": 1068522358830760785,
+"base phi acc (p-row)": 68797050,
+"base phi acc (row)": 14414400,
+"chain product coef*v": 4292870400,
+"chain accumulator": 10171603754414,
+"coef*negDinv": 4292870400,
+"leaves per raw evaluation": 8192,
+"Kmul product raw*row": 4292870400,
+"Kmul accumulator": 1104691995328,
+"powmod / inverse check": 4292739361,
+"Fval acc": 581491,
+"Fval acc*nd": 4292870400,
+"raw acc += Fval": 65520
+}
+wraps 0 badop 0

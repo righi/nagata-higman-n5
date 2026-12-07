@@ -1,0 +1,7 @@
+{"stage": "built", "so": "build/klow_v1_asan.so", "p": 65519, "mode": "max", "kinds": "prod", "cap": 16, "seed": 6, "stats_after_build": null, "maxrss_mb": 111}
+{"target": "1-1-1-1-1-1-1-1-1-1-1-1-1-1-1", "p": 65519, "mode": "max", "kinds": "prod", "cap": 16, "c": 1, "rows": 1, "nonzero": 0, "t_c": 0.05, "instr": null, "err": null, "maxrss_mb": 117}
+{"target": "2-1-1-1-1-1-1-1-1-1-1-1-1-1", "p": 65519, "mode": "max", "kinds": "prod", "cap": 16, "c": 14, "rows": 1, "nonzero": 0, "t_c": 0.13, "instr": null, "err": null, "maxrss_mb": 131}
+{"target": "11-2-1-1", "p": 65519, "mode": "max", "kinds": "prod", "cap": 16, "c": 48, "rows": 1, "nonzero": 48, "t_c": 0.0, "instr": null, "err": null, "maxrss_mb": 131}
+{"target": "3-2-1-1-1-1-1-1-1-1-1-1", "p": 65519, "mode": "max", "kinds": "prod", "cap": 16, "c": 48, "rows": 1, "nonzero": 16, "t_c": 0.14, "instr": null, "err": null, "maxrss_mb": 139}
+{"target": "5-4-3-2-1", "p": 65519, "mode": "max", "kinds": "prod", "cap": 16, "c": 80, "rows": 1, "nonzero": 80, "t_c": 0.53, "instr": null, "err": null, "maxrss_mb": 200}
+{"stage": "done", "maxrss_mb": 200}

@@ -1,0 +1,38 @@
+{"case": "control", "item": "-", "desc": "unmodified symlink copy", "expected": "pass", "rc": 0, "fail_codes": [], "as_expected": true}
+{"case": "v1_drop_shape", "item": 1, "desc": "deg12: all arrays of shape 5-4-2-1 removed", "expected": "reject with V1", "rc": 2, "fail_codes": ["V1", "V12", "V5"], "as_expected": true}
+{"case": "v1_extra_shape", "item": 1, "desc": "deg11: arrays for a non-partition key 3-4-4 added", "expected": "reject with V1", "rc": 2, "fail_codes": ["V1", "V12"], "as_expected": true}
+{"case": "v1_dup_member", "item": 1, "desc": "deg9: a second zip member with the same name 4-3-1-1|K.npy appended", "expected": "reject with V1", "rc": 2, "fail_codes": ["V1", "V12", "V5", "V7"], "as_expected": true}
+{"case": "v1_missing_cert", "item": 1, "desc": "certs: cert_5-4-3-2-1.json removed", "expected": "reject with V1", "rc": 2, "fail_codes": ["V1"], "as_expected": true}
+{"case": "v1_cert_lam_field", "item": 1, "desc": "cert_9-3-3.json: lam field says 9-3-2-1", "expected": "reject with V1", "rc": 2, "fail_codes": ["V1", "V12"], "as_expected": true}
+{"case": "v2_deg8_lift", "item": 2, "desc": "deg8: shape 5-3 given kind=lift (+corners)", "expected": "reject with V2", "rc": 2, "fail_codes": ["V12", "V13", "V2", "V7"], "as_expected": true}
+{"case": "v3_bad_kind", "item": 3, "desc": "deg14: kind of 10-2-1-1 = 'direct'", "expected": "reject with V3", "rc": 2, "fail_codes": ["V12", "V3"], "as_expected": true}
+{"case": "v3_kind_array", "item": 3, "desc": "deg14: kind of 5-4-3-2 stored as 1-element array ['lift']", "expected": "reject with V3", "rc": 2, "fail_codes": ["V12", "V3"], "as_expected": true}
+{"case": "v4_corners_reversed", "item": 4, "desc": "deg11: corners of 4-3-2-1-1 reversed", "expected": "reject with V4", "rc": 2, "fail_codes": ["V12", "V4"], "as_expected": true}
+{"case": "v4_cert_corner_missing", "item": 4, "desc": "cert_5-4-3-2-1.json: last corner dropped", "expected": "reject with V4", "rc": 2, "fail_codes": ["V12", "V4"], "as_expected": true}
+{"case": "v5_child_dim", "item": 5, "desc": "deg12: one column dropped from K of 4-3-2-1-1-1 (its parents at deg13 no longer match)", "expected": "reject with V5", "rc": 2, "fail_codes": ["V12", "V5", "V7"], "as_expected": true}
+{"case": "v5_cert_child_dims", "item": 5, "desc": "cert_6-3-3-2-1.json: child_dims[0] += 1", "expected": "reject with V5", "rc": 2, "fail_codes": ["V12", "V5"], "as_expected": true}
+{"case": "v5_cert_D", "item": 5, "desc": "cert_7-4-2-2.json: D += 1", "expected": "reject with V5", "rc": 2, "fail_codes": ["V12", "V5", "V7"], "as_expected": true}
+{"case": "v6_base_rows", "item": 6, "desc": "deg14: base shape 10-2-1-1 K with one row removed (c = f-1)", "expected": "reject with V6", "rc": 2, "fail_codes": ["V12", "V6", "V7"], "as_expected": true}
+{"case": "v6_deg8_rows", "item": 6, "desc": "deg8: base shape 4-2-1-1 K with a duplicated row (c = f+1)", "expected": "reject with V6", "rc": 2, "fail_codes": ["V12", "V6", "V7"], "as_expected": true}
+{"case": "v7_spec_width", "item": 7, "desc": "deg10: specs of 4-3-2-1 get an extra column", "expected": "reject with V7", "rc": 2, "fail_codes": ["V12", "V7"], "as_expected": true}
+{"case": "v7_K_1d", "item": 7, "desc": "deg13: K of 4-3-2-2-1-1 flattened to 1-D", "expected": "reject with V7", "rc": 2, "fail_codes": ["V12", "V5", "V7"], "as_expected": true}
+{"case": "v7_witcols_len", "item": 7, "desc": "deg12: wit_cols of 3-3-2-2-1-1 truncated by one", "expected": "reject with V7", "rc": 2, "fail_codes": ["V12", "V7"], "as_expected": true}
+{"case": "v7_cert_rowlen", "item": 7, "desc": "cert_8-4-2-1.json: one row shortened to 18 entries", "expected": "reject with V7", "rc": 2, "fail_codes": ["V12", "V7"], "as_expected": true}
+{"case": "v8_weight", "item": 8, "desc": "deg13: one letter of a witness spec of 5-3-2-1-1-1 changed (weight broken)", "expected": "reject with V8", "rc": 2, "fail_codes": ["V12", "V8"], "as_expected": true}
+{"case": "v8_cert_letter", "item": 8, "desc": "cert_11-4.json: a letter set to 2 (>= l(lambda)=2)", "expected": "reject with V8", "rc": 2, "fail_codes": ["V12", "V8"], "as_expected": true}
+{"case": "v9_equal_cuts", "item": 9, "desc": "deg11: witness spec of 3-3-2-2-1 with c1 = c2", "expected": "reject with V9", "rc": 2, "fail_codes": ["V12", "V9"], "as_expected": true}
+{"case": "v9_cert_cut_end", "item": 9, "desc": "cert_9-3-3.json: c4 = 15 (empty last block)", "expected": "reject with V9", "rc": 2, "fail_codes": ["V12", "V9"], "as_expected": true}
+{"case": "v10_K_eq_p", "item": 10, "desc": "deg12: one K entry of 4-3-2-1-1-1 set to p", "expected": "reject with V10", "rc": 2, "fail_codes": ["V10", "V12"], "as_expected": true}
+{"case": "v10_K_float", "item": 10, "desc": "deg9: K of 4-3-1-1 stored as float64", "expected": "reject with V10", "rc": 2, "fail_codes": ["V10", "V12", "V5"], "as_expected": true}
+{"case": "v10_K_negative", "item": 10, "desc": "deg10: K of 3-3-2-1-1 as int64 with one entry -1", "expected": "reject with V10", "rc": 2, "fail_codes": ["V10", "V12"], "as_expected": true}
+{"case": "v10_cert_det", "item": 10, "desc": "cert_6-3-3-2-1.json: det_mod_p = p", "expected": "reject with V10", "rc": 2, "fail_codes": ["V10", "V12"], "as_expected": true}
+{"case": "v10_cert_float", "item": 10, "desc": "cert_7-4-2-2.json: a row entry written as 1.0", "expected": "reject with V10", "rc": 2, "fail_codes": ["V10", "V12"], "as_expected": true}
+{"case": "v11_witrow_range", "item": 11, "desc": "deg12: a witness row index of 4-4-2-1-1 set to #specs", "expected": "reject with V11", "rc": 2, "fail_codes": ["V11", "V12"], "as_expected": true}
+{"case": "v11_witcol_dup", "item": 11, "desc": "deg13: wit_cols of 4-3-3-2-1 with a repeated index", "expected": "reject with V11", "rc": 2, "fail_codes": ["V11", "V12"], "as_expected": true}
+{"case": "v12_cert_prime", "item": 12, "desc": "cert_5-4-3-2-1.json: p = 65519", "expected": "reject with V12", "rc": 2, "fail_codes": ["V12"], "as_expected": true}
+{"case": "v12_archive_changed", "item": 12, "desc": "deg9.npz: a valid extra (non-witness) spec row appended to 4-3-1-1; data still well-formed, but the archive is not the one K-LOW checked", "expected": "reject with V12", "rc": 2, "fail_codes": ["V12"], "as_expected": true}
+{"case": "v12_dirname", "item": 12, "desc": "unmodified data in a directory named p65519", "expected": "reject with V12", "rc": 2, "fail_codes": ["V12"], "as_expected": true}
+{"case": "v12_tower_dir", "item": 12, "desc": "cert_9-3-3.json: tower_dir names .../p65519", "expected": "reject with V12", "rc": 2, "fail_codes": ["V12"], "as_expected": true}
+{"case": "v13_cert_children", "item": 13, "desc": "cert_6-3-3-2-1.json: children[0] replaced by another partition of 14 with the same dim slot", "expected": "reject with V13", "rc": 2, "fail_codes": ["V12", "V13"], "as_expected": true}
+{"case": "v13_cert_extra_key", "item": 13, "desc": "cert_8-4-2-1.json: extra key 'K' (an embedded basis)", "expected": "reject with V13", "rc": 2, "fail_codes": ["V12", "V13"], "as_expected": true}
+{"case": "v13_npz_extra_field", "item": 13, "desc": "deg14: extra array '5-4-3-2|basis'", "expected": "reject with V13", "rc": 2, "fail_codes": ["V12", "V13"], "as_expected": true}

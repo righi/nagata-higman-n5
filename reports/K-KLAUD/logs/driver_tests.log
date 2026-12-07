@@ -1,0 +1,23 @@
+{
+ "numpy": "2.5.5",
+ "det_cases": 72,
+ "det_all_agree": true,
+ "det_disagreements": [],
+ "det_zero_cases_detected": 26,
+ "bareiss_empty": 1,
+ "C3_int64_vs_bigint_p65521": true,
+ "C3_max_partial_p65521": 17583597158400,
+ "C3_int64_vs_bigint_p65519": true,
+ "C3_max_partial_p65519": 17582523695104,
+ "identity_block_true": true,
+ "identity_block_missing_col": false,
+ "identity_block_scaled": false,
+ "identity_block_empty": true,
+ "Engine_add_coercion_of_K": {
+  "K=p": 0,
+  "K=-1": 65520,
+  "K=2.7(float)": 2,
+  "K=2^64-1(uint64)": 65520
+ },
+ "uint16_roundtrip_p-1": 65520
+}
